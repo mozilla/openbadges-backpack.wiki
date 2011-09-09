@@ -13,44 +13,46 @@ content-type `application/json`.
 
 ## Setting Content-Type
 
-### PHP
-Do this before doing anything that starts a response (`echo`, `print`, etc.)
+In the examples below `badge_manifest` is a native dictionary, hash
+or associative array. `badge_manifest_json` is a prepared JSON string.
 
-```javascript
-header('Content-Type: application/json');
-```
+### PHP
+    ```javascript
+    // Do this before doing anything that starts a response
+    header('Content-Type: application/json');
+    ```
+
+### Drupal 6
+    ```javascript
+    // do not use drupal_json -- it sets the wrong header
+    drupal_add_http_header('Content-Type', 'application/json');
+    echo drupal_to_js(badge_manifest);
+    ```
+### Drupal 7
+    ```javascript
+    drupal_json_output(badge_manifest);
+    ```
 
 ### Django
-`badge_manifest_json` should be already be a JSON string.
-
-```python
-HttpResponse(badge_manifest_json, mimetype='application/json')
-```
+    ```python
+    HttpResponse(badge_manifest_json, mimetype='application/json')
+    ```
 
 ### Rails
-`badge_manifest` is your hash containing the badge data. This will
-automatically convert it to JSON for you.
-
-```ruby
-render :json => badge_manifest
-```
-
+    ```ruby
+    render :json => badge_manifest
+    ```
 
 ### Apache
-If you're hosting your assertions statically, save them as .json files and add
-the following line to your httpd.conf
-
-```apache
-AddType application/json        json
-```
+    ```apache
+    # Save your assertions as .json files and add this to your httpd.conf
+    AddType application/json        json
+    ```
 
 ### Nginx
-In your `server` context, add the following:
-
-```nginx
-types {
-  applications/json     json;
-}
-```
-
-Read http://wiki.nginx.org/HttpCoreModule#types for more information.
+    ```nginx
+    # In your server context, add the following:
+    types {
+      applications/json     json;
+    }
+    ```
