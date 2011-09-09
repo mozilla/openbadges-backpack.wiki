@@ -33,32 +33,22 @@ into the image metadata and the response will be the prepared PNG.
 {"status": "failure", "error": "content-type", "reason": "invalid content-type: should be <expected content-type>"}
 ```
 
-#### Malformed Assertion JSON/Invalid Image
-If the JSON parser fails when trying to parse your assertion, or if it can't read the PNG,
-
+#### Malformed JSON / Invalid Image
 ```javascript
 {"status": "failure", "error": "parse", "reason": "could not parse (json|png): <raw parser error>"}
 ```
 
 #### Invalid Assertion
-If the assertion fails validation,
-
 ```javascript
-{"status": "failure", "error": "validation", "reason":<object>}
+{"status": "failure", "error": "validation", "reason":<object keyed by problematic fields>}
 ```
 
-`reason` is an object in which the members are the fields that have problems.
-
 #### Image Too Big
-If your image is above 256kb,
-
 ```javascript
 {"status": "failure", "error": "size", "reason": "response too big. max size is 256kb"}
 ```
 
 #### Metadata Write Failure
-If something goes wrong trying to write metadata to PNG,
-
 ```javascript
 {"status": "failure", "error": "processing", "reason": "'could not write data to PNG: <raw writer error>"}
 ```
