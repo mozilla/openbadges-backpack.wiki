@@ -17,42 +17,42 @@ In the examples below `badge_manifest` is a native dictionary, hash
 or associative array. `badge_manifest_json` is a prepared JSON string.
 
 ### PHP
-    ```javascript
-    // Do this before doing anything that starts a response
-    header('Content-Type: application/json');
-    ```
+```javascript
+// Do this before doing anything that starts a response
+header('Content-Type: application/json');
+```
 
 ### Drupal 6
-    ```javascript
-    // do not use drupal_json -- it sets the wrong header
-    drupal_add_http_header('Content-Type', 'application/json');
-    echo drupal_to_js(badge_manifest);
-    ```
+```javascript
+// do not use drupal_json -- it sets the wrong header
+drupal_add_http_header('Content-Type', 'application/json');
+echo drupal_to_js(badge_manifest);
+```
 ### Drupal 7
-    ```javascript
-    drupal_json_output(badge_manifest);
-    ```
+```javascript
+drupal_json_output(badge_manifest);
+```
 
 ### Django
-    ```python
-    HttpResponse(badge_manifest_json, mimetype='application/json')
-    ```
+```python
+HttpResponse(badge_manifest_json, mimetype='application/json')
+```
 
 ### Rails
-    ```ruby
-    render :json => badge_manifest
-    ```
+```ruby
+render :json => badge_manifest
+```
 
 ### Apache
-    ```apache
-    # Save your assertions as .json files and add this to your httpd.conf
-    AddType application/json        json
-    ```
+```apache
+# Save your assertions as .json files and add this to your httpd.conf
+AddType application/json        json
+```
 
 ### Nginx
-    ```nginx
-    # In your server context, add the following:
-    types {
-      applications/json     json;
-    }
-    ```
+```nginx
+# In your server context, add the following:
+types {
+  applications/json     json;
+}
+```
