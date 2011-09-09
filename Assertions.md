@@ -16,7 +16,7 @@ content-type `application/json`.
 #### PHP
 Do this before doing anything that starts a response (`echo`, `print`, etc.)
 
-```php
+```javascript
 header('Content-Type: application/json');
 ```
 
@@ -37,12 +37,10 @@ render :json => badge_manifest
 
 
 #### Apache
-*Note: this is for apache 2.x*
-
 If you're hosting your assertions statically, save them as .json files and add
 the following line to your httpd.conf
 
-```conf
+```apache
 AddType application/json        json
 ```
 
@@ -50,7 +48,7 @@ AddType application/json        json
 #### Nginx
 In your `server` context, add the following:
 
-```conf
+```nginx
 types {
   applications/json     json;
 }
