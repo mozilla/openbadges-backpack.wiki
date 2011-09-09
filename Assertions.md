@@ -1,4 +1,4 @@
-## Signed
+# Signed
 
 In the future we will support signed assertions, which will mean signing a
 badge assertion with your private key and hosting a public key at a well
@@ -6,28 +6,28 @@ known, public URL. In the even more distant future, we will probably try to
 support DNSSEC for public key discovery. For now, we only support Hosted
 Assertions.
 
-## Hosted
+# Hosted
 
 A hosted assertion is a file containing well-formatted JSON served with the
 content-type `application/json`.
 
-### Setting Content-Type
+## Setting Content-Type
 
-#### PHP
+### PHP
 Do this before doing anything that starts a response (`echo`, `print`, etc.)
 
 ```javascript
 header('Content-Type: application/json');
 ```
 
-#### Django
+### Django
 `badge_manifest_json` should be already be a JSON string.
 
 ```python
 HttpResponse(badge_manifest_json, mimetype='application/json')
 ```
 
-#### Rails
+### Rails
 `badge_manifest` is your hash containing the badge data. This will
 automatically convert it to JSON for you.
 
@@ -36,7 +36,7 @@ render :json => badge_manifest
 ```
 
 
-#### Apache
+### Apache
 If you're hosting your assertions statically, save them as .json files and add
 the following line to your httpd.conf
 
@@ -44,8 +44,7 @@ the following line to your httpd.conf
 AddType application/json        json
 ```
 
-
-#### Nginx
+### Nginx
 In your `server` context, add the following:
 
 ```nginx
