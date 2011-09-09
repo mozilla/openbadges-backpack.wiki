@@ -8,8 +8,8 @@ Assertions.
 
 # Hosted
 
-A hosted assertion is a file containing well-formatted JSON served with the
-content-type `application/json`.
+A hosted assertion is a file containing a well-formatted badge assertion in
+JSON served with the content-type `application/json`.
 
 ## Setting Content-Type
 
