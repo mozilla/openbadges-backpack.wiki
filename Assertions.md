@@ -86,16 +86,16 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 ### Required
 * **recipient**: E-mail address for the user recieving the badge.
 * **badge**: The structure describing the badge.
-  * **version**: The version of the spec/hub this manifest is compatible with. *Use "0.5.0" for the beta.*
-  * **name**: Human-readable name of the badge being issued. *Maximum of 128 characters.*
-  * **image**: URL for image representing the badge. *Should be a square and one of the following formats: PNG, JPG or GIF. Will be cached at the backpack. Maximum size of 512kb.*
-  * **description**: Description of the badge being issued. *Maximum of 128 characters.*
-  * **criteria**: URL describing the badge and criteria for earning the badge (Not the specific instance of the badge).
-  * **issuer**: Information about the issuer:
-    * **origin**: Origin of the issuer. This is the `<protocol>://<host>:<port>`. *Must match the origin of the hosted assertion (and in the future, the origin of the public key).*
-    * **name** : Human-readable name of the issuing agent.
-    * **org**: (OPTIONAL) Organization for which the badge is being issued. Another example is if a scout badge is being issued, the "name" could be "Boy Scouts" and the "org" could be "Troop #218"
-    * **contact**: (OPTIONAL) A human-monitored email address associated with the issuer.
+    * **version**: The version of the spec/hub this manifest is compatible with. *Use "0.5.0" for the beta.*
+    * **name**: Human-readable name of the badge being issued. *Maximum of 128 characters.*
+    * **image**: URL for image representing the badge. *Should be a square and one of the following formats: PNG, JPG or GIF. Will be cached at the backpack. Maximum size of 512kb.*
+    * **description**: Description of the badge being issued. *Maximum of 128 characters.*
+    * **criteria**: URL describing the badge and criteria for earning the badge (Not the specific instance of the badge).
+    * **issuer**: Information about the issuer:
+        * **origin**: Origin of the issuer. This is the `<protocol>://<host>:<port>`. *Must match the origin of the hosted assertion (and in the future, the origin of the public key).*
+        * **name** : Human-readable name of the issuing agent.
+        * **org**: (OPTIONAL) Organization for which the badge is being issued. Another example is if a scout badge is being issued, the "name" could be "Boy Scouts" and the "org" could be "Troop #218"
+        * **contact**: (OPTIONAL) A human-monitored email address associated with the issuer.
 
 ### Optional
 * **evidence**: User-specific URL with information about this specific badge instance. Should contain information about how the specific user earned the badge.
