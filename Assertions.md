@@ -13,8 +13,8 @@ content-type `application/json`.
 
 ## Setting Content-Type
 
-In the examples below `badge_manifest` is a native dictionary, hash
-or associative array. `badge_manifest_json` is a prepared JSON string.
+In the examples below `badge_assertion` is a native dictionary, hash
+or associative array. `badge_assertion_json` is a prepared JSON string.
 
 ### PHP
 ```javascript
@@ -26,21 +26,21 @@ header('Content-Type: application/json');
 ```javascript
 // do not use drupal_json -- it sets the wrong header
 drupal_add_http_header('Content-Type', 'application/json');
-echo drupal_to_js(badge_manifest);
+echo drupal_to_js(badge_assertion);
 ```
 ### Drupal 7
 ```javascript
-drupal_json_output(badge_manifest);
+drupal_json_output(badge_assertion);
 ```
 
 ### Django
 ```python
-HttpResponse(badge_manifest_json, mimetype='application/json')
+HttpResponse(badge_assertion_json, mimetype='application/json')
 ```
 
 ### Rails
 ```ruby
-render :json => badge_manifest
+render :json => badge_assertion
 ```
 
 ### Apache
@@ -56,3 +56,4 @@ types {
   applications/json     json;
 }
 ```
+
