@@ -18,10 +18,7 @@ The baker will do a GET request on http://example.com/best-examples-badge.json
 and make sure the assertion is well formed. If it is, the baker will do
 another GET request on your `badge.image` URL to retrieve your badge image.
 
-If everything goes to plan, the URL of your hosted assertion will be saved
-into the image metadata and the response will be the prepared PNG.
-
-### Possible Responses
+### Possible Error Responses
 
 **Unreachable destination**
 
@@ -58,3 +55,19 @@ into the image metadata and the response will be the prepared PNG.
 ```javascript
 {"status": "failure", "error": "processing", "reason": "'could not write data to PNG: <raw writer error>"}
 ```
+
+### Success
+
+There are two possible responses for success: If you set a header
+`Accept: application/json`, you will simply get
+
+```javascript
+{"status": "success"}
+```
+
+If your `Accept` header is anything else, or not set, you will get back the
+prepared badge -- the raw PNG data will be the body of the response and you
+should treat it as binary. More than likely this means saving it to a file.
+
+## Code samples
+TODO
