@@ -71,10 +71,10 @@ types {
     "description": "Knows the difference between a <section> and an <article>",
     "criteria": "/badges/html5-basic",
     "issuer": {
-      "origin": "http://p2pu.org"
+      "origin": "http://p2pu.org",
       "name": "P2PU",
       "org": "School of Webcraft",
-      "contact": "admin@p2pu.org",
+      "contact": "admin@p2pu.org"
    }
   }
 }
