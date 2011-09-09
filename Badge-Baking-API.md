@@ -22,32 +22,25 @@ If everything goes to plan, the URL of your hosted assertion will be saved
 into the image metadata and the response will be the prepared PNG.
 
 ### Possible Responses
-If something went wrong, you will
 
-**Unreachable destination**
-If the hosted assertion or the badge image URL return any status above HTTP
-400,
-
+#### Unreachable destination
 ```javascript
 {"status": "failure", "error": "unreachable", "reason": "could not reach endpoint (dns, 4xx or 5xx)"}
 ```
 
-**Content-Type**
-If the hosted assertion is not served as `application/json` or the badge image
-is not `image/png`,
-
+#### Bad Content-Type
 ```javascript
 {"status": "failure", "error": "content-type", "reason": "invalid content-type: should be <expected content-type>"}
 ```
 
-**Malformed Assertion JSON/Invalid Image**
+#### Malformed Assertion JSON/Invalid Image
 If the JSON parser fails when trying to parse your assertion, or if it can't read the PNG,
 
 ```javascript
 {"status": "failure", "error": "parse", "reason": "could not parse (json|png): <raw parser error>"}
 ```
 
-**Invalid Assertion**
+#### Invalid Assertion
 If the assertion fails validation,
 
 ```javascript
@@ -56,14 +49,14 @@ If the assertion fails validation,
 
 `reason` is an object in which the members are the fields that have problems.
 
-**Image Too Big**
+#### Image Too Big
 If your image is above 256kb,
 
 ```javascript
 {"status": "failure", "error": "size", "reason": "response too big. max size is 256kb"}
 ```
 
-**Metadata Write Failure**
+#### Metadata Write Failure
 If something goes wrong trying to write metadata to PNG,
 
 ```javascript
