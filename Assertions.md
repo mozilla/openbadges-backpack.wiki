@@ -88,7 +88,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 * **badge**: The structure describing the badge.
     * **version**: The version of the spec/hub this manifest is compatible with. *Use "0.5.0" for the beta.*
     * **name**: Human-readable name of the badge being issued. *Maximum of 128 characters.*
-    * **image**: URL for image representing the badge. *Should be a square and one of the following formats: PNG, JPG or GIF. Will be cached at the backpack. Maximum size of 512kb.*
+    * **image**: URL for image representing the badge. *Should be a square and in PNG format. Maximum size of 256kb.*
     * **description**: Description of the badge being issued. *Maximum of 128 characters.*
     * **criteria**: URL describing the badge and criteria for earning the badge (Not the specific instance of the badge).
     * **issuer**: Information about the issuer:
