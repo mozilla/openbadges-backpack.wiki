@@ -23,37 +23,37 @@ into the image metadata and the response will be the prepared PNG.
 
 ### Possible Responses
 
-#### Unreachable destination
+**Unreachable destination**
 
 ```javascript
 {"status": "failure", "error": "unreachable", "reason": "could not reach endpoint (dns, 4xx or 5xx)"}
 ```
 
-#### Bad Content-Type
+**Bad Content-Type**
 
 ```javascript
 {"status": "failure", "error": "content-type", "reason": "invalid content-type: should be <expected content-type>"}
 ```
 
-#### Malformed JSON / Invalid Image
+**Malformed JSON / Invalid Image**
 
 ```javascript
 {"status": "failure", "error": "parse", "reason": "could not parse (json|png): <raw parser error>"}
 ```
 
-#### Invalid Assertion
+**Invalid Assertion**
 
 ```javascript
 {"status": "failure", "error": "validation", "reason":<object keyed by problematic fields>}
 ```
 
-#### Image Too Big
+**Image Too Big**
 
 ```javascript
 {"status": "failure", "error": "size", "reason": "response too big. max size is 256kb"}
 ```
 
-#### Metadata Write Failure
+**Metadata Write Failure**
 
 ```javascript
 {"status": "failure", "error": "processing", "reason": "'could not write data to PNG: <raw writer error>"}
