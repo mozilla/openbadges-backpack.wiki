@@ -1,5 +1,4 @@
-*Note:* We are still working out where this will be hosted. For now I'm using
- http://openbadges.org as the example hostname.
+*Note:*  We are hosting at http://beta.openbadges.org for the beta.
 
 ## Hosting an assertion
 To bake a badge, you must be hosting a badge assertion on your
@@ -11,7 +10,7 @@ You're http://example.com and you want to issue badges. You have a hosted assert
 at http://example.com/best-examples-badge.json.
 
 In your backend, do a GET request to
-http://openbadges.org/baker?assertion=http://example.com/best-examples-badge.json
+http://beta.openbadges.org/baker?assertion=http://example.com/best-examples-badge.json
 
 *Note: All of the GET requests will be preceeded by a HEAD request to ensure existence and reasonable response size*
 The baker will do a GET request on http://example.com/best-examples-badge.json
