@@ -68,5 +68,21 @@ If your `Accept` header is anything else, or not set, you will get back the
 prepared badge -- the raw PNG data will be the body of the response and you
 should treat it as binary. More than likely this means saving it to a file.
 
+## Awarding
+
+Currently the baking service can also be used to push badges to a user's
+backpack.  There are two things to note:
+
+1. **This will most likely change in the future, make this easy to
+modify when you code it**
+
+2. There is no way to do this as a dry-run. You should only start awarding
+badges after making sure your badges are how you want them.
+
+If when you bake a badge you also want to push it,
+pass `award=true` as another query parameter. In the response there will be an
+extra header, `x-badge-awarded` that will either be the email address of the
+recipient on success, or false on failure.
+
 ## Code samples
 TODO
