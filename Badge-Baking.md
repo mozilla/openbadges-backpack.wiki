@@ -2,7 +2,7 @@
 
 ## Hosting an assertion
 To bake a badge, you must be hosting a badge assertion on your
-site. [See the Assertions page for details](https://github.com/brianlovesdata/openbadges/wiki/Assertions)
+site. [See the Assertions page for details](https://github.com/mozilla/openbadges/wiki/Assertions)
 
 ## Using the API
 
