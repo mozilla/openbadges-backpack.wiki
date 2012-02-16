@@ -37,5 +37,13 @@ Given the read heavy nature of the data, directing reads to MySQL read slaves ha
 
 Authentication is offloaded to BrowserID, but some personal information - badges and browserid associated email - is kept in the clear.  No portion of the application currently requires SSL, but that may change.
 
+### Access Points
+
+The OBI consumes two services - an issuer hosted badge assertion (a JSON file), and the BrowserID authentication service.  
+
+The OBI offers two services, both currently in development - an issuer API that allows users to push issuer hosted badges to their OBI hosted backpack, and a backpack display api that allows a user to display their backpack on various services.
+
+![Services Overview](http://cmcavoy.github.com/OpenBadgesInfrastructure.png)
+
 
 
