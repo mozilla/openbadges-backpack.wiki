@@ -7,13 +7,13 @@ Some sections of this document are Mozilla specific and detail expectations for 
 
 ## Definitions
 
-Learner / User - someone who has earned a badge.
-Issuer - an organization which issues a badge.
-Badge - an achievement, represented by a PNG file with embedded data.
-Baking - the act of embedding data in the badge PNG file.
-Assertion - a JSON file hosted by the issuer that describes a single badge and the learner it belongs to.  This information is kept in plain text.  The assertion includes a BrowserID identifier (an email address).
-BrowserID - the authentication framework used in the application.  More information on [BrowserID](https://browserid.org/).
-Backpack - a learner collects multiple badges from many different issuers, the badges are kept in the OBI Backpack, a logical grouping of badges and the user that owns them.
+* **Learner / User** - someone who has earned a badge.
+* **Issuer** - an organization which issues a badge.
+* **Badge** - an achievement, represented by a PNG file with embedded data.
+* **Baking** - the act of embedding data in the badge PNG file.
+* **Assertion** - a JSON file hosted by the issuer that describes a single badge and the learner it belongs to.  This information is kept in plain text.  The assertion includes a BrowserID identifier (an email address).
+* **BrowserID** - the authentication framework used in the application.  More information on [BrowserID](https://browserid.org/).
+* **Backpack** - a learner collects multiple badges from many different issuers, the badges are kept in the OBI Backpack, a logical grouping of badges and the user that owns them.
 
 ## Application
 
