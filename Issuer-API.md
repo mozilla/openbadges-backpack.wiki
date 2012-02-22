@@ -13,7 +13,7 @@ Presents the user with a modal dialog that requests their consent to add the iss
     * *errors* is a list of objects that provide information about any assertions that weren't able to be added to the user's backpack. Each object contains the following keys:
         * *url* is the URL of the assertion that couldn't be added to the user's backpack.
         * *reason* is an **Error Constant String** identifying the reason the assertion couldn't be added to the user's backpack.
-    * *success* is a list of badge assertions that were successfully added to the user's backpack.
+    * *successes* is a list of badge assertions that were successfully added to the user's backpack.
 
 ## Error Constant Strings
 
