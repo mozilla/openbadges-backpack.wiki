@@ -21,9 +21,9 @@ Presents the user with a modal dialog that requests their consent to add the iss
 
 * `EXISTS` means that the badge is already in the user's backpack.
 
-* `ASSERTION-NOT-ACCESSIBLE` means that the assertion URL provided could not be retrieved. For instance, the assertion URL itself may be malformed, or attempting to access the assertion may have resulted in 404 Not Found or 403 Forbidden.
+* `INACCESSIBLE` means that the assertion URL provided could not be retrieved. For instance, the assertion URL itself may be malformed, or attempting to access the assertion may have resulted in 404 Not Found or 403 Forbidden.
 
-* `ASSERTION-MALFORMED` means that the assertion URL provided exists but was malformed.
+* `MALFORMED` means that the assertion URL provided exists but was malformed.
 
 ## Threat Model
 
