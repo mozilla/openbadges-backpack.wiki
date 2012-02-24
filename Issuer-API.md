@@ -25,6 +25,8 @@ Presents the user with a modal dialog that requests their consent to add the iss
 
 * `MALFORMED` means that the assertion URL provided exists but was malformed.
 
+* `INVALID` means that the assertion URL provided exists and is well-formed, but is not valid. For instance, the recipient of the assertion may not be the currently logged-in user.
+
 ## Threat Model
 
 The reason we're even presenting the user with a dialog is because we want to prevent badge spamming, whereby third-party issuers spam a user's backpack with badges that they don't want. Consequently, we need the backpack to ask for the user's consent. This will be accomplished via an iframe embedded in the issuer's page.
