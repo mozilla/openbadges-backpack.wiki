@@ -27,6 +27,18 @@ Presents the user with a modal dialog that requests their consent to add the iss
 
 * `INVALID` means that the assertion URL provided exists and is well-formed, but is not valid. For instance, the recipient of the assertion may not be the currently logged-in user.
 
+## Using the API
+
+The Mozilla Open Badges hosted issuer API is easy to integrate into your projects, making it possible to easily push badges from your system into the Mozilla hosted Backpack.  Start by including the API Javascript:
+
+<code><script src="http://beta.openbadges.org/issuer.js"></script></code> either in the <code><head></code> of your application, or before you make any API calls. Once you've included the API, you'll have access to the <code>OpenBadges.issue</code> function.  The function takes two arguments, an array of url's which each represent a hosted assertion, and a callback function that is called on completion of the dialogue with the user.
+
+An example usage of the API:
+
+<code>OpenBadges.issue([url1, url2], function(errors, successes) { //do something });</code>
+
+When OpenBadges.issue is called, the user is presented with a lightboxed dialogue that allows them to accept the badges, which will then be included in their Mozilla hosted backpack.
+
 ## Threat Model
 
 The reason we're even presenting the user with a dialog is because we want to prevent badge spamming, whereby third-party issuers spam a user's backpack with badges that they don't want. Consequently, we need the backpack to ask for the user's consent. This will be accomplished via an iframe embedded in the issuer's page.
