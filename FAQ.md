@@ -8,3 +8,7 @@ http://beta.openbadges.org/issuer/assertion.
 
 You'll get a JSON response that includes an "exists" boolean.  If the badge
 is already in their backpack, it will return True, False otherwise.
+
+## Do I need to pre-bake a badge before I submit it via the Issuer API?
+
+A: No, baking (the process of adding badge meta-data to the PNG image) happens as a part of the [Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API). However, if a badge is meant to be portable, and added to the backpack through the upload interface, then the badge needs to have assertion meta data baked in.
