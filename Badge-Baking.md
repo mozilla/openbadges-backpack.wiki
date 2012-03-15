@@ -70,7 +70,7 @@ should treat it as binary. More than likely this means saving it to a file.
 
 ## Awarding
 
-### If you are building a new system, we strongly recommend using [the JavaScript Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API) for awarding badges. We will eventually either restrict or totally end the ability to award from the baking service.** 
+### If you are building a new system, we strongly recommend using [the JavaScript Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API) for awarding badges. We will eventually either restrict or totally end the ability to award from the baking service.
 
 Currently the baking service can also be used to push badges to a user's
 backpack.  There are two things to note:
