@@ -69,6 +69,7 @@ prepared badge -- the raw PNG data will be the body of the response and you
 should treat it as binary. More than likely this means saving it to a file.
 
 ## Awarding
+** If you are building a new system, we strongly recommend using [the JavaScript Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API) for awarding badges. We will eventually either restrict or totally end the ability to award from the baking service.** 
 
 Currently the baking service can also be used to push badges to a user's
 backpack.  There are two things to note:
@@ -80,6 +81,6 @@ modify when you code it**
 badges after making sure your badges are how you want them.
 
 If when you bake a badge you also want to push it,
-pass `award=true` as another query parameter. In the response there will be an
+pass `award=<email address of recipient>` as another query parameter. In the response there will be an
 extra header, `x-badge-awarded` that will either be the email address of the
 recipient on success, or false on failure.
