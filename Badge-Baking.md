@@ -83,6 +83,3 @@ If when you bake a badge you also want to push it,
 pass `award=true` as another query parameter. In the response there will be an
 extra header, `x-badge-awarded` that will either be the email address of the
 recipient on success, or false on failure.
-
-## Code samples
-TODO
