@@ -60,7 +60,8 @@ types {
 ## Example assertion (with optional fields)
 ```javascript
 {
-  "recipient": "bimmy@example.com",
+  "recipient": "sha256$2ad891a61112bb953171416acc9cfe2484d59a45a3ed574a1ca93b47d07629fe",
+  "salt": "hashbrowns",
   "evidence": "/badges/html5-basic/bimmy",
   "expires": "2013-06-01",
   "issued_on": "2011-06-01",
@@ -84,7 +85,8 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 ## Field Descriptions
 
 ### Required
-* **recipient**: E-mail address for the user recieving the badge.
+* **recipient**: Salted hash of the user's email address. Takes this form: <algorithm>$<hash(email + salt)>. We recommend using sha256, but we also support sha512 and md5.
+* **salt**: The salt used in the above hash construction.
 * **badge**: The structure describing the badge.
     * **version**: The version of the spec/hub this manifest is compatible with. *Use "0.5.0" for the beta.*
     * **name**: Human-readable name of the badge being issued. *Maximum of 128 characters.*
@@ -99,8 +101,8 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 
 ### Optional
 * **evidence**: User-specific URL with information about this specific badge instance. Should contain information about how the specific user earned the badge.
-* **expires**: Date when the badge expires. If omitted, the badge never expires. The badge is not removed from the user's backpack after the expires date – there will be some visual/technical indicator that the badge is expired and needs to be re-upped. *Must be formatted "YYYY-MM-DD"*
-* **issued_on**: Date when badge was issued. If omitted, the issue date will be set to whenever the hub recieved the badge.  *Must be formatted "YYYY-MM-DD"*
+* **expires**: Date when the badge expires. If omitted, the badge never expires. The badge is not removed from the user's backpack after the expires date – there will be some visual/technical indicator that the badge is expired and needs to be re-upped. *Must be formatted YYYY-MM-DD or a unix timestamp*
+* **issued_on**: Date when badge was issued. If omitted, the issue date will be set to whenever the hub received the badge.  *Must be formatted YYYY-MM-DD or a unix timestamp*
 
 NOTE: We've discussed having an additional field that is customizable by the
 user - so that the user could add a personal evidence URL, or could add
