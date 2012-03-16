@@ -1,4 +1,5 @@
 # Mozilla OpenBadges
+## Badge plumbing for all!
 
 Hi, welcome to the Mozilla OpenBadges wiki.  For an overview of the OpenBadges project, and to earn your first OBI compliant badge, see [OpenBadges.org](http://openbadges.org).  If you want to play around with Mozilla's hosted version of this code, you can create your own Badge Backpack at [beta.openbadges.org](http://beta.openbadges.org).
 
@@ -11,8 +12,14 @@ A full list of wiki pages is available [here](https://github.com/mozilla/openbad
  * If you want to [issue a badge](Issuer-API).
  * Some tech focused [FAQ's](FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
 
+## I want to help, how?
+
 If you're interested in contributing to the project (hurray! you should!) the place to start is the official [README](http://github.com/mozilla/openbadges).  Join our [Google Group](https://groups.google.com/forum/#!forum/openbadges), and look for us on IRC at irc.mozilla.org/6667 #badges, specifically the tech team:
 
  * Brian Brennan (tech lead) [brianloveswords](http://github.com/brianloveswords)
  * Mike Larrson (developer) [stennington](http://github.com/stennington)
  * Chris McAvoy (product lead) [cmcavoy](http://github.com/cmcavoy)
+
+You can also jump in right away by picking up a ticket and working on it.  We've marked a handful of tickets as "[Volunteer On-boarding](https://github.com/mozilla/openbadges/issues?labels=volunteer+on-ramp&sort=created&direction=desc&state=open&page=1)," which is a reasonable place to jump in and get started.  However, if you're really into it, feel free to just pick up a big issue and run with it.  Make sure you comment in the issue so we know you're working on it.
+
+If you're new to contributing to an open source project on Github, start here - [How to fork a Github repository](http://help.github.com/fork-a-repo/).  Once you've made your changes to your fork, send them to us as a pull request, mentioning the issue you're addressing in the pull request description.  
