@@ -1,1 +1,18 @@
-Welcome to the openbadges wiki!
+# Mozilla OpenBadges
+
+Hi, welcome to the Mozilla OpenBadges wiki.  For an overview of the OpenBadges project, and to earn your first OBI compliant badge, see [OpenBadges.org](http://openbadges.org).  If you want to play around with Mozilla's hosted version of this code, you can create your own Badge Backpack at [beta.openbadges.org](http://beta.openbadges.org).
+
+This wiki is focused on documenting the Open Badges Infrastructure reference implementation (OBI).  This code runs [beta.openbadges.org](http://beta.openbadges.org), and acts as the pipes that keep the larger badges ecosystem humming.  The goal of the code (and the project) is to provide a user-centric backpack that allows badge earners to collect OBI compliant badges from multiple badge issuers.  The user then has the option of displaying the badges wherever they'd like.
+
+A full list of wiki pages is available [here](https://github.com/mozilla/openbadges/wiki/_pages).  Depending on your reasons for being here, these pages are probably useful,
+
+ * If you want to understand the [assertion system](Assertions).
+ * If you want to [bake a badge](Badge-Baking).
+ * If you want to [issue a badge](Issuer-API).
+ * Some tech focused [FAQ's](FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
+
+If you're interested in contributing to the project (hurray! you should!) the place to start is the official [README](http://github.com/mozilla/openbadges).  Join our [Google Group](https://groups.google.com/forum/#!forum/openbadges), and look for us on IRC at irc.mozilla.org/6667 #badges, specifically the tech team:
+
+ * Brian Brennan (tech lead) [brianloveswords](http://github.com/brianloveswords)
+ * Mike Larrson (developer) [stennington](http://github.com/stennington)
+ * Chris McAvoy (product lead) [cmcavoy](http://github.com/cmcavoy)
