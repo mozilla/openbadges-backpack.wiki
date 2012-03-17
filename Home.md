@@ -7,9 +7,9 @@ This wiki is focused on documenting the Open Badges Infrastructure reference imp
 
 A full list of wiki pages is available [here](https://github.com/mozilla/openbadges/wiki/_pages).  Depending on your reasons for being here, these pages are probably useful,
 
- * If you want to understand the [assertion system](Assertions).
- * If you want to [bake a badge](Badge-Baking).
- * If you want to [issue a badge](Issuer-API).
+ * If you want to understand the [assertion system](../Assertions).
+ * If you want to [bake a badge](../Badge-Baking).
+ * If you want to [issue a badge](../Issuer-API).
  * Some tech focused [FAQ's](FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
 
 ## I want to help, how?
