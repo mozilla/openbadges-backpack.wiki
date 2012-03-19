@@ -9,7 +9,7 @@ Assertions.
 # Hosted
 
 A hosted assertion is a file containing a well-formatted badge assertion in
-JSON served with the content-type `application/json`.
+JSON served with the content-type `application/json`. This should live at a stable URL on your server -- it is the source of truth for the badge and any future verification attempt will hit that URL to make sure the badge exists and was issued by you.
 
 ## Setting Content-Type
 
