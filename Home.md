@@ -17,7 +17,7 @@ A full list of wiki pages is available [here](https://github.com/mozilla/openbad
 If you're interested in contributing to the project (hurray! you should!) the place to start is the official [README](http://github.com/mozilla/openbadges).  Join our [Google Group](https://groups.google.com/forum/#!forum/openbadges), and look for us on IRC at irc.mozilla.org/6667 #badges, specifically the tech team:
 
  * Brian Brennan (tech lead) [brianloveswords](http://github.com/brianloveswords)
- * Mike Larrson (developer) [stennington](http://github.com/stenington)
+ * Mike Larsson (developer) [stenington](http://github.com/stenington)
  * Chris McAvoy (product lead) [cmcavoy](http://github.com/cmcavoy)
 
 You can also jump in right away by picking up a ticket and working on it.  We've marked a handful of tickets as "[Volunteer On-boarding](https://github.com/mozilla/openbadges/issues?labels=volunteer+on-ramp&sort=created&direction=desc&state=open&page=1)," which is a reasonable place to jump in and get started.  However, if you're really into it, feel free to just pick up a big issue and run with it.  Make sure you comment in the issue so we know you're working on it.
