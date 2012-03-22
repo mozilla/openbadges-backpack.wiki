@@ -1,4 +1,4 @@
-# Signed
+## Signed
 
 In the future we will support signed assertions, which will mean signing a
 badge assertion with your private key and hosting a public key at a well
@@ -6,50 +6,50 @@ known, public URL. In the even more distant future, we will probably try to
 support DNSSEC for public key discovery. For now, we only support Hosted
 Assertions.
 
-# Hosted
+## Hosted
 
 A hosted assertion is a file containing a well-formatted badge assertion in
 JSON served with the content-type `application/json`. This should live at a stable URL on your server -- it is the source of truth for the badge and any future verification attempt will hit that URL to make sure the badge exists and was issued by you.
 
-## Setting Content-Type
+### Setting Content-Type
 
 In the examples below `badge_assertion` is a native dictionary, hash
 or associative array. `badge_assertion_json` is a prepared JSON string.
 
-### PHP
+#### PHP
 ```javascript
 // Do this before doing anything that starts a response
 header('Content-Type: application/json');
 ```
 
-### Drupal 6
+#### Drupal 6
 ```javascript
 // do not use drupal_json -- it sets the wrong header
 drupal_add_http_header('Content-Type', 'application/json');
 echo drupal_to_js(badge_assertion);
 ```
-### Drupal 7
+#### Drupal 7
 ```javascript
 drupal_json_output(badge_assertion);
 ```
 
-### Django
+#### Django
 ```python
 HttpResponse(badge_assertion_json, mimetype='application/json')
 ```
 
-### Rails
+#### Rails
 ```ruby
 render :json => badge_assertion
 ```
 
-### Apache
+#### Apache
 ```apache
 # Save your assertions as .json files and add this to your httpd.conf
 AddType application/json        json
 ```
 
-### Nginx
+#### Nginx
 ```nginx
 # In your server context, add the following:
 types {
@@ -57,7 +57,7 @@ types {
 }
 ```
 
-## Example assertion (with optional fields)
+### Example assertion (with optional fields)
 ```javascript
 {
   "recipient": "sha256$2ad891a61112bb953171416acc9cfe2484d59a45a3ed574a1ca93b47d07629fe",
@@ -82,9 +82,9 @@ types {
 ```
 NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to resolve it.
 
-## Field Descriptions
+### Field Descriptions
 
-### Required
+#### Required
 * **recipient**: Salted hash of the user's email address. Takes this form: `<algorithm>$<hash(email + salt)>`. We recommend using sha256, but we also support sha512 and md5.
 * **salt**: The salt used in the above hash construction.
 * **badge**: The structure describing the badge.
@@ -99,7 +99,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
         * **org**: (OPTIONAL) Organization for which the badge is being issued. Another example is if a scout badge is being issued, the "name" could be "Boy Scouts" and the "org" could be "Troop #218"
         * **contact**: (OPTIONAL) A human-monitored email address associated with the issuer.
 
-### Optional
+#### Optional
 * **evidence**: User-specific URL with information about this specific badge instance. Should contain information about how the specific user earned the badge.
 * **expires**: Date when the badge expires. If omitted, the badge never expires. The badge is not removed from the user's backpack after the expires date – there will be some visual/technical indicator that the badge is expired and needs to be re-upped. *Must be formatted YYYY-MM-DD or a unix timestamp*
 * **issued_on**: Date when badge was issued. If omitted, the issue date will be set to whenever the hub received the badge.  *Must be formatted YYYY-MM-DD or a unix timestamp*
