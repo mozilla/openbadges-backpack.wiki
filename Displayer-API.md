@@ -10,23 +10,20 @@ Queries are http requests that return 'text/json' responses.  Queries are based 
 
 A backpack user can expose groups of badges as public groups.  A users public groups are listed in JSON format at, <code>/displayer/[userid]/groups.json</code>.  An example response,
 
-<code>
-{    
-  'userid' : 123456,
-  'groups': [{ 'groupid': 123456,
-              'name'   : "My very fancy group",
-              'badges' : 12
-            }, ...
-</code>
+    {    
+      'userid' : 123456,
+      'groups': [{ 'groupid': 123456,
+                  'name'   : "My very fancy group",
+                  'badges' : 12
+                }, ...
 
 A list of badges in a public group is exposed through the call, <code>/displayer/[userid]/group/[groupid].json</code>. An example response,
 
-<code>
-{
-  'userid'  : 123456,
-  'groupid' : 123456,
-  'badges'  : [{ 'badge assertion goes here' }]
-</code>
+    {
+      'userid'  : 123456,
+      'groupid' : 123456,
+      'badges'  : [{ 'badge assertion goes here' }]
+
 
 ## Widgets
 
