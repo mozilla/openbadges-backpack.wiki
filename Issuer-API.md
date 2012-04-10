@@ -1,3 +1,4 @@
+Technical Documentation below. Want to take a step back? Check out the [Issuer Onboarding Docs](https://wiki.mozilla.org/Badges/Onboarding-Issuer)
 The Issuer API is a script that can be dropped-in to any badge issuer's website to provide a way for users to add an issuer's badges to their backpack.
 
 There's no need to bake the badges yourself.  The API takes care of it for you.  The badge creation workflow is simple!
