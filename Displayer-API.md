@@ -1,3 +1,5 @@
+Technical Documentation below. Want to take a step back? Check out the [Displayer Onboarding Docs](https://github.com/mozilla/openbadges/wiki/Displayer-API).
+
 The Displayer API is in active development.  This draft spec describes anticipated functionality and usage.
 
 ![Under Construction](http://i143.photobucket.com/albums/r132/Reuling_63/Gif/under-construction1w.gif)
