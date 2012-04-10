@@ -10,6 +10,7 @@ A full list of wiki pages is available [here](https://github.com/mozilla/openbad
  * If you want to understand the [assertion system](wiki/Assertions).
  * If you want to [bake a badge](wiki/Badge-Baking).
  * If you want to [issue a badge](wiki/Issuer-API).
+ * If you want to [display a badge](wiki/Displayer-API).
  * Some tech focused [FAQ's](wiki/FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
 
 ## I want to help, how?
