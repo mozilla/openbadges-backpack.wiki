@@ -1,4 +1,4 @@
-Technical Documentation below. Want to take a step back? Check out the [Displayer Onboarding Docs](https://github.com/mozilla/openbadges/wiki/Displayer-API).
+Technical Documentation below. Want to take a step back? Check out the [Displayer Onboarding Docs](https://wiki.mozilla.org/Badges/Onboarding-Displayer).
 
 The Displayer API is in active development.  This draft spec describes anticipated functionality and usage.
 
