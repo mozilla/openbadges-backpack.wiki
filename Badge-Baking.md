@@ -2,7 +2,7 @@
 
 ## Hosting an assertion
 To bake a badge, you must be hosting a badge assertion on your
-site. [See the Assertions page for details](https://github.com/mozilla/openbadges/wiki/Assertions). Note that currently you have to continue to host the assertion indefinitely. We'll be changing this in early Q2 when we roll out signed assertions.
+site. [See the Assertions page for details](https://github.com/mozilla/openbadges/wiki/Assertions). Note that currently you have to continue to host the assertion indefinitely. We'll be changing this in Q3 when we roll out signed assertions.
 
 ## What actually gets put into the badge
 We store the URL to your hosted badge assertion in the badge in a `tEXt` chunk, by the keyword `openbadges`.  Currently the assertion itself is NOT stored in the badge (meaning nobody can open it up and hex edit it to be whatever they want).
