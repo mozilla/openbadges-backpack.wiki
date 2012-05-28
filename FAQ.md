@@ -19,4 +19,4 @@ A: there are a couple of locations you can read more about assertions;
 * https://github.com/mozilla/openbadges/wiki/Assertions
 * https://wiki.mozilla.org/Badges/Onboarding-Issuer
 
-Signed assertions will be available in the second half of 2012. Once implemented the issuer will only need to host the public key at a stable URL, therefore all badges (of the same type) issued can be verified against this one public key. Signing key url will be from your domain, similar to how we verify hosted assertions. 
+Signed assertions will be available in the second half of 2012. Once implemented the issuer will only need to host the public key at a stable URL, therefore all badges (of the same type) issued can be verified against this one public key. Signing key URL will be from your domain, similar to how we verify hosted assertions. 
