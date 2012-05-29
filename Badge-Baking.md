@@ -9,7 +9,7 @@ We store the URL to your hosted badge assertion in the badge in a `tEXt` chunk, 
 
 ## Using the API
 
-Check out this helpful [blogpost by Billy Meinke](http://billymeinke.wordpress.com/2012/05/24/open-badges-want-to-make-your-own-badges-by-hand-heres-how/) to help you get started on badge baking. 
+*Check out this helpful [blogpost by Billy Meinke](http://billymeinke.wordpress.com/2012/05/24/open-badges-want-to-make-your-own-badges-by-hand-heres-how/) to help you get started on badge baking. 
 
 You're http://example.com and you want to issue badges. You have a hosted assertion
 at http://example.com/best-examples-badge.json.
