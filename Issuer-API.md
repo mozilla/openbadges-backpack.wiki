@@ -11,6 +11,8 @@ There's no need to bake the badges yourself.  The API takes care of it for you. 
 
 ![Liz](http://i705.photobucket.com/albums/ww53/essie_bucket/funny-gif-self-high-five-Liz-Lemon.gif)
 
+*Check out this [helpful blogpost](http://weblog.lonelylion.com/2012/03/22/earn-a-badge-issue-a-badge/) by our own Product Lead, Chris McAvoy to help you get started on issuing badges with the Issuer API.  
+
 ## Methods
 
 The Issuer API provides the following methods.
