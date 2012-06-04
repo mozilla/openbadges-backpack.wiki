@@ -13,6 +13,10 @@ is already in their backpack, it will return True, False otherwise.
 
 A: No, baking (the process of adding badge meta-data to the PNG image) happens as a part of the [Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API). However, if a badge is meant to be portable, and added to the backpack through the upload interface, then the badge needs to have assertion meta data baked in.
 
+# Questions to be answered?
+
+* Can we use subdomains and ports within the json message?
+
 ## How does signed assertion work?
 
 A: there are a couple of locations you can read more about assertions;
