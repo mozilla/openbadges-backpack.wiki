@@ -23,4 +23,4 @@ Signed assertions will be available in the second half of 2012. Once implemented
 
 
 # Questions to be answered?
-* Can we use subdomains and ports within the json message?
+* Can we use subdomains and ports within the json message / file?
