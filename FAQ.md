@@ -25,3 +25,7 @@ Signed assertions will be available in the second half of 2012. Once implemented
 # Questions to be answered?
 * Can we use subdomains and ports within the json message / file? - https://groups.google.com/d/topic/openbadges/Kc2M2cYWeog/discussion
 * Why do I get the error, "{"message":"Unexpected content-type: Response is `text/plain`, but expected `application/json`","name":"ContentTypeError"}" - you need to set the correct content-type; https://github.com/mozilla/openbadges/wiki/Assertions
+* What does this mean? Some of my links return images from the openbadges.org/baker, but some throw this error.<br/>
+{"status":"failure","error":"processing","reason":"could not write data to PNG: Error: could not bake badge: Error: key already exists."} - https://groups.google.com/d/topic/openbadges/TR1p58DoyUI/discussion
+
+
