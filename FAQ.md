@@ -29,6 +29,6 @@ Signed assertions will be available in the second half of 2012. Once implemented
 {"status":"failure","error":"processing","reason":"could not write data to PNG: Error: could not bake badge: Error: key already exists."} - https://groups.google.com/d/topic/openbadges/TR1p58DoyUI/discussion
 * What APIs are available to determine the state/validity of a badge? - https://groups.google.com/d/topic/openbadges/5DcMbeLDqSg/discussion
 * How do I not have the earners email as plain text in the json message / file? - hash the email combined with the salt. - https://groups.google.com/d/topic/openbadges/mlX60LW9jMM/discussion
-Is there an RSS / Atom feed available for users or groups? - Not yet - https://groups.google.com/d/topic/openbadges/wsIQVw48bXI/discussion
+* Is there an RSS / Atom feed available for users or groups? - Not yet - https://groups.google.com/d/topic/openbadges/wsIQVw48bXI/discussion
 
 
