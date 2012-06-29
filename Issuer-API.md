@@ -8,6 +8,7 @@ There's no need to bake the badges yourself.  The API takes care of it for you. 
  2. Create and host the badge PNG, this is a single PNG for all badges, not a single physical PNG per issued badge.
  3. Integrate your site with the backpack via the Issuer API!
  4. High five yourself, you're issuing badges!
+ 5. editado
 
 ![Liz](http://i705.photobucket.com/albums/ww53/essie_bucket/funny-gif-self-high-five-Liz-Lemon.gif)
 
