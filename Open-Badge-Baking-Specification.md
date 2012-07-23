@@ -12,8 +12,9 @@ Data MUST be in the form of serialized JSON. The following fields are
 REQUIRED:
 - `method`: Verification method of the badge. Currently the only defined
   value in this specification is “hosted”. Value is case-insensitive.
-- `assertionUrl`: URL where the assertion is hosted. SHOULD ensure
-  validity of badge before baking.
+- `assertionUrl`: URL where the assertion is hosted. Baker SHOULD ensure
+  validity of badge by doing a GET request on the URL and processing the
+  body of the response.
   
 The following fields are OPTIONAL
 - `version`: Version of the OpenBadge Baking Specification. This may be
@@ -36,6 +37,10 @@ specification is zlib inflate/deflate.
 
 Translated keyword SHOULD be blank.
 
+Existing chunks in the stream MUST NOT be modified. The new iTXt chunk
+can be added anywhere in the stream so long as it's valid according to
+the PNG specification.x`
+
 #### Psuedo-example
 
 ```
@@ -49,3 +54,28 @@ Translated keyword: ''
 <null separator>
 Text: '{"method": "hosted", "assertionUrl": "http://example.com/badge.json"}'
 ```
+
+### Reading badge data
+
+Chunk parsing can stop at the first iTXt field that has the “openbadge”
+keyword.
+
+if the JSON cannot be deserialized, the badge is invalid and should not
+be processed.
+
+`method` MUST be “hosted”, case-insensitive. If any other value is
+supplied, badge is invalid and should not be processed.
+
+A GET request MUST be performed on the `assertionUrl`. Response
+status should be `200` or `3xx`. If anything else is received, the badge
+cannot be verified. A reader can choose whether to reject the badge or
+try to process later if it is suspected that the problem is temporary.
+
+If `assertionHash` is suplied, a reader SHOULD compare the hash to the
+body of the response from the GET request. It is up to the reader to
+determine the appropriate action to take when a mismatch is found.
+
+If the response is in the `3xx` range, a reader MUST follow the redirect
+until a `200` response is received.
+
+The response MUST deserialize into a valid badge assertion.
