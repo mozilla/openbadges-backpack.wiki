@@ -1,3 +1,5 @@
+WORK IN PROGRESS.
+
 version 2
 
 ## PNGs
@@ -34,5 +36,18 @@ specification is zlib inflate/deflate.
 
 Translated keyword SHOULD be blank.
 
-### De-baking
+#### Psuedo-example
+
+```
+Keyword: 'openbadge'
+<null separator>
+Compression flag: 0
+Compression method: 0
+Language tag: 'json'
+<null separator>
+Translated keyword: ''
+<null separator>
+Text: '{"method": "hosted", "assertionUrl": "http://example.com/badge.json"}'
+```
+
 
