@@ -55,6 +55,8 @@ Translated keyword: ''
 Text: '{"method": "hosted", "assertionUrl": "http://example.com/badge.json"}'
 ```
 
+***
+
 ### Reading badge data
 
 Chunk parsing can stop at the first iTXt field that has the “openbadge”
