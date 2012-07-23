@@ -34,7 +34,7 @@ You can also hit http://beta.openbadges.org/displayer/convert/email in your brow
 
 ## REST Queries
 
-Queries are http requests that return 'text/json' responses.  Queries are based on a users' userid.  All queries accept an optional <code>?callback=[function_name]</code> for JSONP style wrapping of responses.
+Queries are http requests that return `application/json` responses.  Queries are based on a users' userid.  All endpoints send Cross-origin Resource Sharing headers, so you can use XHR requests directly; however, if preferred or necessary, all queries accept an optional <code>?callback=[function_name]</code> for JSONP style wrapping of responses.
 
 A backpack user can expose groups of badges as public groups.  A users public groups are listed in JSON format at, <code>/displayer/[userid]/groups.json</code>.  An example response,
 
