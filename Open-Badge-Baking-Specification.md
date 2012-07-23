@@ -25,8 +25,8 @@ The following fields are OPTIONAL
   form of “<algorithm>$<hash>”, e.g.,
   “sha256$98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4”.
 
-The serialized JSON MUST be stored in the `iTXt` chunk with the keyword
-“openbadge”. An image MUST NOT have more than one `iTXt` chunk with
+The serialized JSON MUST be stored in the iTXt chunk with the keyword
+“openbadge”. An image MUST NOT have more than one iTXt chunk with
 the “openbadge” keyword.
 
 Language tag SHOULD be “json”. Tag is case-insensitive.
