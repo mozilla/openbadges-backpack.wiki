@@ -61,13 +61,12 @@ Widgets to display badges on a users' collection of sites should use the JSON fe
 If you're using [openbadges.org](http://beta.openbadges.org/backpack/login) as your backpack, you can use [badgewidgethack](http://badgewidgethack.org/) to get embed code to display your badges on a site.
 
 Follow the instructions on badgetwidgethack to get your Mozilla Open Badge Infrastructure user ID and enter it to retrieve the embed code, which looks like this:
-```javascript
-<div id="bhwidget">. . .</div>
+```html
+<div id="bhwidget">…</div>
 
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>    
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.2/jquery.min.js"></script>
 
 <script type="text/javascript">
-
 var url = "http://beta.openbadges.org/displayer/5797/group/1957.json";
 $.getJSON(url, function(data) {
   var i = 0;
