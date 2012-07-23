@@ -22,7 +22,7 @@ The following fields are OPTIONAL
 - `assertionHash`: Hashed representation of the contents at
   “assertionUrl”. This can be used to verify that the badge assertion
   has not changed since the time of baking. If provided, MUST be in the
-  form of “<algorithm>$<hash>”, e.g.,
+  form of “[algorithm]$[hash]”, e.g.,
   “sha256$98ea6e4f216f2fb4b69fff9b3a44842c38686ca685f3f55dc48c5d3fb1107be4”.
 
 The serialized JSON MUST be stored in the iTXt chunk with the keyword
