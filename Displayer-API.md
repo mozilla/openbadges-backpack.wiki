@@ -2,14 +2,19 @@ Technical Documentation below. Want to take a step back? Check out the [Displaye
 
 Please send questions and comments to the [Google Group](https://groups.google.com/forum/#!forum/openbadges).
 
-## Converting email -> user ID
+## Converting email → user ID
 
 We avoid using email directly in the displayer API to discourage hardcoding email addresses. Instead, we use the internal userID and provide a conversion service:
 
 ```bash
 $ curl -X POST -d "email=brian@mozillafoundation.org" http://beta.openbadges.org/displayer/convert/email
 {"status":"okay","email":"brian@mozillafoundation.org","userId":21}
+
+$ curl -X POST -d "email=nonexistant@example.com" http://beta.openbadges.org/displayer/convert/email
+{"status":"missing","error":"Could not find a user by the email address `nonexistant@example.com`"}
 ```
+
+(Note: a successful query will respond with an HTTP status of `200 OK` and an unsuccessful query will respond with `404 Not Found`)
 
 You can also hit http://beta.openbadges.org/displayer/convert/email in your browser for a user interface.
 
