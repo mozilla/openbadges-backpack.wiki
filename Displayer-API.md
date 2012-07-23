@@ -4,17 +4,31 @@ Please send questions and comments to the [Google Group](https://groups.google.c
 
 ## Converting email → user ID
 
-We avoid using email directly in the displayer API to discourage hardcoding email addresses. Instead, we use the internal userID and provide a conversion service:
+We avoid using email directly in the displayer API to discourage hardcoding email addresses. Instead, we use the internal userID and provide a conversion service at http://beta.openbadges.org/displayer/convert/email. Here are some examples using `curl` (with irrelevant response headers omitted):
 
 ```bash
-$ curl -X POST -d "email=brian@mozillafoundation.org" http://beta.openbadges.org/displayer/convert/email
-{"status":"okay","email":"brian@mozillafoundation.org","userId":21}
+$ curl -i -X POST -d "email=brian@mozillafoundation.org" http://beta.openbadges.org/displayer/convert/email
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 
-$ curl -X POST -d "email=nonexistant@example.com" http://beta.openbadges.org/displayer/convert/email
+{"status":"okay","email":"brian@mozillafoundation.org","userId":21}
+```
+
+```bash
+$ curl -i -X POST -d "email=nonexistant@example.com" http://beta.openbadges.org/displayer/convert/email
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+
 {"status":"missing","error":"Could not find a user by the email address `nonexistant@example.com`"}
 ```
 
-(Note: a successful query will respond with an HTTP status of `200 OK` and an unsuccessful query will respond with `404 Not Found`)
+```bash
+$ curl -i -X POST -d "snailmail=what@example.com" http://beta.openbadges.org/displayer/convert/email
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+
+{"status":"invalid","error":"missing `email` parameter"}%
+```
 
 You can also hit http://beta.openbadges.org/displayer/convert/email in your browser for a user interface.
 
