@@ -2,6 +2,17 @@ Technical Documentation below. Want to take a step back? Check out the [Displaye
 
 Please send questions and comments to the [Google Group](https://groups.google.com/forum/#!forum/openbadges).
 
+## Converting email -> user ID
+
+We avoid using email directly in the displayer API to discourage hardcoding email addresses. Instead, we use the internal userID and provide a conversion service:
+
+```bash
+$ curl -X POST -d "email=brian@mozillafoundation.org" http://beta.openbadges.org/displayer/convert/email
+{"status":"okay","email":"brian@mozillafoundation.org","userId":21}
+```
+
+You can also hit http://beta.openbadges.org/displayer/convert/email in your browser for a user interface.
+
 ## REST Queries
 
 Queries are http requests that return 'text/json' responses.  Queries are based on a users' userid.  All queries accept an optional <code>?callback=[function_name]</code> for JSONP style wrapping of responses.
