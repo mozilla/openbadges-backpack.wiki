@@ -39,7 +39,7 @@ Translated keyword SHOULD be blank.
 
 Existing chunks in the stream MUST NOT be modified. The new iTXt chunk
 can be added anywhere in the stream so long as it's valid according to
-the PNG specification.x`
+the PNG specification.
 
 #### Psuedo-example
 
