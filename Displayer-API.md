@@ -27,7 +27,7 @@ $ curl -i -X POST -d "snailmail=what@example.com" http://beta.openbadges.org/dis
 HTTP/1.1 400 Bad Request
 Content-Type: application/json; charset=utf-8
 
-{"status":"invalid","error":"missing `email` parameter"}%
+{"status":"invalid","error":"missing `email` parameter"}
 ```
 
 You can also hit http://beta.openbadges.org/displayer/convert/email in your browser for a user interface.
