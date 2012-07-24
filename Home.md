@@ -21,6 +21,8 @@ If you're interested in contributing to the project (hurray! you should!) the pl
  * Mike Larsson (developer) [stenington](http://github.com/stenington)
  * Chris McAvoy (product lead) [cmcavoy](http://github.com/cmcavoy)
 
+If you need help using IRC, [reading this wiki will help you get started](https://wiki.mozilla.org/IRC).
+
 You can also jump in right away by picking up a ticket and working on it.  We've marked a handful of tickets as "[Volunteer On-boarding](https://github.com/mozilla/openbadges/issues?labels=volunteer+on-ramp&sort=created&direction=desc&state=open&page=1)," which is a reasonable place to jump in and get started.  However, if you're really into it, feel free to just pick up a big issue and run with it.  Make sure you comment in the issue so we know you're working on it.
 
 If you're new to contributing to an open source project on Github, start here - [How to fork a Github repository](http://help.github.com/fork-a-repo/).  Once you've made your changes to your fork, send them to us as a pull request, mentioning the issue you're addressing in the pull request description.  
