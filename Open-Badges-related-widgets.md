@@ -7,3 +7,4 @@
 * [https://github.com/davelester/WPBadger](https://github.com/davelester/WPBadger) -- WPBadger is a simple WordPress plugin for issuing badges and adding them to a user's Open Badges backpack.
 * [https://github.com/davelester/WPBadgeDisplay](https://github.com/davelester/WPBadgeDisplay) -- WPBadgeDisplay is a WordPress plugin for displaying Open Badges on your blog.
 * [https://github.com/halbo5/JomBadger/wiki](https://github.com/halbo5/JomBadger/wiki) -- JomBadger is a component for Joomla for creating, managing, issueing and displaying badges.
+* [http://docs.moodle.org/dev/openbadges](http://docs.moodle.org/dev/openbadges) -- Integrating into Moodle as issuer/displayer and Mahara as displayer
