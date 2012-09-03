@@ -1,4 +1,4 @@
-# PHP
+## PHP
 ```php
 <?php
 function hashEmailAddress($email, $salt) {
@@ -7,7 +7,7 @@ function hashEmailAddress($email, $salt) {
 ?>
 ```
 
-# Ruby
+## Ruby
 ```ruby
 require 'digest'
 def hashEmailAddress(email, salt)
@@ -15,14 +15,14 @@ def hashEmailAddress(email, salt)
 end
 ```
 
-# Python
+## Python
 ```python
 import hashlib
 def hashEmailAddress(email, salt):
     return 'sha256$' + hashlib.sha256(email + salt).hexdigest();
 ```
 
-# Node.js
+## Node.js
 ```js
 var crypto = require('crypto');
 function hashEmailAddress(email, salt) {
