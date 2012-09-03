@@ -87,7 +87,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 ### Field Descriptions
 
 #### Required
-* **recipient**: Salted hash of the user's email address. Takes this form: `<algorithm>$<hash(email + salt)>`. We recommend using sha256, but we also support sha512 and md5.
+* **recipient**: Salted hash of the user's email address. Takes this form: `<algorithm>$<hash(email + salt)>`. We recommend using sha256, but we also support sha512 and md5. For help, see the wiki page [how to hash & salt in various languages](https://github.com/mozilla/openbadges/wiki/How-to-hash-&-salt-in-various-languages.)
 * **salt**: The salt used in the above hash construction.
 * **badge**: The structure describing the badge.
     * **version**: The version of the spec/hub this manifest is compatible with. *Use "0.5.0" for the beta.*
