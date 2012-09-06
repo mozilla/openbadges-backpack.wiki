@@ -56,7 +56,7 @@ When the template is loaded, its `./views/templatename.hogan.js` is added to the
 
 ### A note on frontend development involving badge dropping and other interaction behaviours
 
-`./static/js/backpack.js` defines a number of interactions and behaviours in terms of which event should be listened to on which elements, based on CSS selector, mapping to which JS function. However, the way it does this may seem a bit unusual: page fragments are marked as mapping to specific Backbone.js views, with event handling defined like this:
+`./static/js/backpack.js` defines a number of interactions and behaviours in terms of which event should be listened to on which elements, based on CSS selector, mapping to which JS function. However, the way it does this may seem a bit unusual for people unfamiliar with [Backbone.js](http://backbonejs.org): page fragments are marked as mapping to specific Backbone.js views, with event handling defined like this:
 
 ``` javascript
     Group.View = Backbone.View.extend({
@@ -79,3 +79,5 @@ When the template is loaded, its `./views/templatename.hogan.js` is added to the
 In this definition, lines like `'focus input': 'storeCurrent'` mean "listen to the `focus` event for all elements that match the CSS selector `input`. When it fires, call the function `storeCurrent` that is defined in this view.
 
 This is rather different from the plain html `on...="someJSFunction()"` approach, or the jQuery `$("...").on("event",function(){...})` approach. If you are looking for on-page behaviour, look through the event binding list in `./static/js/backpack.js`.
+
+Also note that this means that UX changes generally have to touch two files; the hogan template, to modify the HTML structure, and the `./static/js/backpack.js` file to modify the on-page interactions and behaviours
