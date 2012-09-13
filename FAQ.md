@@ -1,11 +1,17 @@
-## Why do I get  the error, "{"message":"Unexpected content-type: Response is  `text/plain`, but expected`application/json`","name":"ContentTypeError"}"?
+## Why do I get  the error, "{"message":"Unexpected content-type: Response is text/plain`, but expected`application/json`","name":"ContentTypeError"}"?
 
-A: You need to set the correct content-type. this is well described on the assertions page of the github wiki; https://github.com/mozilla/openbadges/wiki/Assertions
+A: You need to set the correct content-type. this is well described on the assertions page of the github wiki; 
+* https://github.com/mozilla/openbadges/wiki/Assertions
 
 ## Can we use subdomains and ports within the json message / file?
 
 A: Yes, subdomains and ports are suported by the Open Badges Infrastructure.
 * https://groups.google.com/d/topic/openbadges/Kc2M2cYWeog/discussion
+
+##How do I not have the earners email as plain text in the json message / file? 
+
+A: Hash the email combined with a salt value using SHA256, SHA512 or MD5 encryption;  
+* https://github.com/mozilla/openbadges/wiki/Assertions
 
 ## How do I test whether a user has a specific badge in their backpack?
 
