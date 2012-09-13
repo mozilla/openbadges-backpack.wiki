@@ -21,6 +21,10 @@ A: **Soon!** https://groups.google.com/d/topic/openbadges/o79yJIKDLps/discussi
 A: Hash the email combined with a salt value using SHA256, SHA512 or MD5 encryption;  
 * https://github.com/mozilla/openbadges/wiki/Assertions
 
+## How do we prevent spammers from getting all public badges for everyone?
+
+A:  Badges only contain a hashed + salted representation of a user's  email,  so they will be fairly useless to spammers. Also, public badges  are only  discoverable if you already know the user's email.
+
 ## How do I test whether a user has a specific badge in their backpack?
 
 A: The only way to do this currently is to log the user in through the
