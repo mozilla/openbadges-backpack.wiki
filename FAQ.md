@@ -1,3 +1,8 @@
+## Should the same salt be used for the same earner in successive badge requests or is it on a request basis and it does not matter?
+
+A:The salt value for successive requests for the same specific badge should remain the same, if the earner has earned different badges the salt value should be different or each badge.
+* https://groups.google.com/d/topic/openbadges/ga70PGVQXXk/discussion
+
 ## Why do I get  the error, "{"message":"Unexpected content-type: Response is text/plain`, but expected`application/json`","name":"ContentTypeError"}"?
 
 A: You need to set the correct content-type. this is well described on the assertions page of the github wiki; 
