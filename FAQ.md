@@ -1,3 +1,12 @@
+## Why do I get  the error, "{"message":"Unexpected content-type: Response is  `text/plain`, but expected`application/json`","name":"ContentTypeError"}"?
+
+A: You need to set the correct content-type. this is well described on the assertions page of the github wiki; https://github.com/mozilla/openbadges/wiki/Assertions
+
+## Can we use subdomains and ports within the json message / file?
+
+A: Yes, subdomains and ports are suported by the Open Badges Infrastructure.
+* https://groups.google.com/d/topic/openbadges/Kc2M2cYWeog/discussion
+
 ## How do I test whether a user has a specific badge in their backpack?
 
 A: The only way to do this currently is to log the user in through the
