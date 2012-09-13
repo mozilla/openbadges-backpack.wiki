@@ -36,6 +36,16 @@ is already in their backpack, it will return True, False otherwise.
 
 A: No, baking (the process of adding badge meta-data to the PNG image) happens as a part of the [Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API). However, if a badge is meant to be portable, and added to the backpack through the upload interface, then the badge needs to have assertion meta data baked in.
 
+## Who is responsible to issue the verification call for a badge? The Displayer?
+* on each viewing? if so, what about server load issues? 
+* or only when first displayed? what then about badge revocations?
+
+A:  The backpack handles verification. It's also possible/recommended that   the displayer independently verify. They shouldn't be verifying on  each  view, but there should be some TTL on the verification. We don't  have an  official recommendation for the length of time a badge should  live before being reverified, but it probably shouldn't be longer than  a  week.
+
+## When Issuer revokes a badge, does it need to notify OBI, or displayer, or just wait for verification & deny?
+
+A: Revoking badges is still being worked out, but the model we are working towards is verification & deny.
+
 ## How does signed assertion work?
 
 A: there are a couple of locations you can read more about assertions;
