@@ -13,7 +13,10 @@ A: You need to set the correct content-type. this is well described on the asser
 A: Yes, subdomains and ports are suported by the Open Badges Infrastructure.
 * https://groups.google.com/d/topic/openbadges/Kc2M2cYWeog/discussion
 
-##How do I not have the earners email as plain text in the json message / file? 
+## Does the OBI support SSL?
+A: **Soon!** https://groups.google.com/d/topic/openbadges/o79yJIKDLps/discussi
+
+## How do I not have the earners email as plain text in the json message / file? 
 
 A: Hash the email combined with a salt value using SHA256, SHA512 or MD5 encryption;  
 * https://github.com/mozilla/openbadges/wiki/Assertions
