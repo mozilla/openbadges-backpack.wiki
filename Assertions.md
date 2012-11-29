@@ -90,7 +90,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 * **recipient**: Salted hash of the user's email address. Takes this form: `<algorithm>$<hash(email + salt)>`. We recommend using sha256, but we also support sha512 and md5. For help, see the wiki page [how to hash & salt in various languages](https://github.com/mozilla/openbadges/wiki/How-to-hash-&-salt-in-various-languages.)
 * **salt**: The salt used in the above hash construction.
 * **badge**: The structure describing the badge.
-    * **version**: The version of the spec/hub this manifest is compatible with. *Use "0.5.0" for the beta.*
+    * **version**: The version of the spec this manifest is compatible with. *Use "0.5.0" for the beta.*
     * **name**: Human-readable name of the badge being issued. *Maximum of 128 characters.*
     * **image**: URL for image representing the badge. *Should be a square (90 x 90) and in PNG format. Maximum size of 256kb.*
     * **description**: Description of the badge being issued. *Maximum of 128 characters.*
@@ -104,7 +104,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 #### Optional
 * **evidence**: User-specific URL with information about this specific badge instance. Should contain information about how the specific user earned the badge.
 * **expires**: Date when the badge expires. If omitted, the badge never expires. The badge is not removed from the user's backpack after the expires date – there will be some visual/technical indicator that the badge is expired and needs to be re-upped. *Must be formatted YYYY-MM-DD or a unix timestamp*
-* **issued_on**: Date when badge was issued. If omitted, the issue date will be set to whenever the hub received the badge.  *Must be formatted YYYY-MM-DD or a unix timestamp*
+* **issued_on**: Date when badge was issued. *Must be formatted YYYY-MM-DD or a unix timestamp*
 
 NOTE: We've discussed having an additional field that is customizable by the
 user - so that the user could add a personal evidence URL, or could add
