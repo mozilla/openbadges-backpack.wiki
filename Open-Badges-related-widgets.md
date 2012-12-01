@@ -9,4 +9,5 @@
 * [https://github.com/halbo5/JomBadger/wiki](https://github.com/halbo5/JomBadger/wiki) -- JomBadger is a component for Joomla for creating, managing, issueing and displaying badges.
 * [http://docs.moodle.org/dev/openbadges](http://docs.moodle.org/dev/openbadges) -- Integrating into Moodle as issuer/displayer and Mahara as displayer
 * [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax) -- A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges
-* [http://projects.oscelot.org/gf/project/openbadges](http://projects.oscelot.org/gf/project/openbadges/) -- The Blackboard Building Block is a mashup module for the Blackboard Learn system. It is written in Java (JSP).
+* [http://projects.oscelot.org/gf/project/openbadges](http://projects.oscelot.org/gf/project/openbadges/) -- The Blackboard Building Block is a mashup module for the Blackboard Learn system. It is written in Java (JSP)
+* [https://github.com/smachaje/TitaniumOpenBadges](https://github.com/smachaje/TitaniumOpenBadges) -- iPhone and Android app with open source Titanium to show badges. Mobile app for Android is in the marketplace (play store), the iPhone app is in review by Apple.
