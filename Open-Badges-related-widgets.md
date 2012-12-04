@@ -11,3 +11,4 @@
 * [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax) -- A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges
 * [http://projects.oscelot.org/gf/project/openbadges](http://projects.oscelot.org/gf/project/openbadges/) -- The Blackboard Building Block is a mashup module for the Blackboard Learn system. It is written in Java (JSP)
 * [https://github.com/smachaje/TitaniumOpenBadges](https://github.com/smachaje/TitaniumOpenBadges) -- iPhone and Android app with open source Titanium to show badges. 
+* [http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/](http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/) -- Wrap Issuer API in a Google Gadget 
