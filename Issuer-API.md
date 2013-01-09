@@ -55,6 +55,8 @@ An example usage of the API:
 
 When OpenBadges.issue is called, the user is presented with a lightboxed dialogue that allows them to accept the badges, which will then be included in their Mozilla hosted backpack.
 
+Make sure your assertion url can respond using both HTTP GET and HEAD.
+
 ## Threat Model
 
 The reason we're even presenting the user with a dialog is because we want to prevent badge spamming, whereby third-party issuers spam a user's backpack with badges that they don't want. Consequently, we need the backpack to ask for the user's consent. This will be accomplished via an iframe embedded in the issuer's page.
