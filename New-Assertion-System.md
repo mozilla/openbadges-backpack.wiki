@@ -318,7 +318,7 @@ Rules for a v0.5.0 assertion to the version described in this document:
   "issuedOn": "2011-06-01",
   "verify": {
     "type": "hosted",
-    "url": <received with assertion>
+    "url": <received-with-assertion>
   },
 }
 ```
