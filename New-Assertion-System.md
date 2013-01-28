@@ -89,12 +89,12 @@ Type of verification. Can be either "hosted" or "signed".
 Fields marked **in bold letters** are mandatory.
 
 
-### Badge Assertion
+### BadgeAssertion
 
 Property | Expected Type | Description 
 --------|------------|-----------
 **recipient** | [Identity](#identity) | The recipient of the achievement.
-**badge** | URL | URL that describes the type of badge being awarded.
+**badge** | URL | URL that describes the type of badge being awarded. The endpoint should be a [BadgeClass](#badge-class)
 **verify** | [VerificationObject](#verification-object) | Data to help a third party verify this assertion.
 image | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing this user's achievement. This should be a PNG image, and if possible, the image should be prepared via the Baking specification.
 evidence | URL | URL of the work that the recipient did to earn the achievement. This can be a page that links out to other pages if linking directly to the work is infeasible.
@@ -103,8 +103,8 @@ expires | [DateTime](#date-time) | If the achievment has some notion of expiry, 
 
 
 
-<a id="identity"></a>
-### Identity
+
+### <a id="identity">Identity</a> 
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -115,9 +115,7 @@ salt | Text | If the recipient is hashed, this should contain the string used to
 
 
 
-
-<a id="verification-object"></a>
-### VerificationObject
+### <a id="verification-object">VerificationObject</a>
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -126,7 +124,7 @@ Property | Expected Type | Description
 
 
 
-### Badge Type/Class
+### <a id="badge-class">BadgeClass</a>
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -134,17 +132,19 @@ Property | Expected Type | Description
 **description** | Text | A short description of the achievement.
 **image** | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing the achievement.
 **criteria** | URL | URL of the criteria for earning the achievement. If the badge represents an educational achievement, consider marking up this up with [LRMI](http://www.lrmi.net/)
-**issuer** | URL | URL of the organization that issued the badge
+**issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuer-organization)
 tags | Array | A list of tags that describe the type of achievement.
 
 
-### Issuing Organization
+
+### <a id="issuer-organization">IssuerOrganization</a>
+
 Property | Expected Type | Description 
 --------|------------|-----------
 **name** | Text | The name of the issuing organization.
+**url** | URL | URL of the institution 
 description | Text | A short description of the institution
 image | URL | An image representing the institution
-url | URL | URL of the institution
 email | Text | Contact address for someone at the organization. 
  
 
