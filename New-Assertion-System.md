@@ -157,7 +157,7 @@ email | Text | Contact address for someone at the organization.
   "recipient": {
     "type": "email",
     "hashed": true,
-    "salt": "deadsea"
+    "salt": "deadsea",
     "id": "sha256$c7ef86405ba71b85acd8e2e95166c4b111448089f2e1599f42fe1bba46e865c5",
   },
   "image": "https://example.org/beths-robot-badge.png",
