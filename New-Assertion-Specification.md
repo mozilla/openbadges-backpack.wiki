@@ -263,8 +263,9 @@ A general rule for detecting whether an assertion is the v0.5.0 (old) assertion 
 
 **If `badge` is a URL, it's the version described by this document. If it's an object, it's the old version. Anything else is invalid.**
 
-Rules for a v0.5.0 assertion to the version described in this document:
+Rules for a transforming a v0.5.0 assertion to the version described in this document:
 
+BadgeAssertion
 * `recipient` is an object
   * `identity` is the original `recipient` value
   * `type` is "email"
@@ -272,16 +273,28 @@ Rules for a v0.5.0 assertion to the version described in this document:
   * `hashed` is determined by whether or not `identity` has an "@" character in it.
 * `issued_on` should be treated as `issuedOn`
 * `image` should be the image from `badge.image`
-* Information about badge type is contained directly in the `badge` object
-* Information about the issuer is in `badge.issuer`
+* BadgeClass data is contained directly in the `badge` object
 * All unqualified URLs should be qualified with the value in
   `badge.issuer.origin`
 * `verify` is an object
   * `type` is hosted
   * `url` should have been received with the assertion.
 
+
+BadgeClass
+* All unqualified URLs should be qualified with the value in
+  `badge.issuer.origin`
+* Drop `version` field
+* IssuerOrganization data is contained in `badge.issuer`
+
+IssuerOrganization
+* `origin` should be treated as `url`
+* `contact` should be treated as `email`
+* `name` should be the concatenation of the original `name`, a colon (":") and the original `org`.
+
 ### Example transformation
 
+Original
 ```json
 {
   "recipient": "sha256$2ad891a61112bb953171416acc9cfe2484d59a45a3ed574a1ca93b47d07629fe",
@@ -298,13 +311,16 @@ Rules for a v0.5.0 assertion to the version described in this document:
     "issuer": {
       "origin": "http://p2pu.org",
       "name": "P2PU",
-      "org": "School of Webcraft",
+      "org": "Mechanical MOOC",
       "contact": "admin@p2pu.org"
    }
   }
 }
 ```
 
+-------------------
+
+BadgeAssertion
 ```json
 {
   "recipient": {
@@ -323,3 +339,21 @@ Rules for a v0.5.0 assertion to the version described in this document:
 }
 ```
 
+BadgeClass
+```json
+{
+  "name": "HTML5 Fundamental",
+  "image": "http://p2pu.org/badges/img/html5-basic.png",
+  "description": "Knows the difference between a <section> and an <article>",
+  "criteria": "http://p2pu.org/badges/html5-basic"
+}
+```
+
+IssuerOrganization
+```json
+{
+  "name": "P2PU: Mechanical MOOC",
+  "url": "http://p2pu.org",
+  "email": "admin@p2pu.org"
+}
+```
