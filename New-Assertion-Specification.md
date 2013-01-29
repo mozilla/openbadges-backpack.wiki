@@ -329,6 +329,7 @@ BadgeAssertion
     "salt": "hashbrowns",
     "identity": "sha256$2ad891a61112bb953171416acc9cfe2484d59a45a3ed574a1ca93b47d07629fe"
   },
+  "badge": <url-of-badgeclass>,
   "evidence": "http://p2pu.org/badges/html5-basic/bimmy",
   "expires": "2013-06-01",
   "issuedOn": "2011-06-01",
@@ -345,7 +346,8 @@ BadgeClass
   "name": "HTML5 Fundamental",
   "image": "http://p2pu.org/badges/img/html5-basic.png",
   "description": "Knows the difference between a <section> and an <article>",
-  "criteria": "http://p2pu.org/badges/html5-basic"
+  "criteria": "http://p2pu.org/badges/html5-basic",
+  "issuer": <url-of-issuerorganization>
 }
 ```
 
