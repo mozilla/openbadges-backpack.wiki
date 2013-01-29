@@ -322,4 +322,5 @@ Rules for a v0.5.0 assertion to the version described in this document:
   },
 }
 ```
+The above example is invalid (no **badge**), no?
 
