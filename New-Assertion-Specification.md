@@ -93,7 +93,7 @@ Fields marked **in bold letters** are mandatory.
 
 Property | Expected Type | Description 
 --------|------------|-----------
-**recipient** | [Identity](#identity) | The recipient of the achievement.
+**recipient** | [IdentityObject](#identity-object) | The recipient of the achievement.
 **badge** | URL | URL that describes the type of badge being awarded. The endpoint should be a [BadgeClass](#badge-class)
 **verify** | [VerificationObject](#verification-object) | Data to help a third party verify this assertion.
 image | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing this user's achievement. This should be a PNG image, and if possible, the image should be prepared via the Baking specification.
@@ -104,7 +104,7 @@ expires | [DateTime](#date-time) | If the achievment has some notion of expiry, 
 
 
 
-### <a id="identity">Identity</a> 
+### <a id="identity-object">IdentityObject</a> 
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -322,5 +322,4 @@ Rules for a v0.5.0 assertion to the version described in this document:
   },
 }
 ```
-The above example is invalid (no **badge**), no?
 
