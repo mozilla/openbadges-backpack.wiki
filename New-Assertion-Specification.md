@@ -199,7 +199,7 @@ email | Text | Contact address for someone at the organization.
 
 # Implementation
 
-## Badge Validation
+## Badge Verification
 
 An assertion will either be raw JSON (hosted assertion) or a JWS object
 (signed assertion)
