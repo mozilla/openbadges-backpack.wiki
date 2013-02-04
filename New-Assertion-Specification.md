@@ -1,6 +1,6 @@
 # Summary
 
-**NOT FINAL, THIS IS A WORK IN PROGRESS**
+**NOT FINAL, THIS IS A WORK IN PROGRESS** Please post all comments [in this thread on our mailing list](https://groups.google.com/forum/?fromgroups=#!topic/openbadges/srpN4CQKDM0)
 
 ## Problems with the current system we are trying to address
 
