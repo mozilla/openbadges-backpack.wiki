@@ -149,6 +149,24 @@ description | Text | A short description of the institution
 image | URL | An image representing the institution
 email | Text | Contact address for someone at the organization. 
  
+<a id="additional-properties"></a>
+## Additional Properties
+
+Additional properties are allowed so long as they don't clash with specified
+properties. **Processors should preserve all properties when rehosting or
+retransmitting**.
+
+Any additional properties SHOULD be namespaced to avoid clashing with future
+properties. For example, if the issuer at **example.org** wants to add
+an internal identifier to the assertion, the property name should be
+`example.org:id` rather than just `id`. This will help prevent unforseen
+errors should an `id` property be defined in a later version of the
+specification.
+
+If a property would be useful beyond internal use, proposals for
+standardizing can be sent to
+[the openbadges-dev mailing list](https://groups.google.com/forum/?fromgroups#!forum/openbadges-dev).
+
 
 ## JSON Example
 
