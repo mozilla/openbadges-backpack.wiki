@@ -2,6 +2,9 @@
 * [https://github.com/lmorchard/django-badger](https://github.com/lmorchard/django-badger) -- Issuing app for Django
 * [https://github.com/PRX/badges_engine](https://github.com/PRX/badges_engine) -- Rails Engine for issuing.
 * [https://github.com/openmichigan/open_badges](https://github.com/openmichigan/open_badges) -- Drupal 6 module for managing/issuing badges - ON HOLD
+* [http://drupal.org/sandbox/kayelle/1788572](http://drupal.org/sandbox/kayelle/1788572) -- D7 module called Open Badge-It
+* [http://drupal.org/project/amobb](http://drupal.org/project/amobb) -- D7 module Achievements to Mozilla Open Badges Bridge
+* [http://drupal.org/project/OpenBadging](http://drupal.org/project/OpenBadging) -- D7 module Open Digital Badging
 * [http://badgewidgethack.org/](http://badgewidgethack.org/) [https://github.com/kalendar/BadgeWidgetHack](https://github.com/kalendar/BadgeWidgetHack) -- Display earned badges
 * https://github.com/Codery/badge-it-gadget-lite -- Simple & lightweight PHP scripted system to award and issue badges.
 * [https://github.com/davelester/WPBadger](https://github.com/davelester/WPBadger) -- WPBadger is a simple WordPress plugin for issuing badges and adding them to a user's Open Badges backpack.
