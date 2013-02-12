@@ -173,7 +173,6 @@ standardizing can be sent to
 ## JSON Examples
 
 * https://example.org/beths-robotics-badge.json (BadgeAssertion)
-
 ```json
 { 
   "uid": "f2c20",
@@ -194,8 +193,7 @@ standardizing can be sent to
 }
 ```
 
-* https://example.org/robotics-badge.json
-
+* https://example.org/robotics-badge.json (BadgeClass)
 ```json
 {
   "name": "Awesome Robotics Badge",
@@ -207,8 +205,7 @@ standardizing can be sent to
 }
 ```
 
-* https://example.org/organization.json
-
+* https://example.org/organization.json (IssuerOrganization)
 ```json
 { 
   "name": "An Example Badge Issuer",
@@ -219,7 +216,7 @@ standardizing can be sent to
 }
 ```
 
-* https://example.org/revoked.json
+* https://example.org/revoked.json (revocationList)
 ```json
 {
   "qp8g1s": "Issued in error",
