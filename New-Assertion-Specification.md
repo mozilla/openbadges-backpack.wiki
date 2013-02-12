@@ -222,7 +222,7 @@ standardizing can be sent to
 * https://example.org/revoked.json
 ```json
 {
-  ''qp8g1s": "Issued in error",
+  "qp8g1s": "Issued in error",
   "2i9016k": "Issued in error",
   "1av09le": "Honor code violation"
 }
