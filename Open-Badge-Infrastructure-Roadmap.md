@@ -10,6 +10,7 @@
 * [Revocation of badges](https://github.com/mozilla/openbadges/issues/47)
 * [Expiration of badges](https://github.com/mozilla/openbadges/issues/47) 
 * user experience improvements
+
 ### Badge Validation
 * [Publish paper](http://bit.ly/badgevalidation); get consensus on the solution we're working towards 
 
