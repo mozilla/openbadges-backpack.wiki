@@ -1,4 +1,4 @@
-# Q1: Ship OBI v1.0
+# Q1: Ship OBI v1.0 
 
 ## OBI [Github 1.0 Milestone](https://github.com/mozilla/openbadges/issues?milestone=2&state=open)
 
@@ -18,24 +18,33 @@
 * [Publish paper](http://bit.ly/badgevalidation); get consensus on the solution we're working towards 
 
 # Q2: OBI v1.5 development, Open Badger v1.0 release 
+
 ## OBI 
+
 * Define, scope and start development on v1.5
 * Backpack federation planning and development 
 * Define Endorsement specification
+
 ## Adoption 
+
 ### Tools 
 * Open Badger v1.0 release 
 * Resume Builder development 
+
 ### Recruitment 
 * Work with targeted job sites or job relevant badge issuers to onramp 
 * Hold events with targeted groups of partners 
+
 ### Support 
 * Develop distributed support system 
+
 ### Community 
 * Community platform development and beta release 
+
 ### Foundational Frameworks and Practices 
 * Publish badge system design best practices 
 * Distribute badge risk analysis and sustainability reports 
+
 ### Mozilla badge system 
 * Mozilla-wide badges added in 
 * Development of additional levels of webmaker badges and learning content 
