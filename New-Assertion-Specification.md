@@ -270,12 +270,11 @@ property of the badge assertion.
 
 ### Revoking
 
-When generating a badge, the SHA256 hash of the JSON Web Signature
-should be kept as an identifier to the badge. To mark a badge as
-revoked, add an entry to the resource pointed at by the
-IssuerOrganization `revocationList` URL.
+To mark a badge as revoked, add an entry to the resource pointed at by
+the IssuerOrganization `revocationList` URL with the **uid** of the
+badge and a reason why the badge is being revoked.
 
-For example, to mark the badge listed above as revoked, the
+For example, to mark a badge with the uid "abc-1234" as revoked, the
 `revocationList` URL would respond with
 
 ```json
