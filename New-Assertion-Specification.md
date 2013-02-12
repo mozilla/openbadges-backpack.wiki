@@ -329,7 +329,10 @@ the assertion MUST be treated as invalid.
 6. With the public key, perform a JWS verification on the JWS object. If
 the verification fails, assertion MUST be treated as invalid.
 
-7. If the above steps pass, assertion MAY BE treated as valid.
+7. Retrieve the revocation list from the IssuerOrganization object and
+ensure the `uid` of the badge does not appear in the list.
+
+8. If the above steps pass, assertion MAY BE treated as valid.
 
 ### Hosted Assertion
 
