@@ -1,4 +1,3 @@
-
 # Q1: Ship OBI v1.0
 ## OBI [Github 1.0 Milestone](https://github.com/mozilla/openbadges/issues?milestone=2&state=open)
 
@@ -30,12 +29,12 @@
    * Open Badger v1.0 release 
    * Resume Builder development 
 
-#### Recruitment 
-* Work with targeted job sites or job relevant badge issuers to onramp 
-* Hold events with targeted groups of partners 
+* **Recruitment** 
+   * Work with targeted job sites or job relevant badge issuers to onramp 
+   * Hold events with targeted groups of partners 
 
-#### Support 
-* Develop distributed support system 
+* **Support** 
+   * Develop distributed support system 
 
 ### Community 
 * Community platform development and beta release 
