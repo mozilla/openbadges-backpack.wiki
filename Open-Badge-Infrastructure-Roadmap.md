@@ -1,7 +1,7 @@
 # Q1: Ship OBI v1.0
-## OBI [Github 1.0 Milestone](https://github.com/mozilla/openbadges/issues?milestone=2&state=open)
+### OBI [Github 1.0 Milestone](https://github.com/mozilla/openbadges/issues?milestone=2&state=open)
 
-### v1.0 development and release 
+#### v1.0 development and release 
 
 * COPPA Stance 
 * Extending metadata spec - [a. standards alignment](https://github.com/mozilla/openbadges/issues/463) 
@@ -13,7 +13,7 @@
 * [Expiration of badges](https://github.com/mozilla/openbadges/issues/47) 
 * user experience improvements
 
-### Badge Validation
+#### Badge Validation
 * [Publish paper](http://bit.ly/badgevalidation); get consensus on the solution we're working towards 
 
 # Q2: OBI v1.5 development, Open Badger v1.0 release 
@@ -46,3 +46,28 @@
 ### Mozilla badge system 
 * Mozilla-wide badges added in 
 * Development of additional levels of webmaker badges and learning content 
+
+# Q3: OBI v1.5 release 
+### OBI 
+* v1.5 release 
+* Fully federated OBI release 
+* Resume builder beta release
+
+### Adoption 
+* **Tools**
+   * Resume builder launch 
+* **Recruitment **
+   * Launch of big issuer and displayer 
+* **Support **
+   * Iterative development of distributed support platform 
+
+### Community ###
+* Working with community members to build out the knowledge base 
+
+### Foundational Frameworks and Practices ###
+* Initial policy practices in place 
+* Community contribution to best practices 
+
+### Mozilla Badge System ###
+* Multiple levels of badges and leveling up available for the Webmaker badges 
+* Common issuing platform and experience for Mozilla badges 
