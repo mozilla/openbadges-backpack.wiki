@@ -38,13 +38,13 @@
 ### Support 
 * Develop distributed support system 
 
-### Community 
+## Community 
 * Community platform development and beta release 
 
-### Foundational Frameworks and Practices 
+## Foundational Frameworks and Practices 
 * Publish badge system design best practices 
 * Distribute badge risk analysis and sustainability reports 
 
-### Mozilla badge system 
+## Mozilla badge system 
 * Mozilla-wide badges added in 
 * Development of additional levels of webmaker badges and learning content 
