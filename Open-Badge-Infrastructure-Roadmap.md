@@ -56,9 +56,9 @@
 ### Adoption 
 * **Tools**
    * Resume builder launch 
-* **Recruitment **
+* **Recruitment**
    * Launch of big issuer and displayer 
-* **Support **
+* **Support**
    * Iterative development of distributed support platform 
 
 ### Community ###
