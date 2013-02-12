@@ -95,12 +95,13 @@ Fields marked **in bold letters** are mandatory.
 
 Property | Expected Type | Description 
 --------|------------|-----------
+**uid** | Text | Unique Identifier for the badge. This is expected to be **locally** unique on a per-origin basis, not globally unique.
 **recipient** | [IdentityObject](#identity-object) | The recipient of the achievement.
 **badge** | URL | URL that describes the type of badge being awarded. The endpoint should be a [BadgeClass](#badge-class)
 **verify** | [VerificationObject](#verification-object) | Data to help a third party verify this assertion.
+**issuedOn** | [DateTime](#date-time) | Date that the achievement was awarded.  
 image | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing this user's achievement. This should be a PNG image, and if possible, the image should be prepared via the Baking specification.
 evidence | URL | URL of the work that the recipient did to earn the achievement. This can be a page that links out to other pages if linking directly to the work is infeasible.
-issuedOn | [DateTime](#date-time) | Date that the achievement was awarded. 
 expires | [DateTime](#date-time) | If the achievment has some notion of expiry, this indicates when a badge should no longer be considered valid.
 
 
@@ -148,7 +149,9 @@ Property | Expected Type | Description
 description | Text | A short description of the institution
 image | URL | An image representing the institution
 email | Text | Contact address for someone at the organization. 
- 
+revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
+
+
 <a id="additional-properties"></a>
 ## Additional Properties
 
@@ -156,24 +159,24 @@ Additional properties are allowed so long as they don't clash with specified
 properties. **Processors should preserve all properties when rehosting or
 retransmitting**.
 
-Any additional properties SHOULD be namespaced to avoid clashing with future
-properties. For example, if the issuer at **example.org** wants to add
-an internal identifier to the assertion, the property name should be
-`example.org:id` rather than just `id`. This will help prevent unforseen
-errors should an `id` property be defined in a later version of the
-specification.
+Any additional properties SHOULD be namespaced to avoid clashing with
+future properties. For example, if the issuer at **example.org** wants
+to add a `foo` property to the assertion, the property name should be
+`example.org:foo`. This will help prevent unforseen errors should an
+`foo` property be defined in a later version of the specification.
 
 If a property would be useful beyond internal use, proposals for
 standardizing can be sent to
 [the openbadges-dev mailing list](https://groups.google.com/forum/?fromgroups#!forum/openbadges-dev).
 
 
-## JSON Example
+## JSON Examples
 
-* https://example.org/beths-robotics-badge.json
+* https://example.org/beths-robotics-badge.json (BadgeAssertion)
 
 ```json
 { 
+  "uid": "f2c20",
   "recipient": {
     "type": "email",
     "hashed": true,
@@ -211,11 +214,73 @@ standardizing can be sent to
   "name": "An Example Badge Issuer",
   "image": "https://example.org/logo.png",
   "url": "https://example.org",
-  "email": "steved@example.org"
+  "email": "steved@example.org",
+  "revocationList": "https://example.org/revoked.json"
 }
 ```
 
+* https://example.org/revoked.json
+```json
+{
+  ''qp8g1s": "Issued in error",
+  "2i9016k": "Issued in error",
+  "1av09le": "Honor code violation"
+}
+```
+
+
+<a id="implementation"></a>
 # Implementation
+
+## Hosted Badges
+
+The badge assertion should live at a publicly accessible URL (for
+example, https://example.org/beths-robotics-badge.json). 
+
+### Revoking 
+To mark a hosted assertion as revoked, respond with an HTTP Status of
+`410 Gone` and a body of `{"revoked": true}`.
+
+## Signed Badges
+
+A signed badge is in the form of a
+[JSON Web Signature](http://self-issued.info/docs/draft-ietf-jose-json-web-signature.html#x5cDef):
+
+```
+<encoded JWS header>.<encoded JWS payload>.<encoded JWS signature>
+```
+
+The JSON representation of the badge assertion should be used as the JWS
+payload. For compatibility purposes, using an RSA-SHA256 is highly
+recommended.
+
+An example, with linebreaks for display purposes:
+
+```
+eyJhbGciOiJSUzI1NiJ9
+.
+eyJ1aWQiOiJhYmMtMTIzNCIsInJlY2lwaWVudCI6eyJ0eXBlIjoiZW1haWwiLCJoYXNoZWQiOnRydWUsInNhbHQiOiJkZWFkc2VhIiwiaWQiOiJzaGEyNTYkYzdlZjg2NDA1YmE3MWI4NWFjZDhlMmU5NTE2NmM0YjExMTQ0ODA4OWYyZTE1OTlmNDJmZTFiYmE0NmU4NjVjNSJ9LCJpbWFnZSI6Imh0dHBzOi8vZXhhbXBsZS5vcmcvYmV0aHMtcm9ib3QtYmFkZ2UucG5nIiwiZXZpZGVuY2UiOiJodHRwczovL2V4YW1wbGUub3JnL2JldGhzLXJvYm90LXdvcmsuaHRtbCIsImlzc3VlZE9uIjoxMzU5MjE3OTEwLCJiYWRnZSI6Imh0dHBzOi8vZXhhbXBsZS5vcmcvcm9ib3RpY3MtYmFkZ2UuanNvbiIsInZlcmlmeSI6eyJ0eXBlIjoic2lnbmVkIiwidXJsIjoiaHR0cHM6Ly9leGFtcGxlLm9yZy9wdWJsaWNLZXkucGVtIn19
+.
+Liv4CLviFH20_6RciUWf-jrUvMAecxT4KZ_gLHAeT_chrsCvBEE1uwgtwiarIs9acFfMi0FJzrGye6mhdHf3Kjv_6P7BsG3RPkYgK6-5i9uZv4QAIlvfNclWAoWUt4j0_Kip2ftzzWwc5old01nJRtudZHxo5eGosSPlztGRE9G_g_cTj32tz3fG92E2azPmbt7026G91rq80Mi-9c4bZm2EgrcwNBjO0p1mbKYXLIAAkOMuJZ_8S4Go8S0Sg3xC6ZCn03zWuXCP6bdY_jJx2BpmvqC3H55xWIU8p5c9RxI8YifPMmJq8ZQhjld0pl-L8kHolJx7KGfTjQSegANUPg
+```
+
+The public key corresponding to the private key used to the sign the
+badge should be publicly accessible and specified in the `verify.url`
+property of the badge assertion.
+
+### Revoking
+
+When generating a badge, the SHA256 hash of the JSON Web Signature
+should be kept as an identifier to the badge. To mark a badge as
+revoked, add an entry to the resource pointed at by the
+IssuerOrganization `revocationList` URL.
+
+For example, to mark the badge listed above as revoked, the
+`revocationList` URL would respond with
+
+```json
+{"abc-1234" : "Issued in error"}
+```
 
 ## Badge Verification
 
@@ -379,3 +444,4 @@ IssuerOrganization
   "email": "admin@p2pu.org"
 }
 ```
+
