@@ -1,15 +1,18 @@
 # Q1: Ship OBI v1.0
+
 ## OBI [Github 1.0 Milestone](https://github.com/mozilla/openbadges/issues?milestone=2&state=open)
+
 ### v1.0 development and release 
-* COPPA Stance 
-* Extending metadata spec - [a. standards alignment](https://github.com/mozilla/openbadges/issues/463) 
-* Extending metadata spec - [b. tags](https://github.com/mozilla/openbadges/issues/464) 
-* [508 compliance](https://github.com/mozilla/openbadges/issues/477)
-* [Signed badges ](https://github.com/mozilla/openbadges/issues/7)
-* [Backpack connect - autopush of badges from approved issuers](https://github.com/mozilla/openbadges/issues/140)  
-* [Revocation of badges](https://github.com/mozilla/openbadges/issues/47)
-* [Expiration of badges](https://github.com/mozilla/openbadges/issues/47) 
-* user experience improvements
+
+* **COPPA Stance** 
+* **Extending metadata spec** - [a. standards alignment](https://github.com/mozilla/openbadges/issues/463) 
+* **Extending metadata spec** - [b. tags](https://github.com/mozilla/openbadges/issues/464) 
+* **[508 compliance]**(https://github.com/mozilla/openbadges/issues/477)
+* **[Signed badges ]**(https://github.com/mozilla/openbadges/issues/7)
+* **[Backpack connect - autopush of badges from approved issuers]**(https://github.com/mozilla/openbadges/issues/140)  
+* **[Revocation of badges]**(https://github.com/mozilla/openbadges/issues/47)
+* **[Expiration of badges]**(https://github.com/mozilla/openbadges/issues/47) 
+* **user experience improvements**
 
 ### Badge Validation
 * [Publish paper](http://bit.ly/badgevalidation); get consensus on the solution we're working towards 
