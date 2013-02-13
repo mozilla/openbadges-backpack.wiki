@@ -152,7 +152,7 @@ email | Text | Contact address for someone at the organization.
 revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
 
 
-### <a id="alignment-object"></a>AlignmentObjects
+### <a id="alignment-object"></a>AlignmentObject
 
 Property | Expected Type | Description 
 --------|------------|-----------
