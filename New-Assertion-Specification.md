@@ -201,7 +201,7 @@ standardizing can be sent to
 }
 ```
 
-* https://example.org/robotics-badge.json (BadgeClass)
+* <a id="badge-class-example"></a>https://example.org/robotics-badge.json (BadgeClass)
 ```json
 {
   "name": "Awesome Robotics Badge",
