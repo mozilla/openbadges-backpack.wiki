@@ -107,7 +107,7 @@ expires | [DateTime](#date-time) | If the achievment has some notion of expiry, 
 
 
 
-### <a id="identity-object">IdentityObject</a> 
+### <a id="identity-object"></a>IdentityObject
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -118,7 +118,7 @@ salt | Text | If the recipient is hashed, this should contain the string used to
 
 
 
-### <a id="verification-object">VerificationObject</a>
+### <a id="verification-object"></a>VerificationObject
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -127,7 +127,7 @@ Property | Expected Type | Description
 
 
 
-### <a id="badge-class">BadgeClass</a>
+### <a id="badge-class"></a>BadgeClass
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -136,11 +136,11 @@ Property | Expected Type | Description
 **image** | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing the achievement.
 **criteria** | URL | URL of the criteria for earning the achievement. If the badge represents an educational achievement, consider marking up this up with [LRMI](http://www.lrmi.net/)
 **issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuer-organization)
-tags | Array | A list of tags that describe the type of achievement.
+alignment | Array of AlignmentObjects | List of objects describing which educational standards this badge aligns to, if any.
+tags | Array of Text | List of tags that describe the type of achievement.
 
 
-
-### <a id="issuer-organization">IssuerOrganization</a>
+### <a id="issuer-organization"></a>IssuerOrganization
 
 Property | Expected Type | Description 
 --------|------------|-----------
@@ -152,8 +152,16 @@ email | Text | Contact address for someone at the organization.
 revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
 
 
-<a id="additional-properties"></a>
-## Additional Properties
+### <a id="alignment-object"></a>AlignmentObjects
+
+Property | Expected Type | Description 
+--------|------------|-----------
+**name** | Text | Name of the alignment.
+**url** | URL | URL linking to the official description of the standard.
+description | Text | Short description of the standard
+
+
+## <a id="additional-properties"></a>Additional Properties
 
 Additional properties are allowed so long as they don't clash with specified
 properties. **Processors should preserve all properties when rehosting or
@@ -202,6 +210,16 @@ standardizing can be sent to
   "criteria": "https://example.org/robotics-badge.html",
   "tags": ["robots", "awesome"],
   "issuer": "https://example.org/organization.json",
+  "alignment": [
+    { "name": "CCSS.ELA-Literacy.RST.11-12.3",
+      "url": "http://www.corestandards.org/ELA-Literacy/RST/11-12/3",
+      "description": "Follow precisely a complex multistep procedure when carrying out experiments, taking measurements, or performing technical tasks; analyze the specific results based on explanations in the text."
+    },
+    { "name": "CCSS.ELA-Literacy.RST.11-12.9",
+      "url": "http://www.corestandards.org/ELA-Literacy/RST/11-12/9",
+      "description": " Synthesize information from a range of sources (e.g., texts, experiments, simulations) into a coherent understanding of a process, phenomenon, or concept, resolving conflicting information when possible."
+      }
+  ]
 }
 ```
 
@@ -226,8 +244,7 @@ standardizing can be sent to
 ```
 
 
-<a id="implementation"></a>
-# Implementation
+# <a id="implementation"></a> Implementation
 
 ## Hosted Badges
 
