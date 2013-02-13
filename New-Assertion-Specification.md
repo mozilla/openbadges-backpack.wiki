@@ -136,7 +136,7 @@ Property | Expected Type | Description
 **image** | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing the achievement.
 **criteria** | URL | URL of the criteria for earning the achievement. If the badge represents an educational achievement, consider marking up this up with [LRMI](http://www.lrmi.net/)
 **issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuer-organization)
-alignment | Array of AlignmentObjects | List of objects describing which educational standards this badge aligns to, if any.
+alignment | Array of [AlignmentObject](#alignment-object)s | List of objects describing which educational standards this badge aligns to, if any.
 tags | Array of Text | List of tags that describe the type of achievement.
 
 
