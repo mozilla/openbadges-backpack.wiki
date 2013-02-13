@@ -218,7 +218,7 @@ standardizing can be sent to
     { "name": "CCSS.ELA-Literacy.RST.11-12.9",
       "url": "http://www.corestandards.org/ELA-Literacy/RST/11-12/9",
       "description": " Synthesize information from a range of sources (e.g., texts, experiments, simulations) into a coherent understanding of a process, phenomenon, or concept, resolving conflicting information when possible."
-      }
+    }
   ]
 }
 ```
