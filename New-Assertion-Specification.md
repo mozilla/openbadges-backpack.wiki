@@ -258,7 +258,7 @@ To mark a hosted assertion as revoked, respond with an HTTP Status of
 ## Signed Badges
 
 A signed badge is in the form of a
-[JSON Web Signature](http://self-issued.info/docs/draft-ietf-jose-json-web-signature.html#x5cDef):
+[JSON Web Signature](http://self-issued.info/docs/draft-ietf-jose-json-web-signature.html):
 
 ```
 <encoded JWS header>.<encoded JWS payload>.<encoded JWS signature>
