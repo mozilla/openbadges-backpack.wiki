@@ -1,4 +1,6 @@
-# Connectiing
+# Backpack Connect
+
+## Connectiing
 * [RequestClient → UserAgent] Initiate connection request
   
 ```js
@@ -8,7 +10,7 @@
   }, function(err, success) {
   /*... */
   })
- ```
+```
 
 * _[Intermediary] Discover user's backpack: https://backpack.openbadges.org_
 
