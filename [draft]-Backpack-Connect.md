@@ -15,7 +15,7 @@
 
 * _**[Intermediary]** Discover backpack connect page: https://backpack.openbadges.org/access_
 
-* _**[Intermediary → UserAgent]** Redirect to https://backpack.openbadges.org/access?callback=https%3A%2F%2Fexample.org%2Fcallback&scope=issue
+* _**[Intermediary → UserAgent]** Redirect to <br>https://backpack.openbadges.org/access?callback=https%3A%2F%2Fexample.org%2Fcallback&scope=issue_
 
 * **[Backpack]** Ask user to sign in if they aren't already
 
