@@ -14,11 +14,13 @@
 
 * _[Intermediary] Discover user's backpack: https://backpack.openbadges.org_
 
+* _[Intermediary] Discover backpack connect page: https://backpack.openbadges.org/access_
+
 * _[Intermediary → UserAgent] Redirect to https://backpack.openbadges.org/access_
 
 * [Backpack] Ask user to sign in if they aren't already
 
-* [Backpack] Confirm user grants permission to **http://example.org** (derived from `endpoint`)
+* [Backpack] Confirm user grants `issue` permission to **http://example.org** (origin derived from `endpoint`)
 
 * [Backpack] Generate & store access token, refresh token:
 
@@ -46,4 +48,31 @@
   "api_root": "https://backpack.openbadges.org/api"}
 ```
 
-* [Backpack → UserAgent] Indicate success (possible?)
+* [Backpack → UserAgent] Indicate completion (poll on window handler for `closed` property to become true)
+
+## Making an authenticated request
+
+* [RequestClient → Backpack] POST to `issue` endpoint.
+`access_token` should be Base64 encoded and included in the `Authorization` header.
+
+```
+POST /api/issue HTTP/1.1
+Host: backpack.openbadges.org
+Authorization: Bearer cVRWck8xMnk3dWNFTzVKejhrWVJQMkcy
+Content-Type: application/json
+
+{ "badge": <badge data> }
+```
+
+* [Backpack] Confirm token hasn't expired. If it has, respond with 401
+  
+  * If it has, respond with 401
+```
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer realm="example",
+                  error="invalid_token",
+                  error_description="The access token expired"
+```
+
+* [Backpack] Award badge to user associated with the access token.
+* [Backpack → RequestClient] Respond with success
