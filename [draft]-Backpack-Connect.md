@@ -4,8 +4,8 @@
 * **[RequestClient → UserAgent]** Initiate connection request
 ```js
   OpenBadges.connect({
-    endpoint: "https://example.org/callback",
-    permissions: ['issue']
+    callback: "https://example.org/callback",
+    scope: ['issue']
   }, function(done) {
   /*... */
   })
@@ -15,7 +15,7 @@
 
 * _**[Intermediary]** Discover backpack connect page: https://backpack.openbadges.org/access_
 
-* _**[Intermediary → UserAgent]** Redirect to https://backpack.openbadges.org/access_
+* _**[Intermediary → UserAgent]** Redirect to https://backpack.openbadges.org/access?callback=https%3A%2F%2Fexample.org%2Fcallback&scope=issue
 
 * **[Backpack]** Ask user to sign in if they aren't already
 
