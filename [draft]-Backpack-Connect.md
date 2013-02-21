@@ -11,11 +11,11 @@
   })
 ```
 
-* **_[Intermediary]** Discover user's backpack: https://backpack.openbadges.org_
+* **_[Intermediary]_** Discover user's backpack: https://backpack.openbadges.org_
 
-* **_[Intermediary]** Discover backpack connect page: https://backpack.openbadges.org/access_
+* **_[Intermediary]_** Discover backpack connect page: https://backpack.openbadges.org/access_
 
-* **_[Intermediary → UserAgent]** Redirect to https://backpack.openbadges.org/access_
+* **_[Intermediary → UserAgent]_** Redirect to https://backpack.openbadges.org/access_
 
 * **[Backpack]** Ask user to sign in if they aren't already
 
