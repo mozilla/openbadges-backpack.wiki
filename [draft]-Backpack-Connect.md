@@ -20,7 +20,7 @@
 * **[Backpack]** Ask user to sign in if they aren't already
 
 * **[Backpack]** Confirm user grants `issue` permission to
-    **http://example.org** (origin derived from `endpoint`)
+    http://example.org (origin derived from `callback`)
 
 * **[Backpack]** Generate & store access token, refresh token:
 ```js
