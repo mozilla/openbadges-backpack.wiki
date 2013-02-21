@@ -19,7 +19,8 @@
 
 * **[Backpack]** Ask user to sign in if they aren't already
 
-* **[Backpack]** Confirm user grants `issue` permission to **http://example.org** (origin derived from `endpoint`)
+* **[Backpack]** Confirm user grants `issue` permission to
+    **http://example.org** (origin derived from `endpoint`)
 
 * **[Backpack]** Generate & store access token, refresh token:
 ```js
@@ -45,13 +46,14 @@
   "api_root": "https://backpack.openbadges.org/api"}
 ```
 
-* **[Backpack → UserAgent]** Indicate completion (poll on window handler for `closed` property to become true)
+* **[Backpack → UserAgent]** Indicate completion (poll on window handler
+    for `closed` property to become true)
 
 ## Making an authenticated request
 
-* **[RequestClient → Backpack]** POST to `issue` endpoint.
-`access_token` should be Base64 encoded and included in the `Authorization` header.
-
+* **[RequestClient → Backpack]** POST to `issue`
+    endpoint. `access_token` should be Base64 encoded and included in
+    the `Authorization` header.
 ```
 POST /api/issue HTTP/1.1
 Host: backpack.openbadges.org
