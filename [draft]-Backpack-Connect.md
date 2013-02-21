@@ -1,7 +1,7 @@
 # Backpack Connect
 
 ## Connecting
-* [RequestClient → UserAgent] Initiate connection request
+* **[RequestClient → UserAgent]** Initiate connection request
 ```js
   OpenBadges.connect({
     endpoint: "https://example.org/callback",
@@ -11,17 +11,17 @@
   })
 ```
 
-* _[Intermediary] Discover user's backpack: https://backpack.openbadges.org_
+* **_[Intermediary]** Discover user's backpack: https://backpack.openbadges.org_
 
-* _[Intermediary] Discover backpack connect page: https://backpack.openbadges.org/access_
+* **_[Intermediary]** Discover backpack connect page: https://backpack.openbadges.org/access_
 
-* _[Intermediary → UserAgent] Redirect to https://backpack.openbadges.org/access_
+* **_[Intermediary → UserAgent]** Redirect to https://backpack.openbadges.org/access_
 
-* [Backpack] Ask user to sign in if they aren't already
+* **[Backpack]** Ask user to sign in if they aren't already
 
-* [Backpack] Confirm user grants `issue` permission to **http://example.org** (origin derived from `endpoint`)
+* **[Backpack]** Confirm user grants `issue` permission to **http://example.org** (origin derived from `endpoint`)
 
-* [Backpack] Generate & store access token, refresh token:
+* **[Backpack]** Generate & store access token, refresh token:
 ```js
 // represent this structure in the database somehow
 
@@ -33,7 +33,7 @@
   refreshToken: "7UiDj13BjhQ5kXxqn/V45t87",
 }
 ```
-* [Backpack → RequestClient] Transfer tokens
+* **[Backpack → RequestClient]** Transfer tokens
 ```
  POST /callback HTTP/1.1
  Host: example.org
@@ -45,11 +45,11 @@
   "api_root": "https://backpack.openbadges.org/api"}
 ```
 
-* [Backpack → UserAgent] Indicate completion (poll on window handler for `closed` property to become true)
+* **[Backpack → UserAgent]** Indicate completion (poll on window handler for `closed` property to become true)
 
 ## Making an authenticated request
 
-* [RequestClient → Backpack] POST to `issue` endpoint.
+* **[RequestClient → Backpack]** POST to `issue` endpoint.
 `access_token` should be Base64 encoded and included in the `Authorization` header.
 
 ```
@@ -61,7 +61,7 @@ Content-Type: application/json
 { "badge": <badge data> }
 ```
 
-* [Backpack] Confirm token hasn't expired. If it has, respond with 401
+* **[Backpack]** Confirm token hasn't expired. If it has, respond with 401
   
   * If it has, respond with 401
 ```
@@ -71,5 +71,5 @@ WWW-Authenticate: Bearer realm="example",
                   error_description="The access token expired"
 ```
 
-* [Backpack] Award badge to user associated with the access token.
-* [Backpack → RequestClient] Respond with success
+* **[Backpack]** Award badge to user associated with the access token.
+* **[Backpack → RequestClient]** Respond with success
