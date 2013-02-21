@@ -2,7 +2,6 @@
 
 ## Connecting
 * [RequestClient → UserAgent] Initiate connection request
-  
 ```js
   OpenBadges.connect({
     endpoint: "https://example.org/callback",
@@ -23,7 +22,6 @@
 * [Backpack] Confirm user grants `issue` permission to **http://example.org** (origin derived from `endpoint`)
 
 * [Backpack] Generate & store access token, refresh token:
-
 ```js
 // represent this structure in the database somehow
 
@@ -36,7 +34,6 @@
 }
 ```
 * [Backpack → RequestClient] Transfer tokens
-
 ```
  POST /callback HTTP/1.1
  Host: example.org
