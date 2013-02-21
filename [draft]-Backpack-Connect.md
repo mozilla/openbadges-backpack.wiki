@@ -6,7 +6,7 @@
   OpenBadges.connect({
     endpoint: "https://example.org/callback",
     permissions: ['issue']
-  }, function(err, success) {
+  }, function(done) {
   /*... */
   })
 ```
