@@ -1,6 +1,6 @@
 # Backpack Connect
 
-## Connectiing
+## Connecting
 * [RequestClient → UserAgent] Initiate connection request
   
 ```js
@@ -23,12 +23,14 @@
 * [Backpack] Generate & store access token, refresh token:
 
 ```js
+// represent this structure in the database somehow
+
 { user: "brian@mozillafoundation.org",
   origin: "https://example.org",
   permissions: ["issue"]
-  accessToken: "abcdef",
+  accessToken: "qTVrO12y7ucEO5Jz8kYRP2G2",
   accessTimestamp: 1360362764
-  refreshToken: "loloololllol",
+  refreshToken: "7UiDj13BjhQ5kXxqn/V45t87",
 }
 ```
 * [Backpack → RequestClient] Transfer tokens
@@ -38,9 +40,9 @@
  Host: example.org
  Content-Type: application/json
 
- {"access_token": "abcdef",
+ {"access_token": "qTVrO12y7ucEO5Jz8kYRP2G2",
   "expires": 3600,
-  "refresh_token":"loloololllol",
+  "refresh_token":"7UiDj13BjhQ5kXxqn/V45t87",
   "api_root": "https://backpack.openbadges.org/api"}
 ```
 
