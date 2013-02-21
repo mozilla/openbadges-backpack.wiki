@@ -75,3 +75,9 @@ WWW-Authenticate: Bearer realm="example",
 
 * **[Backpack]** Award badge to user associated with the access token.
 * **[Backpack → RequestClient]** Respond with success
+
+## Further Reading
+[RFC6750: Bearer Token Usage](http://tools.ietf.org/html/rfc6750). Even
+though we are not using the OAuth 2.0 Authorization Framework, we are
+using the equivalent of bearer tokens and as far as I can tell it makes
+sense to follow the OAuth 2.0 spec for them.
