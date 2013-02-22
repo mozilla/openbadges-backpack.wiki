@@ -22,6 +22,8 @@
 * **[Backpack]** Confirm user grants `issue` permission to
     http://example.org (origin derived from `callback`)
 
+  * At this point, the user should see a screen that looks something like this recent mockup: <a href="https://github.com/mozilla/openbadges/issues/508#issuecomment-13575354"><img src="https://f.cloud.github.com/assets/535012/158292/611c3192-76e1-11e2-92de-2d063e6c680b.jpg"></a>
+
 * **[Backpack]** Generate & store access token, refresh token:
 ```js
 // represent this structure in the database somehow
