@@ -1,5 +1,7 @@
 # Backpack Connect
 
+For background, see [#140](https://github.com/mozilla/openbadges/issues/140).
+
 ## Connecting
 * **[RequestClient → UserAgent]** Initiate connection request
 ```js
