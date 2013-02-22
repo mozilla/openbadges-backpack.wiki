@@ -34,20 +34,10 @@
   refreshToken: "7UiDj13BjhQ5kXxqn/V45t87",
 }
 ```
-* **[Backpack → RequestClient]** Transfer tokens
-```
- POST /callback HTTP/1.1
- Host: example.org
- Content-Type: application/json
+* **[Backpack → UserAgent]** Transfer tokens by redirecting the user's browser to the client callback URL at <br>https://example.org/callback?access_token=qTVrO12y7ucEO5Jz8kYRP2G2&expires=3600&refresh_token=7UiDj13BjhQ5kXxqn&api_root=https://backpack.openbadges.org/api.
 
- {"access_token": "qTVrO12y7ucEO5Jz8kYRP2G2",
-  "expires": 3600,
-  "refresh_token":"7UiDj13BjhQ5kXxqn/V45t87",
-  "api_root": "https://backpack.openbadges.org/api"}
-```
-
-* **[Backpack → UserAgent]** Indicate completion (poll on window handler
-    for `closed` property to become true)
+  * Note that this requires both client and backpack to operate over SSL, as eavesdropping/MITM can occur otherwise.
+  * UserAgent is used for redirection to support cases where the client server is unreachable from the internet, e.g. behind a corporate firewall.
 
 ## Making an authenticated request
 
