@@ -147,7 +147,7 @@ Property | Expected Type | Description
 **name** | Text | The name of the issuing organization.
 **url** | URL | URL of the institution 
 description | Text | A short description of the institution
-image | URL | An image representing the institution
+image | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | An image representing the institution
 email | Text | Contact address for someone at the organization. 
 revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
 
