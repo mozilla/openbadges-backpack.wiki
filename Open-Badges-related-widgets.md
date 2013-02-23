@@ -17,4 +17,4 @@
 * [http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/](http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/) -- Wrap Issuer API in a Google Gadget 
 * [https://github.com/totara/openbadges](https://github.com/totara/openbadges) -- Open Badges integration into Moodle
 * [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php) -- PHP Badge Baking Library
-* [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges) -- Android native app connecting with the OpenBadges
+* [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges) -- Android native app connecting with OpenBadges
