@@ -72,7 +72,17 @@ WWW-Authenticate: Bearer realm="example",
 
 ## Refreshing a token
 
-To refresh a token, the holder should make a POST request to `<api_root>/refresh-token`.
+* **[RequestClient → Backpack]** POST to `token` at the `api_root`. Note, `Authorization` header is not used here.
+```
+POST /api/token HTTP/1.1
+Host: backpack.openbadges.org
+Content-Type: application/json
+
+{ "grant_type": "refresh_token",
+  "refresh_token": "7UiDj13BjhQ5kXxqn/V45t87"
+}
+```
+
 
 ## Further Reading
 [RFC6750: Bearer Token Usage](http://tools.ietf.org/html/rfc6750). Even
