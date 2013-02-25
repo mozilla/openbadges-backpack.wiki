@@ -70,6 +70,10 @@ WWW-Authenticate: Bearer realm="example",
 * **[Backpack]** Award badge to user associated with the access token.
 * **[Backpack → RequestClient]** Respond with success
 
+## Refreshing a token
+
+To refresh a token, the holder should make a POST request to `<api_root>/refresh-token`.
+
 ## Further Reading
 [RFC6750: Bearer Token Usage](http://tools.ietf.org/html/rfc6750). Even
 though we are not using the OAuth 2.0 Authorization Framework, we are
