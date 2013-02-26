@@ -8,9 +8,7 @@ For background, see [#140](https://github.com/mozilla/openbadges/issues/140).
   OpenBadges.connect({
     callback: "https://example.org/callback",
     scope: ['issue']
-  }, function(done) {
-  /*... */
-  })
+  });
 ```
 
 * _**[Intermediary]** Discover user's backpack: https://backpack.openbadges.org_
