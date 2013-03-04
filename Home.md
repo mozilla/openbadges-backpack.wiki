@@ -84,9 +84,9 @@ Also note that this means that UX changes generally have to touch two files; the
 
 
 ## Development, Staging, and Production AWS Information
-The current development branch can be found at http://openbadgesdev.mofostaging.net
-The current staging environment can be found at http://openbadges.mofostaging.net
-The current production environment can be found at http://openbadges.mofoprod.net (NOTE: Once we've migrated to AWS)
+* The current development branch can be found at http://openbadgesdev.mofostaging.net
+* The current staging environment can be found at http://openbadges.mofostaging.net
+*The current production environment can be found at http://openbadges.mofoprod.net (NOTE: Once we've migrated to AWS)
 
 To get changes onto development, please make your changes, commit or merge to development branch, and then tag as indicated here.
 * Tag version number must be 0.0.*
