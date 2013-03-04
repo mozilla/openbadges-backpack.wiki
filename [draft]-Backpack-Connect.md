@@ -2,6 +2,16 @@
 
 For background, see [#140](https://github.com/mozilla/openbadges/issues/140).
 
+## Glossary
+
+* **RequestClient** is the server or application that wants to use Backpack Connect.
+
+* **UserAgent** is the user's Web browser.
+
+* **Intermediary** is an as-of-yet unspecified intermediary that takes care of determining where the user's backpack is. Ultimately this might be a trusted website, or it could even be something built-in to the user's browser. For now, the intermediary is openbadges.org. For more information and discussion on this, see Brian's [servicefederation](https://gist.github.com/brianloveswords/4963040) gist.
+
+* **Backpack** is the user's backpack.
+
 ## Connecting
 * **[RequestClient → UserAgent]** Initiate connection request
 ```js
