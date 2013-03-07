@@ -1,5 +1,7 @@
 # Backpack Connect
 
+Note: if you're an issuer, you may find the [issuer documentation](https://github.com/mozilla/openbadges/wiki/Backpack-Connect:-Issuer-Documentation) more helpful than this page.
+
 For background, see [#140](https://github.com/mozilla/openbadges/issues/140).
 
 ## Glossary
