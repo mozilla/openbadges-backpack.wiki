@@ -12,7 +12,7 @@ However, because backpack federation isn't yet implemented, Backpack Connect has
 
 ## Security
 
-While not enforced, we strongly recommend that issuers host their websites over HTTPS. This is the only way to ensure that authorization credentials remain confidential.
+While not enforced, we **strongly** recommend that issuers host their websites over HTTPS. This is the only way to ensure that authorization credentials remain confidential.
 
 ## Cross-Origin Resource Sharing
 
