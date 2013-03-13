@@ -99,7 +99,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
         * **origin**: Origin of the issuer. This is the `<protocol>://<host>:<port>`. *Must match the origin of the hosted assertion (and in the future, the origin of the public key).*
         * **name** : Human-readable name of the issuing agent.
         * **org**: (OPTIONAL) Organization for which the badge is being issued. Another example is if a scout badge is being issued, the "name" could be "Boy Scouts" and the "org" could be "Troop #218"
-        * **contact**: (OPTIONAL) A human-monitored email address associated with the issuer.
+        * **contact**: A human-monitored email address associated with the issuer.
 
 #### Optional
 * **evidence**: User-specific URL with information about this specific badge instance. Should contain information about how the specific user earned the badge.
