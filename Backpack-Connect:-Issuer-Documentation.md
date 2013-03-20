@@ -6,7 +6,7 @@ Backpack Connect is an API, inspired by [OAuth 2](http://oauth.net/2/), which ma
 
 ## Federation
 
-Note that, unlike a traditional OAuth model, we are planning for a world in which a user's backpack may be completely unknown to an issuer. For example, while Mozilla hosts a backpack at [beta.openbadges.org](https://beta.openbadges.org/), it will eventually be one of many potential backpacks that can exist.
+Note that, unlike a traditional OAuth model, we are planning for a world in which a user's backpack may be completely unknown to an issuer. For example, while Mozilla hosts a backpack at [backpack.openbadges.org](http://backpack.openbadges.org/backpack/login), it will eventually be one of many potential backpacks that can exist.
 
 However, because backpack federation isn't yet implemented, Backpack Connect has a few workarounds to make it possible for us to "upgrade" to a federated world in the future, without forcing issuers to change things on their end.
 
