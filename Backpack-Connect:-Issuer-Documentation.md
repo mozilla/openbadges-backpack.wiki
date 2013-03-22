@@ -90,3 +90,12 @@ This API endpoint does not require the `Authorization` HTTP header.
 ## Issuing Badges
 
 Just send a POST request to <code><em>api_root</em>/issue</code> with the **badge** parameter set to the absolute URL of your hosted assertion.
+
+## Obtaining Identity Information
+
+You can send a GET request to the `/api/identity` endpoint to retrieve information about the user's hashed email address, which can be used to issue badges to the user even if you don't know their email address. This endpoint returns a JSON response with the following keys:
+
+* **recipient** - Salted hash of the user's email address. Takes this form: `<algorithm>$<hash(email + salt)>`.
+* **salt** - The salt used in the above hash construction.
+
+As you may have guessed, these return values come ready to be inserted into a standard [badge assertion](https://github.com/mozilla/openbadges/wiki/Assertions).
