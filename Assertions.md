@@ -92,7 +92,7 @@ NOTE: If a URL is not fully-qualified, the issuer.origin will be prepended to re
 * **badge**: The structure describing the badge.
     * **version**: The version of the spec this manifest is compatible with. *Use "0.5.0" for the beta.*
     * **name**: Human-readable name of the badge being issued. *Maximum of 128 characters.*
-    * **image**: URL for image representing the badge. You should preview your badge artwork at several different sizes—large and small—to make sure you're happy with it. For example, the Mozilla Backpack displays badge graphics at 64x64px, 128x128px and 220x220px depending on the context. Other backpakcs or displayers might choose larger or smaller sizes to suit their needs. *Should be readable in a square (90 x 90) and must be in PNG format. Maximum size of 256kb.*
+    * **image**: URL for image representing the badge. You should preview your badge artwork at several different sizes—large and small—to make sure you're happy with it. For example, the Mozilla Backpack displays badge graphics at 64x64px, 128x128px and 220x220px depending on the context. Other backpacks or displayers might choose larger or smaller sizes to suit their needs. *Should be readable in a square (90 x 90) and must be in PNG format. Maximum size of 256kb.*
     * **description**: Description of the badge being issued. *Maximum of 128 characters.*
     * **criteria**: URL describing the badge and criteria for earning the badge (Not the specific instance of the badge).
     * **issuer**: Information about the issuer:
