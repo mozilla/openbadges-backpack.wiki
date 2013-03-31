@@ -113,4 +113,4 @@ that they issuer would include in the badge manifest (so it is not listed
 above) and would most likely be managed by the user through the Backpack.
 
 ## Assertion Validator
-[http://beta.openbadges.org/issuer/validator](http://beta.openbadges.org/issuer/validator)
+[http://validator.openbadges.org/](http://validator.openbadges.org/)
