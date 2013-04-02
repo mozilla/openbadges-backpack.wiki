@@ -1,9 +1,9 @@
 # Mozilla OpenBadges
 ## Badge plumbing for all!
 
-Hi, welcome to the Mozilla OpenBadges wiki.  For an overview of the OpenBadges project, and to earn your first OBI compliant badge, see [OpenBadges.org](http://openbadges.org).  If you want to play around with Mozilla's hosted version of this code, you can create your own Badge Backpack at [beta.openbadges.org](http://beta.openbadges.org).
+Hi, welcome to the Mozilla OpenBadges wiki.  For an overview of the OpenBadges project, and to earn your first OBI compliant badge, see [OpenBadges.org](http://openbadges.org).  If you want to play around with Mozilla's hosted version of this code, you can create your own Badge Backpack at [backpack.openbadges.org](http://backpack.openbadges.org).
 
-This wiki is focused on documenting the Open Badges Infrastructure reference implementation (OBI).  This code runs [beta.openbadges.org](http://beta.openbadges.org), and acts as the pipes that keep the larger badges ecosystem humming.  The goal of the code (and the project) is to provide a user-centric backpack that allows badge earners to collect OBI compliant badges from multiple badge issuers.  The user then has the option of displaying the badges wherever they'd like.
+This wiki is focused on documenting the Open Badges Infrastructure reference implementation (OBI).  This code runs [backpack.openbadges.org](http://backpack.openbadges.org), and acts as the pipes that keep the larger badges ecosystem humming.  The goal of the code (and the project) is to provide a user-centric backpack that allows badge earners to collect OBI compliant badges from multiple badge issuers.  The user then has the option of displaying the badges wherever they'd like.
 
 A full list of wiki pages is available [here](https://github.com/mozilla/openbadges/wiki/_pages).  Depending on your reasons for being here, these pages are probably useful,
 
