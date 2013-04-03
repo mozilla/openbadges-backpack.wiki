@@ -111,7 +111,7 @@ standardizing can be sent to
 * <a id="date-time"></a>DateTime - Either an [ISO 8601](http://en.wikipedia.org/wiki/ISO_8601) date or a standard 10-digit Unix timestamp.
 * URL - Fully qualified URL, including protocol, host, port if applicable, and path.
 * <a id="identity-type"></a>IdentityType - Type of identity being represented. Currently the only supported value is "email"
-* <a id="identity-hash"></a>IdentityHash - A hash string preceded by a dollar sign ("$") and the algorithm used to generate the hash. For example: `sha256$28d50415252ab6c689a54413da15b083034b66e5` represents the result of calculating a SHA256 on the string "mayze".
+* <a id="identity-hash"></a>IdentityHash - A hash string preceded by a dollar sign ("$") and the algorithm used to generate the hash. For example: `sha256$28d50415252ab6c689a54413da15b083034b66e5` represents the result of calculating a SHA256 on the string "mayze". For more information, see [how to hash & salt in various languages](https://github.com/mozilla/openbadges/wiki/How-to-hash-&-salt-in-various-languages.).
 * <a id="verification-type"></a>VerificationType - Type of verification. Can be either "hosted" or "signed".
 
 ## JSON Examples
