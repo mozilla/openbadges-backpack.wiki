@@ -4,6 +4,8 @@
 
 Backpack Connect is an API, inspired by [OAuth 2](http://oauth.net/2/), which makes it possible for badge issuers to establish a persistent session with a user's backpack and perform actions on their behalf. Permissions can vary based on the authority granted by the user.
 
+This is in contrast to the standard [Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API), which doesn't maintain a persistent session, and thus requires the user's permission every time an issuer wants to push a badge to their backpack.
+
 ## Federation
 
 Note that, unlike a traditional OAuth model, we are planning for a world in which a user's backpack may be completely unknown to an issuer. For example, while Mozilla hosts a backpack at [backpack.openbadges.org](http://backpack.openbadges.org/backpack/login), it will eventually be one of many potential backpacks that can exist.
