@@ -7,9 +7,23 @@ site. [See the Assertions page for details](https://github.com/mozilla/openbadge
 ## What actually gets put into the badge
 We store the URL to your hosted badge assertion in the badge in a `tEXt` chunk, by the keyword `openbadges`.  Currently the assertion itself is NOT stored in the badge (meaning nobody can open it up and hex edit it to be whatever they want).
 
-## Using the API
+## Local Baking
 
-*Check out this helpful [blogpost by Billy Meinke](http://billymeinke.wordpress.com/2012/05/24/open-badges-want-to-make-your-own-badges-by-hand-heres-how/) to help you get started on badge baking. 
+Fortunately, the [PNG specification](http://www.libpng.org/pub/png/spec/1.0/PNG-Contents.html) isn't very complicated, and libraries exist in many languages to easily manipulate them, so it's not very hard to bake a badge locally.
+
+### Python
+
+[badgebakery.py](https://gist.github.com/toolness/5326379) is a simple Python module for badge baking.
+
+### JavaScript
+
+[openbadges-bakery](https://github.com/mozilla/openbadges-bakery) is a node module for baking badges.
+
+## Using the Baking Service REST API
+
+*Check out this helpful [blogpost by Billy Meinke](http://billymeinke.wordpress.com/2012/05/24/open-badges-want-to-make-your-own-badges-by-hand-heres-how/) to help you get started on badge baking.*
+
+If you can't bake badges locally, you can use a REST API to do it for you.
 
 You're http://example.com and you want to issue badges. You have a hosted assertion
 at http://example.com/best-examples-badge.json.
