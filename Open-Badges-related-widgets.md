@@ -18,3 +18,4 @@
 * [https://github.com/totara/openbadges](https://github.com/totara/openbadges) -- Open Badges integration into Moodle
 * [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php) -- PHP Badge Baking Library
 * [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges) -- Android native app connecting with OpenBadges
+* [http://badgeos.org/](http://badgeos.org/) - WordPress plugin that allows you to easily create achievements and issue open badges
