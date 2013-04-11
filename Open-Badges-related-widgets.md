@@ -19,3 +19,4 @@
 * [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php) -- PHP Badge Baking Library
 * [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges) -- Android native app connecting with OpenBadges
 * [http://badgeos.org/](http://badgeos.org/) - WordPress plugin that allows you to easily create achievements and issue open badges
+* [http://wordpress.org/extend/plugins/openbadgesme-open-badges-designer/](http://wordpress.org/extend/plugins/openbadgesme-open-badges-designer/) - WordPress plugin that embeds the OpenBadges.me badge graphic designer directly within your WordPress admin screens
