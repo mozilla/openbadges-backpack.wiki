@@ -1,47 +1,47 @@
 # Open Badges related widgets
 ## WordPress open badges widgets
-* WPBadger : a simple WordPress plugin for issuing badges and adding them to a user's Open Badges backpack [https://github.com/davelester/WPBadger](https://github.com/davelester/WPBadger) 
-* WPBadgeDisplay: a WordPress plugin for displaying Open Badges on your blog [https://github.com/davelester/WPBadgeDisplay](https://github.com/davelester/WPBadgeDisplay)
-* BadgeOS: a WordPress plugin that allows you to easily create achievements and issue open badges [http://badgeos.org/](http://badgeos.org/)
-* OpenBadges.me WP plugin: WordPress plugin that embeds the OpenBadges.me badge graphic designer directly within your WordPress admin screens [http://wordpress.org/extend/plugins/openbadgesme-open-badges-designer/](http://wordpress.org/extend/plugins/openbadgesme-open-badges-designer/)
+* **WPBadger** : a simple WordPress plugin for issuing badges and adding them to a user's Open Badges backpack [https://github.com/davelester/WPBadger](https://github.com/davelester/WPBadger) 
+* **WPBadgeDisplay**: a WordPress plugin for displaying Open Badges on your blog [https://github.com/davelester/WPBadgeDisplay](https://github.com/davelester/WPBadgeDisplay)
+* **BadgeOS**: a WordPress plugin that allows you to easily create achievements and issue open badges [http://badgeos.org/](http://badgeos.org/)
+* **OpenBadges.me WP plugin**: WordPress plugin that embeds the OpenBadges.me badge graphic designer directly within your WordPress admin screens [http://wordpress.org/extend/plugins/openbadgesme-open-badges-designer/](http://wordpress.org/extend/plugins/openbadgesme-open-badges-designer/)
 
 ## Drupal
-* Open Badge-It: D7 badge issuing module [http://drupal.org/sandbox/kayelle/1788572](http://drupal.org/sandbox/kayelle/1788572)
-* D7 module Achievements: D7 achievements module to Mozilla Open Badges Bridge [http://drupal.org/project/amobb](http://drupal.org/project/amobb) 
-* D7 module Open Digital Badging [http://drupal.org/project/OpenBadging](http://drupal.org/project/OpenBadging)
-* D6 module: Drupal 6 module for managing/issuing badges - ON HOLD [https://github.com/openmichigan/open_badges](https://github.com/openmichigan/open_badges)
+* **Open Badge-It**: D7 badge issuing module [http://drupal.org/sandbox/kayelle/1788572](http://drupal.org/sandbox/kayelle/1788572)
+* **D7 module Achievements**: D7 achievements module to Mozilla Open Badges Bridge [http://drupal.org/project/amobb](http://drupal.org/project/amobb) 
+* **D7 module Open Digital Badging** [http://drupal.org/project/OpenBadging](http://drupal.org/project/OpenBadging)
+* **D6 module**: Drupal 6 module for managing/issuing badges - ON HOLD [https://github.com/openmichigan/open_badges](https://github.com/openmichigan/open_badges)
 
 ## Django
-* Django Badger: Badge issuing app for Django [https://github.com/lmorchard/django-badger](https://github.com/lmorchard/django-badger)
+* **Django Badger**: Badge issuing app for Django [https://github.com/lmorchard/django-badger](https://github.com/lmorchard/django-badger)
 
 ## Rails
-* Rails engine for badge issuing: [https://github.com/PRX/badges_engine](https://github.com/PRX/badges_engine)
+* **Rails engine for badge issuing**: [https://github.com/PRX/badges_engine](https://github.com/PRX/badges_engine)
 
 ## PHP
-* Badge-it-gadget-lite: Simple & lightweight PHP scripted system to award and issue badges [https://github.com/Codery/badge-it-gadget-lite](https://github.com/Codery/badge-it-gadget-lite)
-* PHP Badge Baking Library [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php)
+* **Badge-it-gadget-lite**: Simple & lightweight PHP scripted system to award and issue badges [https://github.com/Codery/badge-it-gadget-lite](https://github.com/Codery/badge-it-gadget-lite)
+* **PHP Badge Baking Library** [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php)
 
 ## Moodle
-* Moodle as issuer, Mahara as displayer: Integrating into Moodle as issuer/displayer and Mahara as displayer [http://docs.moodle.org/dev/openbadges](http://docs.moodle.org/dev/openbadges)
-* Moodle Open Badges integration [https://github.com/totara/openbadges](https://github.com/totara/openbadges)
+* **Moodle as issuer, Mahara as displayer**: Integrating into Moodle as issuer/displayer and Mahara as displayer [http://docs.moodle.org/dev/openbadges](http://docs.moodle.org/dev/openbadges)
+* **Moodle Open Badges** integration [https://github.com/totara/openbadges](https://github.com/totara/openbadges)
 
 
 ## Joomla
-* JomBadger: component for Joomla for creating, managing, issueing and displaying badges [https://github.com/halbo5/JomBadger/wiki](https://github.com/halbo5/JomBadger/wiki) 
+* **JomBadger**: component for Joomla for creating, managing, issueing and displaying badges [https://github.com/halbo5/JomBadger/wiki](https://github.com/halbo5/JomBadger/wiki) 
 
 ## Blackboard
-* Blackboard Building Block: a mashup module for the Blackboard Learn system written in Java (JSP) [http://projects.oscelot.org/gf/project/openbadges](http://projects.oscelot.org/gf/project/openbadges/)
+* **Blackboard Building Block**: a mashup module for the Blackboard Learn system written in Java (JSP) [http://projects.oscelot.org/gf/project/openbadges](http://projects.oscelot.org/gf/project/openbadges/)
 
 ## Google Sites
-* Google Gadget: Wrap Issuer API in a Google Gadget [http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/](http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/)
+* **Google Gadget**: Wrap Issuer API in a Google Gadget [http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/](http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/)
 
 ## Mobile
-* iPhone and Android app: iPhone and Android app with open source Titanium to show badges [https://github.com/smachaje/TitaniumOpenBadges](https://github.com/smachaje/TitaniumOpenBadges)
-* Android native app connecting with OpenBadges [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges)
+* **iPhone and Android app**: iPhone and Android app with open source Titanium to show badges [https://github.com/smachaje/TitaniumOpenBadges](https://github.com/smachaje/TitaniumOpenBadges)
+* **Android native app connecting with OpenBadges** [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges)
 
 ## Other
-* BadgeWidgetHack: Display earned badges [http://badgewidgethack.org/](http://badgewidgethack.org/) [https://github.com/kalendar/BadgeWidgetHack](https://github.com/kalendar/BadgeWidgetHack) 
-* AJAX example of Persona and Open Badges: A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax)
+* **BadgeWidgetHack**: Display earned badges [http://badgewidgethack.org/](http://badgewidgethack.org/) [https://github.com/kalendar/BadgeWidgetHack](https://github.com/kalendar/BadgeWidgetHack) 
+* **AJAX example of Persona and Open Badges**: A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax)
 
 
 
