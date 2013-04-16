@@ -1,0 +1,1 @@
+This resource has been moved to the [assertions page](https://github.com/mozilla/openbadges/wiki/Assertions/) of the wiki.
