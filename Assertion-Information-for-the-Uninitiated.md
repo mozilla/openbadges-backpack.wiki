@@ -8,9 +8,11 @@ Three separate files define an assertion, including:
 
 Contains information regarding a specific badge that was awarded to a user. This connects information about a user to information about the badge and who issued it.
 
-* Email, jane@awesome.com
-* Badge Image, The URL of a square image representing a badge. It's suggested that badge graphics have dimensions of 64x64px, 128x128px or 220x220px.
-* Evidence URL, The URL of the work that the recipient did to earn the achievement.
+Property | Description 
+--------|-----------
+Email | jane@awesome.com
+Badge Image | The URL of a square image representing a badge. It's suggested that badge graphics have dimensions of 64x64px, 128x128px or 220x220px.
+Evidence URL | The URL of the work that the recipient did to earn the achievement.
 
 ### Badge Class: Contains information about a badge and what it means. 
 * Name, The name of your badge
