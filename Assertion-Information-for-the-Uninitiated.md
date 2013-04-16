@@ -15,18 +15,24 @@ Badge Image | The URL of a square image representing a badge. It's suggested tha
 Evidence URL | The URL of the work that the recipient did to earn the achievement.
 
 ### Badge Class: Contains information about a badge and what it means. 
-* Name, The name of your badge
-Description, A brief description of what the badge represents.
-* Image, The URL of a square image representing a badge. It's suggested that badge graphics have dimensions of 64x64px, 128x128px or 220x220px.
-* Criteria URL, A URL of the criteria for earning the achievement which applies to all users who are awarded the badge. If the badge represents an educational achievement, consider marking up this up with LRMI
+
+Property | Description 
+--------|-----------
+Name | The name of your badge
+Description | A brief description of what the badge represents.
+Image | The URL of a square image representing a badge. It's suggested that badge graphics have dimensions of 64x64px, 128x128px or 220x220px.
+Criteria URL | A URL of the criteria for earning the achievement which applies to all users who are awarded the badge. If the badge represents an educational achievement, consider marking up this up with LRMI
 Tags, A list of tags to describe the badge. These may be used by the backpack in the future to discover badges.
-* Alignment (optional), List of objects describing which educational standards this badge aligns to, if any.
+Alignment (optional) | List of objects describing which educational standards this badge aligns to, if any.
 
 ### Issuer Class: 
-* Name, The name of the institution or individual who awards the badge.
-* URL, The URL of the institution awarded the badge.
-* Description, A short description of the institution.
-* Email, The contact email address for someone at the institution.
+
+Property | Description 
+--------|-----------
+Name | The name of the institution or individual who awards the badge.
+URL | The URL of the institution awarded the badge.
+Description | A short description of the institution.
+Email | The contact email address for someone at the institution.
 
 ## Assertion Files in Practice
 
