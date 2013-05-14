@@ -1,6 +1,6 @@
 Technical Documentation below. Want to take a step back? Check out the [Displayer Onboarding Docs](https://wiki.mozilla.org/Badges/Onboarding-Displayer).
 
-Please send questions and comments to the [Google Group](https://groups.google.com/forum/#!forum/openbadges).
+Please send questions and comments to the [Google Group](https://groups.google.com/forum/#!forum/openbadges-dev).
 
 ## Converting email → user ID
 
