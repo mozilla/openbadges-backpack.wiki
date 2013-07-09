@@ -17,7 +17,7 @@ There's no need to bake the badges yourself.  The API takes care of it for you. 
 
 The Issuer API provides the following methods.
 
-<code>OpenBadges.**issue**(*assertions*, *callback*)</code>
+`OpenBadges.issue(assertions, *callback*)`
 
 Presents the user with a modal dialog that requests their consent to add the issuer's badge(s) to their backpack. If the user is not currently logged into the backpack, they will first be asked to log in or create an account if necessary.
 
