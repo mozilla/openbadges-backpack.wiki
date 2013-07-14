@@ -10,6 +10,7 @@
 * **D7 module Achievements**: D7 achievements module to Mozilla Open Badges Bridge [http://drupal.org/project/amobb](http://drupal.org/project/amobb) 
 * **D7 module Open Digital Badging** [http://drupal.org/project/OpenBadging](http://drupal.org/project/OpenBadging)
 * **D6 module**: Drupal 6 module for managing/issuing badges - ON HOLD [https://github.com/openmichigan/open_badges](https://github.com/openmichigan/open_badges)
+* **Badge Depot: Drupal 7 module with OBI 1.0 support**: [https://drupal.org/project/1897850/git-instructions](https://drupal.org/project/1897850/git-instructions)
 
 ## Django
 * **Django Badger**: Badge issuing app for Django [https://github.com/lmorchard/django-badger](https://github.com/lmorchard/django-badger)
@@ -42,7 +43,6 @@
 ## Other
 * **BadgeWidgetHack**: Display earned badges [http://badgewidgethack.org/](http://badgewidgethack.org/) [https://github.com/kalendar/BadgeWidgetHack](https://github.com/kalendar/BadgeWidgetHack) 
 * **AJAX example of Persona and Open Badges**: A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax)
-
 
 
 
