@@ -36,6 +36,9 @@
 ## Google Sites
 * **Google Gadget**: Wrap Issuer API in a Google Gadget [http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/](http://mashe.hawksey.info/2012/12/open-badges-issuer-gadget-google-sites/)
 
+## Canvas
+* **Canvas Badges**: LTI-enabled service that allows you to award Mozilla Open Badges [https://github.com/whitmer/canvabadges](https://github.com/whitmer/canvabadges)
+
 ## Mobile
 * **iPhone and Android app**: iPhone and Android app with open source Titanium to show badges [https://github.com/smachaje/TitaniumOpenBadges](https://github.com/smachaje/TitaniumOpenBadges)
 * **Android native app connecting with OpenBadges** [https://github.com/NandoVelazquez/AndroidOpenBadges](https://github.com/NandoVelazquez/AndroidOpenBadges)
@@ -43,6 +46,5 @@
 ## Other
 * **BadgeWidgetHack**: Display earned badges [http://badgewidgethack.org/](http://badgewidgethack.org/) [https://github.com/kalendar/BadgeWidgetHack](https://github.com/kalendar/BadgeWidgetHack) 
 * **AJAX example of Persona and Open Badges**: A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax)
-
 
 
