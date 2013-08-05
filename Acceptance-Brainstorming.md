@@ -27,9 +27,7 @@ Feature: Send to Backpack
   Scenario: Earned an invalid badge
     Given I have earned a badge as x@stenington.org
     But the issuer has not formatted it correctly 
-    And I have a Backpack account as x@stenington.org
     When I click the **Add to Backpack** button
-    And I log in to my Backpack
     Then I should see a notice that the badge is not acceptable because of an issuer error
 
   # An example of something we want but don't have
