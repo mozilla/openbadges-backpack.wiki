@@ -39,7 +39,7 @@ Feature: Send to Backpack
     # Validity should be checked pre-login, I think
     Then I should see a notice that the badge is not acceptable because of an issuer error
 
-  # An example of something we want but don't have
+  # ### An example of something we want but don't have ###
   Scenario: Earned a badge, has a linked account Backpack
     Given I have earned a badge as x@stenington.org
     And I have a Backpack account as y@stenington.org
