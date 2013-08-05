@@ -28,6 +28,7 @@ Feature: Send to Backpack
     Given I have earned a badge as x@stenington.org
     But the issuer has not formatted it correctly 
     When I click the **Add to Backpack** button
+    # Validity should be checked pre-login, I think
     Then I should see a notice that the badge is not acceptable because of an issuer error
 
   # An example of something we want but don't have
