@@ -48,3 +48,5 @@ Feature: Send to Backpack
     And I log in to my Backpack as x@stenington.org
     Then I should see my badge in my Backpack
 ```
+
+I can also think of scenarios from the issuer's perspective for the same `Send to Backpack` feature, but the description was written from a user's standpoint. Where do I put the issuer-centric ones? Do I just expand the description to talk about both?
