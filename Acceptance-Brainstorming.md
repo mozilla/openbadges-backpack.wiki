@@ -16,9 +16,19 @@ Feature: Send to Backpack
     And accept all conditions/prompts presented to me
     Then I should see my badge in my Backpack
 
-  Scenario: Earned a badge, have a different Backpack
+  Scenario: Earned a badge, has a different Backpack
     Given I have earned a badge as x@stenington.org
     And I have a Backpack account as y@stenington.org
     When I click the **Add to Backpack** button
-    # ??? Ideally we'd have multi-account Backpacks, but is it worth testing what *does* happen instead?
+    And I log in to my Backpack
+    Then I should see a notice that my Backpack account and badge recipient don't match
+
+  # An example of something we want but don't have
+  Scenario: Earned a badge, has a linked account Backpack
+    Given I have earned a badge as x@stenington.org
+    And I have a Backpack account as y@stenington.org
+    And my Backpack account has x@stenington.org as an alternate email
+    When I click the **Add to Backpack** button
+    And I log in to my Backpack as x@stenington.org
+    Then I should see my badge in my Backpack
 ```
