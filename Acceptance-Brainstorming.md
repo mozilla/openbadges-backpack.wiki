@@ -1,6 +1,6 @@
 Just throwing out some ideas for potential Backpack acceptance tests as a straw man:
 
-```
+```cucumber
 # Does this need to cover the single-site earner too?
 Feature: Send to Backpack
   In order to export my badges to a common place where I can do interesting things with them,
