@@ -8,8 +8,8 @@ Feature: Send to Backpack
   I want those sites to offer me a Send to Backpack option.
 
   Scenario: Earned a badge and has a Backpack
-    Given I have earned a badge as `x@stenington.org`
-    And I have a Persona account as `x@stenington.org`
+    Given I have earned a badge as x@stenington.org
+    And I have a Persona account as x@stenington.org
     When I click the **Add to Backpack** button
     # Are the `And`s following useful to include?
     And log in to my Backpack
