@@ -60,7 +60,12 @@ Feature: Send to Backpack feedback
   Scenario: User sends their badge
     Given a user has earned a badge on my site
     When they send their badge to their Backpack
-    Then I should be told they have done so
+    Then I should be told they have accepted it
+
+  Scenario: User rejects the badge
+    Given a user has earned a badge on my site
+    When they reject sending the badge to their Backpack
+    Then I should be told they have rejected it
 
   Scenario: Badge is invalid
     Given a user has earned a badge on my site
