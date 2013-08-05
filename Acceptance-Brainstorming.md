@@ -16,6 +16,14 @@ Feature: Send to Backpack
     And accept all conditions/prompts presented to me
     Then I should see my badge in my Backpack
 
+  Scenario: Reject sending an earned badge
+    Given I have earned a badge as x@stenington.org
+    And I have a Backpack account as x@stenington.org
+    When I click the **Add to Backpack** button
+    And log in to my Backpack
+    And reject the earned badge
+    Then I should not see that badge in my Backpack
+
   # ### Error scenarios ###
   Scenario: Earned a badge, has a different Backpack
     Given I have earned a badge as x@stenington.org
