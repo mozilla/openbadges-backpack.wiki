@@ -9,10 +9,16 @@ Feature: Send to Backpack
 
   Scenario: Earned a badge and has a Backpack
     Given I have earned a badge as x@stenington.org
-    And I have a Persona account as x@stenington.org
+    And I have a Backpack account as x@stenington.org
     When I click the **Add to Backpack** button
     # Are the `And`s following useful to include?
     And log in to my Backpack
     And accept all conditions/prompts presented to me
     Then I should see my badge in my Backpack
+
+  Scenario: Earned a badge, have a different Backpack
+    Given I have earned a badge as x@stenington.org
+    And I have a Backpack account as y@stenington.org
+    When I click the **Add to Backpack** button
+    # ??? Ideally we'd have multi-account Backpacks, but is it worth testing what *does* happen instead?
 ```
