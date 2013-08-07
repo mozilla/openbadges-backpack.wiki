@@ -1,2 +1,3 @@
 Proposed...
-![Backpack v1.1 MVP Proposal](ballard.is/client/mozilla/backpack-v1.1-mvp.png)
+
+![Backpack v1.1 MVP Proposal](http://ballard.is/client/mozilla/backpack-v1.1-mvp.png)
