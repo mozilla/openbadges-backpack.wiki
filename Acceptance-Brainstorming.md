@@ -8,8 +8,8 @@ Feature: Send to Backpack
   I want those sites to offer me a Send to Backpack option.
 
   Scenario: Earned a badge and has a Backpack
-    Given I have earned a badge as x@stenington.org
-    And I have a Backpack account as x@stenington.org
+    Given I have earned a badge as some@email.org
+    And I have a Backpack account as some@email.org
     When I click the **Add to Backpack** button
     # Are the `And`s following useful to include?
     And log in to my Backpack
@@ -17,8 +17,8 @@ Feature: Send to Backpack
     Then I should see my badge in my Backpack
 
   Scenario: Reject sending an earned badge
-    Given I have earned a badge as x@stenington.org
-    And I have a Backpack account as x@stenington.org
+    Given I have earned a badge as some@email.org
+    And I have a Backpack account as some@email.org
     When I click the **Add to Backpack** button
     And log in to my Backpack
     And reject the earned badge
@@ -26,14 +26,14 @@ Feature: Send to Backpack
 
   # ### Error scenarios ###
   Scenario: Earned a badge, has a different Backpack
-    Given I have earned a badge as x@stenington.org
-    And I have a Backpack account as y@stenington.org
+    Given I have earned a badge as school@email.org
+    And I have a Backpack account as personal@email.org
     When I click the **Add to Backpack** button
     And I log in to my Backpack
     Then I should see a notice that my Backpack account and badge recipient don't match
 
   Scenario: Earned an invalid badge
-    Given I have earned a badge as x@stenington.org
+    Given I have earned a badge as some@email.org
     But the issuer has not formatted it correctly 
     When I click the **Add to Backpack** button
     # Validity should be checked pre-login, I think
@@ -41,11 +41,11 @@ Feature: Send to Backpack
 
   # ### An example of something we want but don't have ###
   Scenario: Earned a badge, has a linked account Backpack
-    Given I have earned a badge as x@stenington.org
-    And I have a Backpack account as y@stenington.org
-    And my Backpack account has x@stenington.org as an alternate email
+    Given I have earned a badge as school@email.org
+    And I have a Backpack account as personal@email.org
+    And my Backpack account has school@email.org as an alternate email
     When I click the **Add to Backpack** button
-    And I log in to my Backpack as x@stenington.org
+    And I log in to my Backpack as personal@email.org
     Then I should see my badge in my Backpack
 ```
 
