@@ -25,6 +25,14 @@ Feature: Send to Backpack
     Then I should not see that badge in my Backpack
 
   # ### Error scenarios ###
+   Scenario: Earned a badge, already have that badge in my Backpack
+    Given I have earned a badge as school@email.org
+    And I have a Backpack account as school@email.org
+    And I already have that badge in my Backpack
+    When I click the **Add to Backpack** button
+    And I log in to my Backpack
+    Then I should see a notice that I already have that badge in my Backpack
+  
   Scenario: Earned a badge, has a different Backpack
     Given I have earned a badge as school@email.org
     And I have a Backpack account as personal@email.org
