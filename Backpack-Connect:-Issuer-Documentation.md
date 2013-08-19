@@ -101,3 +101,11 @@ You can send a GET request to the `/api/identity` endpoint to retrieve informati
 * **salt** - The salt used in the above hash construction.
 
 As you may have guessed, these return values come ready to be inserted into a standard [badge assertion](https://github.com/mozilla/openbadges/wiki/Assertions).
+
+## Troubleshooting
+
+Here are some tips to help you troubleshoot:
+
+* When issuing, make sure your **badge** parameter is the URL of your [BadgeAssertion](https://github.com/mozilla/openbadges/wiki/Assertions#badgeassertion) object, not your [BadgeClass](https://github.com/mozilla/openbadges/wiki/Assertions#badgeclass) object.
+* Try validating your assertion object in the [validator](http://validator.openbadges.org/) to see if there's a formatting problem.
+* Check that the [IssuerOrganization](https://github.com/mozilla/openbadges/wiki/Assertions#issuerorganization)'s URL property has the same origin as the domain for which your users approve access.
