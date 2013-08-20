@@ -22,6 +22,9 @@
 * **Badge-it-gadget-lite**: Simple & lightweight PHP scripted system to award and issue badges [https://github.com/Codery/badge-it-gadget-lite](https://github.com/Codery/badge-it-gadget-lite)
 * **PHP Badge Baking Library** [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php)
 
+## Java
+* **Merit**: Open Badges web app built on top of the java Play! Framework 2 [https://github.com/wookoouk/merit](https://github.com/wookoouk/merit)
+
 ## Moodle
 * **Moodle as issuer, Mahara as displayer**: Integrating into Moodle as issuer/displayer and Mahara as displayer [http://docs.moodle.org/dev/openbadges](http://docs.moodle.org/dev/openbadges)
 * **Moodle Open Badges** integration [https://github.com/totara/openbadges](https://github.com/totara/openbadges)
@@ -46,5 +49,4 @@
 ## Other
 * **BadgeWidgetHack**: Display earned badges [http://badgewidgethack.org/](http://badgewidgethack.org/) [https://github.com/kalendar/BadgeWidgetHack](https://github.com/kalendar/BadgeWidgetHack) 
 * **AJAX example of Persona and Open Badges**: A quick and dirty AJAX example (using js/dojo and php, "one page") to demonstrate Mozilla Persona & Open Badges [https://github.com/sebilasse/OpenBadgesAjax](https://github.com/sebilasse/OpenBadgesAjax)
-
 
