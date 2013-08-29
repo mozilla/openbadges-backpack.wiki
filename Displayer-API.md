@@ -2,6 +2,10 @@ Technical Documentation below. Want to take a step back? Check out the [Displaye
 
 Please send questions and comments to the [Google Group](https://groups.google.com/forum/#!forum/openbadges-dev).
 
+## Note about XSS
+
+We send the assertion exactly as we received it, without any escaping or sanitization. You will want to do context-relevant escaping of any fields you plan on putting into your HTML. [Read more about Cross Site Scripting at the Open Web Application Security Project site](https://www.owasp.org/index.php/Cross-site_Scripting_%28XSS%29).
+
 ## Converting email → user ID
 
 We avoid using email directly in the displayer API to discourage hardcoding email addresses. Instead, we use the internal userID and provide a conversion service at http://beta.openbadges.org/displayer/convert/email. Here are some examples using `curl` (with irrelevant response headers omitted):
