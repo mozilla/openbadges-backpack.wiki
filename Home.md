@@ -12,6 +12,7 @@ A full list of wiki pages is available [here](https://github.com/mozilla/openbad
  * If you want to [issue a badge](wiki/Issuer-API).
  * If you want to [display a badge](wiki/Displayer-API).
  * Some tech focused [FAQ's](wiki/FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
+ * Badge tutorial: [https://badgelab.herokuapp.com/](https://badgelab.herokuapp.com/)
 
 ## I want to help, how?
 
