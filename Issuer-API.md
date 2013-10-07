@@ -13,7 +13,7 @@ There's no need to bake the badges yourself.  The API takes care of it for you. 
 
 Check out the following resources:
 * [Badge tutorial](https://badgelab.herokuapp.com/) by Atul Varma 
-* [Earn a Badge Issue a badge](http://weblog.lonelylion.com/2012/03/22/earn-a-badge-issue-a-badge/) by our own Product Lead, Chris McAvoy to help you get started on issuing badges with the Issuer API.  
+* [Earn a Badge Issue a badge](http://weblog.lonelylion.com/2012/03/22/earn-a-badge-issue-a-badge/) by Chris McAvoy to help you get started on issuing badges with the Issuer API 
 
 
 ## Methods
