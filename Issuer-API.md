@@ -48,7 +48,7 @@ Presents the user with a modal dialog that requests their consent to add the iss
 
 The Mozilla Open Badges hosted issuer API is easy to integrate into your projects, making it possible to easily push badges from your system into the Mozilla hosted Backpack.  Start by including the API Javascript:
 
-    <script src="http://beta.openbadges.org/issuer.js"></script>
+    <script src="https://backpack.openbadges.org/issuer.js"></script>
  
 either in the head of your application, or before you make any API calls. Once you've included the API, you'll have access to the <code>OpenBadges.issue</code> function.  The function takes two arguments, an array of url's which each represent a hosted assertion, and a callback function that is called on completion of the dialogue with the user.
 
