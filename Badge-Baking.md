@@ -19,6 +19,8 @@ Fortunately, the [PNG specification](http://www.libpng.org/pub/png/spec/1.0/PNG-
 
 [openbadges-bakery](https://github.com/mozilla/openbadges-bakery) is a node module for baking badges.
 
+[png-baker.js](https://github.com/toolness/png-baker.js) is a small client-side library that allows badges to be baked inside any modern browser.
+
 ## Using the Baking Service REST API
 
 *Check out this helpful [blogpost by Billy Meinke](http://billymeinke.wordpress.com/2012/05/24/open-badges-want-to-make-your-own-badges-by-hand-heres-how/) to help you get started on badge baking.*
