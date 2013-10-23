@@ -19,13 +19,13 @@ We haven't had a concerted cleanup of our wiki in a long time. It'd be great to 
 
 We want to add a new method to the JavaScript API, `OpenBadges.share`. Right now the only “easy” method for sharing a badge is several steps long:
 
- 0) Sign up for persona
- 1) Sign into backpack
- 2) Accept badge
- 3) Go back to backpack
- 4) Create a group
- 5) Create a “portfolio” page for that group
- 6) Share portfolio page.
+ 0. Sign up for persona
+ 1. Sign into backpack
+ 2. Accept badge
+ 3. Go back to backpack
+ 4. Create a group
+ 5. Create a “portfolio” page for that group
+ 6. Share portfolio page.
 
 This is not an intuitive workflow. It would be nice to have a way to provide the issuer with option to let the user share directly from their site that doesn't require a trip through the backpack workflow.
 
