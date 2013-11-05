@@ -14,6 +14,12 @@ A list of resources, notes and links about Federation.
 1. Users may have to tell the issuer where their backpack is.
 
 
+## Discovery
+
+Related to Federation - discovery. [web host meta-data](http://tools.ietf.org/html/rfc6415)
+
+[well known uris](http://tools.ietf.org/html/rfc5785)
+
 ## Some precedent / standards we might build on
 
 ### JSON-LD
