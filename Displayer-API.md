@@ -2,8 +2,6 @@
 
 Please send questions and comments to the [Google Group](https://groups.google.com/forum/#!forum/openbadges-dev).
 
-A wishlist of future features can be found [here](https://github.com/mozilla/openbadges/wiki/Displayer-API-Wishlist)
-
 ## Note about Security
 
 We send the assertion exactly as we received it, without any escaping or sanitization. You will want to do context-relevant escaping of any fields you plan on putting into your HTML. [Read more about Cross Site Scripting at the Open Web Application Security Project site](https://www.owasp.org/index.php/Cross-site_Scripting_%28XSS%29).
