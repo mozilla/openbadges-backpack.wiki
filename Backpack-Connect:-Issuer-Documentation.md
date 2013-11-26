@@ -4,7 +4,7 @@
 
 Backpack Connect is an API, inspired by [OAuth 2](http://oauth.net/2/), which makes it possible for badge issuers to establish a persistent session with a user's backpack and perform actions on their behalf. Permissions can vary based on the authority granted by the user.
 
-This is in contrast to the standard [Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API), which doesn't maintain a persistent session, and thus requires the user's permission every time an issuer wants to push a badge to their backpack.
+This is in contrast to the standard [Issuer API][issuer-api], which doesn't maintain a persistent session, and thus requires the user's permission every time an issuer wants to push a badge to their backpack.
 
 ## Federation
 
@@ -30,7 +30,7 @@ The following example assumes that your website is located at `https://issuer.or
 
 ### 1. Include the Issuer API script in your site
 
-First, include the [Issuer API](https://github.com/mozilla/openbadges/wiki/Issuer-API) script in a webpage on your site:
+First, include the [Issuer API][issuer-api] script in a webpage on your site:
 
 ```html
 <script src="https://beta.openbadges.org/issuer.js"></script>
@@ -100,12 +100,15 @@ You can send a GET request to the `/api/identity` endpoint to retrieve informati
 * **recipient** - Salted hash of the user's email address. Takes this form: `<algorithm>$<hash(email + salt)>`.
 * **salt** - The salt used in the above hash construction.
 
-As you may have guessed, these return values come ready to be inserted into a standard [badge assertion](https://github.com/mozilla/openbadges/wiki/Assertions).
+As you may have guessed, these return values come ready to be inserted into a standard [badge assertion][assertion-latest].
 
 ## Troubleshooting
 
 Here are some tips to help you troubleshoot:
 
-* When issuing, make sure your **badge** parameter is the URL of your [BadgeAssertion](https://github.com/mozilla/openbadges/wiki/Assertions#badgeassertion) object, not your [BadgeClass](https://github.com/mozilla/openbadges/wiki/Assertions#badgeclass) object.
+* When issuing, make sure your **badge** parameter is the URL of your [BadgeAssertion](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#badgeassertion) object, not your [BadgeClass](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#badgeclass) object.
 * Try validating your assertion object in the [validator](http://validator.openbadges.org/) to see if there's a formatting problem.
-* Check that the [IssuerOrganization](https://github.com/mozilla/openbadges/wiki/Assertions#issuerorganization)'s URL property has the same origin as the domain for which your users approve access.
+* Check that the [IssuerOrganization](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#issuerorganization)'s URL property has the same origin as the domain for which your users approve access.
+
+[issuer-api]: https://github.com/mozilla/openbadges/blob/development/docs/issuer/api.md
+[assertion-latest]: https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#assertion
