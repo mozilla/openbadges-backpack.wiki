@@ -110,5 +110,5 @@ Here are some tips to help you troubleshoot:
 * Try validating your assertion object in the [validator](http://validator.openbadges.org/) to see if there's a formatting problem.
 * Check that the [IssuerOrganization](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#issuerorganization)'s URL property has the same origin as the domain for which your users approve access.
 
-[issuer-api]: https://github.com/mozilla/openbadges/blob/development/docs/issuer/api.md
+[issuer-api]: https://github.com/mozilla/openbadges/blob/development/docs/issuer/api.md#issuer-api
 [assertion-latest]: https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#assertion
