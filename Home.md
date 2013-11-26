@@ -7,16 +7,16 @@ This wiki is focused on documenting the Open Badges Infrastructure reference imp
 
 A full list of wiki pages is available [here](https://github.com/mozilla/openbadges/wiki/_pages).  Depending on your reasons for being here, these pages are probably useful,
 
- * If you want to understand the [assertion system](wiki/Assertions).
- * If you want to [bake a badge](wiki/Badge-Baking).
- * If you want to [issue a badge](wiki/Issuer-API).
+ * If you want to understand the [assertion system](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md).
+ * If you want to [bake a badge](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
+ * If you want to [issue a badge](https://github.com/mozilla/openbadges/blob/development/docs/issuer/api.md).
  * If you want to [display a badge](wiki/Displayer-API).
  * Some tech focused [FAQ's](wiki/FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
  * Badge tutorial: [https://badgelab.herokuapp.com/](https://badgelab.herokuapp.com/)
 
 ## I want to help, how?
 
-If you're interested in contributing to the project (hurray! you should!) the place to start is the official [README](http://github.com/mozilla/openbadges).  Join our [Google Group](https://groups.google.com/forum/#!forum/openbadges), and look for us on IRC at irc.mozilla.org/6667 #badges, specifically the tech team:
+If you're interested in contributing to the project (hurray! you should!) the place to start is the official [README](https://github.com/mozilla/openbadges#mozilla-open-badges).  Join our [Google Group](https://groups.google.com/forum/#!forum/openbadges), and look for us on IRC at irc.mozilla.org/6667 #badges, specifically the tech team:
 
  * Brian Brennan (tech lead) [brianloveswords](http://github.com/brianloveswords)
  * Mike Larsson (developer) [stenington](http://github.com/stenington)
