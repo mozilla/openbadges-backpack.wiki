@@ -20,7 +20,7 @@
 
 ## PHP
 * **Badge-it-gadget-lite**: Simple & lightweight PHP scripted system to award and issue badges [https://github.com/Codery/badge-it-gadget-lite](https://github.com/Codery/badge-it-gadget-lite)
-* **PHP Badge Baking Library** [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/utils/bakerlib.php)
+* **PHP Badge Baking Library** [https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/lib/bakerlib.php](https://github.com/totara/openbadges/blob/MDL-35073-openbadges/badges/lib/bakerlib.php)
 
 ## Java
 * **Merit**: A web app for issuing Mozilla Open Badges built on top of Play Framework 2 [https://github.com/wookoouk/merit](https://github.com/wookoouk/merit)
