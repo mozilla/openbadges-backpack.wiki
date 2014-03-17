@@ -28,7 +28,16 @@
 ## Moodle
 * **Moodle as issuer, Mahara as displayer**: Integrating into Moodle as issuer/displayer and Mahara as displayer [http://docs.moodle.org/dev/openbadges](http://docs.moodle.org/dev/openbadges)
 * **Moodle Open Badges** integration [https://github.com/totara/openbadges](https://github.com/totara/openbadges)
+* **Open Badge Factory’s issuer plugin for Moodle**: 
+  * Code: https://github.com/discendum/obf-moodle
+  * Instructions: https://openbadgefactory.com/doc/obf-moodle_ohje_EN.pdf
+  * Getting an account in OBF: https://openbadgefactory.com/about/getstarted
 
+## Mahara
+* **Open Badge Factory’s issuer plugin for Mahara**:
+  * Code: https://github.com/discendum/obf-mahara
+  * Instructions: https://openbadgefactory.com/doc/obf-mahara_ohje_EN.pdf
+  * Getting an account in OBF: https://openbadgefactory.com/about/getstarted
 
 ## Joomla
 * **JomBadger**: component for Joomla for creating, managing, issueing and displaying badges [https://github.com/halbo5/JomBadger/wiki](https://github.com/halbo5/JomBadger/wiki) 
