@@ -9,7 +9,7 @@ A full list of wiki pages is available [here](https://github.com/mozilla/openbad
 
  * If you want to understand the [assertion system](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md).
  * If you want to [bake a badge](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
- * If you want to [issue a badge](https://github.com/mozilla/openbadges/blob/development/docs/issuer/api.md).
+ * If you want to [issue a badge](https://github.com/mozilla/openbadges/blob/development/docs/apis/issuer_api.md).
  * If you want to [display a badge](wiki/Displayer-API).
  * Some tech focused [FAQ's](wiki/FAQ), acts as a supplement to our larger [openbadges.org FAQ](http://openbadges.org/en-US/faq.html).
  * Badge tutorial: [https://badgelab.herokuapp.com/](https://badgelab.herokuapp.com/)
