@@ -1,3 +1,5 @@
+__See the latest [Badge Baking](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md) info in the Open Badges specification repo.__
+
 ## Hosting an assertion
 To bake a badge, you must be hosting a badge assertion on your
 site. [See the Assertions page for details](https://github.com/mozilla/openbadges/wiki/Assertions). Note that currently you have to continue to host the assertion indefinitely. We'll be changing this in Q1 2013 when we roll out signed assertions.
