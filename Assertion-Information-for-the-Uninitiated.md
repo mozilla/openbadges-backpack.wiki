@@ -1,10 +1,31 @@
-Trying to get started with Open Badges but feeling a bit overwhelmed by the amount of technical information? Not to worry, this document will get you acquainted with one of the most important elements in Open Badges and a great place to start getting to grips with the tech: __the assertion__.
+Trying to get started with Open Badges but feeling a bit overwhelmed by the amount of technical information? Not to worry, this document will get you acquainted with one of the most important elements in Open Badges and a great starting place for getting to grips with the tech: __the assertion__.
 
 The assertion is a fundamental building block in the badging ecosystem. An assertion represents __a badge awarded to an earner__. Each assertion therefore forms part of the picture an earner paints of their skills and achievements.
 
-Put simply, assertions describe three things: __who a badge was awarded to__, __what that badge represents__, and __who issued the badge__. 
+Assertions describe three things: 
+* __who a badge was awarded to__
+* __what that badge represents__
+* __who issued the badge__. 
 
-_If you're planning to issue badges, you will create (and serve) an assertion for each badge awarded to an earner. If you're planning to display badges, the assertion contains the data you will query, verify and output for each badge displayed from an earner's public collections._
+* _If you're planning to issue badges, you will create (and serve) an assertion for each badge awarded to an earner._
+* _If you're planning to display badges, the assertion contains the data you will query, verify and output for each badge displayed from an earner's public collections._
+
+## Contents
+
+* [Assertion Structure](#assertion-structure)
+* [Assertion Content](#assertion-content)
+ * [Overview](#overview)
+ * [Badge Assertion](#badge-assertion)
+    * [Identity Object](#identity-object)
+    * [Verification Object](#verification-object)
+    * [Assertion Example](#badge-assertion-example)
+ * [Badge Class](#badge-class)
+    * [Badge Class Example](#badge-class-example)
+ * [Issuer Organization](#issuer-organization)
+    * [Alignment Object](#alignment-object)
+    * [Issuer Example](#issuer-example)
+* [Assertion Format](#assertion-format)
+* [Verification](#verification)
 
 ## Assertion Structure
 
@@ -18,11 +39,10 @@ Here are some of the main tasks we want our digital representation of an awarded
 * represent the identity of the badge earner
 * provide details of whoever issued the badge
 * facilitate verification of the earned badge validity
- * _badge displayers need to be able to access verification information when validating an earner's public badges_
 * aid badge search and discovery
 * use an open, shareable format
 
-How do we deliver this? Through assertion structure, which must reflect these key characteristics.
+How do we deliver this? Through the assertion structure - which must reflect these key characteristics.
 
 _The assertion specification has evolved over time - see [Assertion Specification Changes](https://github.com/mozilla/openbadges/wiki/Assertion-Specification-Changes) for more._
 
@@ -32,9 +52,51 @@ Let's look at the detail of badge assertion structure.
 
 Three separate files define a functional assertion. They represent: __the badge assertion__; __the badge itself__; __the issuer__.
 
-The assertion includes a link to the badge information, which in turn includes a link to the issuer information. Since issuing organizations and individual badges often repeat, this allows for reuse of the badge and issuer data.
+The badge assertion includes a link to the badge information, which in turn includes a link to the issuer information. Since issuing organizations and individual badges often repeat, this allows for reuse of the badge and issuer data.
 
-The content of the assertion files is JSON-formatted, and the structure includes fields, objects and arrays.
+The content of the assertion files is JSON-formatted, and the structure includes fields, objects and arrays. Assertions can be either [__signed__ or __hosted__](#assertion-format) as we'll see below.
+
+### Overview
+
+* BadgeAssertion
+ * __uid__
+ * __recipient__ - _IdentityObject:_
+    * __identity__
+    * __type__
+    * __hashed__
+    * salt
+ * __badge__ - _link to [BadgeClass](#badgeclass-structure)_
+ * __verify__ - _VerificationObject:_
+    * __type__
+    * __url__
+ * __issuedOn__
+ * image
+ * evidence
+ * expires
+
+<a id="badgeclass-structure"></a>
+* BadgeClass
+ * __name__
+ * __description__
+ * __image__
+ * __criteria__
+ * __issuer__ - _link to [IssuerOrganization](#issuerorganization-structure)_
+ * alignment - _array of AlignmentObjects_
+    * __name__
+    * __url__
+    * description
+ * tags 
+
+<a id="issuerorganization-structure"></a>
+* IssuerOrganization
+ * __name__
+ * __url__
+ * description
+ * image
+ * email
+ * revocationList
+
+Required fields are in **bold**.
 
 ### Badge Assertion
 
@@ -43,26 +105,24 @@ The assertion itself contains information regarding a specific badge that has be
 | Property | Expected Type | Description |
 | -------- | ------------- | ----------- |
 | **uid** | Text | Unique Identifier for the badge. This is expected to be **locally** unique on a per-origin basis, not globally unique. |
-| **recipient** | [IdentityObject](#identityobject) | The recipient of the achievement. |
+| **recipient** | [IdentityObject](#identity-object) | The recipient of the achievement. |
 | **badge** | URL | URL that describes the type of badge being awarded. The endpoint should be a [BadgeClass](#badgeclass) |
-| **verify** | [VerificationObject](#verificationobject) | Data to help a third party verify this assertion. |
-| **issuedOn** | [DateTime](#datetime) | Date that the achievement was awarded. |
-| image | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing this user's achievement. This must be a PNG image, and if possible, the image should be prepared via the [Baking specification](https://github.com/mozilla/openbadges/wiki/Badge-Baking). |
+| **verify** | [VerificationObject](#verification-object) | Data to help a third party verify this assertion. |
+| **issuedOn** | DateTime | Date that the achievement was awarded. |
+| image | Data URL or URL | URL of an image representing this user's achievement. This must be a PNG image, and if possible, the image should be prepared via the [Baking specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md). |
 | evidence | URL | URL of the work that the recipient did to earn the achievement. This can be a page that links out to other pages if linking directly to the work is infeasible. |
-| expires | [DateTime](#datetime) | If the achievment has some notion of expiry, this indicates when a badge should no longer be considered valid. |
+| expires | DateTime | If the achievment has some notion of expiry, this indicates when a badge should no longer be considered valid. |
 
-Required fields are in **bold**.
-
-#### <a id="identity-object"></a>Identity Object
+#### Identity Object
 
 Property | Expected Type | Description
 --------|------------|-----------
-**identity** | [IdentityHash](#identityhash) or Text | Either the hash of the identity or the plaintext value. If it's possible that the plaintext transmission and storage of the identity value would leak personally identifiable information, it is strongly recommended that an IdentityHash be used.
-**type** | [IdentityType](#identitytype) | The type of identity.
-**hashed** | Boolean | Whether or not the `id` value is hashed.
-salt | Text | If the recipient is hashed, this should contain the string used to salt the hash. If this value is not provided, it should be assumed that the hash was not salted.
+**identity** | IdentityHash or Text | Either the hash of the identity or the plaintext value. If it's possible that the plaintext transmission and storage of the identity value would leak personally identifiable information, it is strongly recommended that an IdentityHash be used.
+**type** | IdentityType | The type of identity.
+**hashed** | Boolean | Whether or not the id is hashed.
+salt | Text | If the id is hashed, this should contain the string used to salt the hash. If this value is not provided, it should be assumed that the hash was not salted.
 
-#### <a id="verification-object"></a>Verification Object
+#### Verification Object
 
 Property | Expected Type | Description
 --------|------------|-----------
@@ -91,7 +151,7 @@ Property | Expected Type | Description
 }
 ```
 
-### <a id="badge-class"></a>Badge Class
+### Badge Class
 
 The badge class contains information about the badge itself (which can potentially be awarded to multiple earners). The badge class describes what the badge represents.
 
@@ -99,10 +159,10 @@ Property | Expected Type | Description
 --------|------------|-----------
 **name** | Text | The name of the achievement.
 **description** | Text | A short description of the achievement.
-**image** | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | URL of an image representing the achievement.
+**image** | Data URL or URL | URL of an image representing the achievement.
 **criteria** | URL | URL of the criteria for earning the achievement. If the badge represents an educational achievement, consider marking up this up with [LRMI](http://www.lrmi.net/)
-**issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuerorganization)
-alignment | Array of [AlignmentObject](#alignmentobject)s | List of objects describing which educational standards this badge aligns to, if any.
+**issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuer-organization)
+alignment | Array of [AlignmentObjects](#alignment-object) | List of objects describing which educational standards this badge aligns to, if any.
 tags | Array of Text | List of tags that describe the type of achievement.
 
 #### Badge Class Example
@@ -128,7 +188,7 @@ tags | Array of Text | List of tags that describe the type of achievement.
 }
 ```
 
-### <a id="issuer-organization"></a>Issuer Organization
+### Issuer Organization
 
 Describes the issuer of the badge - the value of a badge will be determined in part by who issued it (_consumers such as employers/ college admin need to be able to access this information when evaluating an earner's badges_).
 
@@ -137,13 +197,13 @@ Property | Expected Type | Description
 **name** | Text | The name of the issuing organization.
 **url** | URL | URL of the institution
 description | Text | A short description of the institution
-image | [Data URL](http://en.wikipedia.org/wiki/Data_URI_scheme) or URL | An image representing the institution
+image | Data URL or URL | An image representing the institution
 email | Text | Contact address for someone at the organization.
-revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
+revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** for a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
 
-#### <a id="alignment-object"></a>Alignment Object
+#### Alignment Object
 
-Badges can optionally align to  educational or other standards.
+Badges can optionally align to educational or other standards.
 
 Property | Expected Type | Description
 --------|------------|-----------
@@ -162,3 +222,19 @@ description | Text | Short description of the standard
   "revocationList": "https://example.org/revoked.json"
 }
 ```
+
+_Badge assertions can include additional properties - see the [assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#additional-properties) for guidance._
+
+## Assertion Format
+
+Assertions can be hosted or signed. 
+
+A __hosted__ assertion involves the assertion files being stored online with `application/json` content-type. The URL for a hosted assertion has to be stable, as this is the source used to retrieve and verify the data about the awarded badge.
+
+A __signed__ assertion is provided in the form of a JSON Web signature, which includes as its payload JSON representing the badge data. See the [Issuer API](https://github.com/mozilla/openbadges/blob/development/docs/apis/issuer_api.md) for more.
+
+## Verification
+
+Badge assertions can be verified both by checking for structural validity and using the verification data included within them. Verification is carried out using the URL included in the [VerificationObject](#verification-object).
+
+See the [assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#badge-verification) for a step-by-step guide to verifying awarded badges.
