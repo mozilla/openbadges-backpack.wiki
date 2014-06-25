@@ -3,10 +3,11 @@ Trying to get started with Open Badges but feeling a bit overwhelmed by the amou
 The assertion is a fundamental building block in the badging ecosystem. An assertion represents __a badge awarded to an earner__. Each assertion therefore forms part of the picture an earner paints of their skills and achievements.
 
 Assertions describe three things: 
-* __who a badge was awarded to__
-* __what that badge represents__
-* __who issued the badge__. 
+* **who a badge was awarded to**
+* **what that badge represents**
+* **who issued the badge**
 
+Assertions are relevant to issuers and displayers:
 * _If you're planning to issue badges, you will create (and serve) an assertion for each badge awarded to an earner._
 * _If you're planning to display badges, the assertion contains the data you will query, verify and output for each badge displayed from an earner's public collections._
 
@@ -18,11 +19,11 @@ Assertions describe three things:
  * [Badge Assertion](#badge-assertion)
     * [Identity Object](#identity-object)
     * [Verification Object](#verification-object)
-    * [Assertion Example](#badge-assertion-example)
+    * [Assertion Example](#assertion-example)
  * [Badge Class](#badge-class)
+    * [Alignment Object](#alignment-object)
     * [Badge Class Example](#badge-class-example)
  * [Issuer Organization](#issuer-organization)
-    * [Alignment Object](#alignment-object)
     * [Issuer Example](#issuer-example)
 * [Assertion Format](#assertion-format)
 * [Verification](#verification)
@@ -100,20 +101,22 @@ Required fields are in **bold**.
 
 ### Badge Assertion
 
-The assertion itself contains information regarding a specific badge that has been awarded to a specific badge earner. The assertion connects to information about the badge itself and ultimately to who issued it.
+The badge assertion contains information regarding a specific badge that has been awarded to a specific earner. The assertion connects to information about the badge itself and ultimately to who issued it.
 
 | Property | Expected Type | Description |
 | -------- | ------------- | ----------- |
 | **uid** | Text | Unique Identifier for the badge. This is expected to be **locally** unique on a per-origin basis, not globally unique. |
 | **recipient** | [IdentityObject](#identity-object) | The recipient of the achievement. |
-| **badge** | URL | URL that describes the type of badge being awarded. The endpoint should be a [BadgeClass](#badgeclass) |
+| **badge** | URL | URL that describes the type of badge being awarded. The endpoint should be a [BadgeClass](#badge-class) |
 | **verify** | [VerificationObject](#verification-object) | Data to help a third party verify this assertion. |
 | **issuedOn** | DateTime | Date that the achievement was awarded. |
-| image | Data URL or URL | URL of an image representing this user's achievement. This must be a PNG image, and if possible, the image should be prepared via the [Baking specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md). |
+| image | Data URL or URL | URL of an image representing this user's achievement. This must be a PNG image, and if possible, the image should be prepared via the [Baking Specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md). |
 | evidence | URL | URL of the work that the recipient did to earn the achievement. This can be a page that links out to other pages if linking directly to the work is infeasible. |
 | expires | DateTime | If the achievment has some notion of expiry, this indicates when a badge should no longer be considered valid. |
 
 #### Identity Object
+
+Being able to verify the identity of a badge earner is essential for the badge to represent a reliable measure of the earner achievement.
 
 Property | Expected Type | Description
 --------|------------|-----------
@@ -123,6 +126,8 @@ Property | Expected Type | Description
 salt | Text | If the id is hashed, this should contain the string used to salt the hash. If this value is not provided, it should be assumed that the hash was not salted.
 
 #### Verification Object
+
+Verification works differently for signed and hosted assertions. In both cases, the issuer is responsible for providing the verification information.
 
 Property | Expected Type | Description
 --------|------------|-----------
@@ -160,10 +165,20 @@ Property | Expected Type | Description
 **name** | Text | The name of the achievement.
 **description** | Text | A short description of the achievement.
 **image** | Data URL or URL | URL of an image representing the achievement.
-**criteria** | URL | URL of the criteria for earning the achievement. If the badge represents an educational achievement, consider marking up this up with [LRMI](http://www.lrmi.net/)
+**criteria** | URL | URL of the criteria for earning the achievement. If the badge represents an educational achievement, consider marking up this up with LRMI.
 **issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuer-organization)
 alignment | Array of [AlignmentObjects](#alignment-object) | List of objects describing which educational standards this badge aligns to, if any.
 tags | Array of Text | List of tags that describe the type of achievement.
+
+#### Alignment Object
+
+Badges can optionally align to educational or other standards.
+
+Property | Expected Type | Description
+--------|------------|-----------
+**name** | Text | Name of the alignment.
+**url** | URL | URL linking to the official description of the standard.
+description | Text | Short description of the standard.
 
 #### Badge Class Example
 
@@ -200,16 +215,6 @@ description | Text | A short description of the institution
 image | Data URL or URL | An image representing the institution
 email | Text | Contact address for someone at the organization.
 revocationList | URL |  URL of the Badge Revocation List. The endpoint should be a JSON representation of an object where the keys are the **uid** for a revoked badge assertion, and the values are the reason for revocation. This is only necessary for signed badges.
-
-#### Alignment Object
-
-Badges can optionally align to educational or other standards.
-
-Property | Expected Type | Description
---------|------------|-----------
-**name** | Text | Name of the alignment.
-**url** | URL | URL linking to the official description of the standard.
-description | Text | Short description of the standard
 
 #### Issuer Example
 
