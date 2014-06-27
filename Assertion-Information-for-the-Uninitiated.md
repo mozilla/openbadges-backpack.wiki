@@ -45,8 +45,6 @@ Here are some of the main tasks we want our digital representation of an awarded
 
 How do we deliver this? Through the assertion structure - which must reflect these key characteristics.
 
-_The assertion specification has evolved over time - see [Assertion Specification Changes](https://github.com/mozilla/openbadges/wiki/Assertion-Specification-Changes) for more._
-
 ## Assertion Content
 
 Let's look at the detail of badge assertion structure.
