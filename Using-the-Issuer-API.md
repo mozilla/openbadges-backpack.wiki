@@ -10,7 +10,7 @@ __In order to use the Issuer API, you must have your badge assertions stored as 
 * [Push to the Backpack](#push-to-the-backpack)
  * [Callbacks](#callbacks)
     * [Errors](#errors)
-    * [Successes](#successes)
+    * [Success](#success)
 * [User Flow](#user-flow)
 
 ## Prepare your assertions
