@@ -1,1 +1,0 @@
-[View PDF](http://michael.ballard.is/sites/default/files/Backpack_v1.1_08-21-13.pdf)
