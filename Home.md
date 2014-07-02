@@ -1,4 +1,16 @@
-# Mozilla OpenBadges
+# Mozilla Open Badges Backpack
+
+__PLEASE NOTE:__
+
+We're currently in the process of updating the documentation for the Mozilla hosted Backpack (and the Open Badges projects generally). Documentation updated so far includes these wiki pages:
+
+* [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
+* [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
+* [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
+* [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
+
+We'll get through the rest soon!
+
 ## Badge plumbing for all!
 
 Hi, welcome to the Mozilla OpenBadges wiki.  For an overview of the OpenBadges project, and to earn your first OBI compliant badge, see [OpenBadges.org](http://openbadges.org).  If you want to play around with Mozilla's hosted version of this code, you can create your own Badge Backpack at [backpack.openbadges.org](http://backpack.openbadges.org).
