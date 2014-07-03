@@ -360,7 +360,17 @@ idRequest.on('error', function(e) {
 idRequest.end();
 ```
 
-You could then use the returned hash of the user email to issue a badge to them - the value can be placed directly into your badge assertion JSON as the `recipient` `identity` value, with `type` set to `email` and `hashed` set to `true`.
+The API will respond with the following structure:
+
+```json
+{
+    "recipient": "sha256$hashed-email",
+    "salt": "_123abc456",
+    "type": "email"
+}
+```
+
+You could then use the returned hash of the user email to issue a badge to them - the `recipient` value can be placed directly into your badge assertion JSON as the `recipient` `identity` value, with `type` set to `email`, `hashed` set to `true` and `salt` set to the received `salt` value.
 
 ## Notes
 
