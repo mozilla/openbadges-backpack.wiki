@@ -8,6 +8,7 @@ We're currently in the process of updating the documentation for the Mozilla hos
 * [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
 * [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
 * [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
+* [Using the Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
 
 We'll get through the rest soon!
 
