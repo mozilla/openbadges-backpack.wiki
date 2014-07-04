@@ -33,7 +33,7 @@ __You can validate your assertions (signed or hosted) at the [Validator](http://
 To use the Connect API, you first need to get the earner permission. Include the issuer script in your site or application code:
 
 ```html
-<script src="https://beta.openbadges.org/issuer.js"></script>
+<script src="https://backpack.openbadges.org/issuer.js"></script>
 ```
 
 You can then call the `connect` method to request permission to access the earner's Backpack, indicating the scope of what you plan on doing with it - in this case `issue`, which will allow you to push badges to the Backpack:
