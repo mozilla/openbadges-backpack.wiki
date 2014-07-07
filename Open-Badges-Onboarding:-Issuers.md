@@ -85,7 +85,9 @@ For more on assertions see:
 
 ### Display
 
-Once an earner has achieved one or more badges, they will naturally need a way to display or communicate these achievements. This is where badge __displayers__ come in. Displayers are responsible for querying and verifying the information about an earner's badges (from the issuer) and presenting them within a digital context. Issuers need to include the assertion information for a badge in a way that allows displayers to carry this task out. The OBI tools are designed to give earners total control over where their badges are displayed.
+Once an earner has achieved one or more badges, they may naturally want a way to display or communicate these achievements. This is where badge __displayers__ come in. Displayers are responsible for querying and verifying the information about an earner's badges (from the issuer) and presenting them within a digital context. Displayers can use the [Displayer API](https://github.com/mozilla/openbadges/blob/development/docs/apis/displayer_api.md) to query for an earner's badges by passing the earner email address, which is converted into a unique internal ID. Earners decide which of their badges are public, determining whether or not a displayer can show them.
+
+Issuers need to include the assertion information for a badge in a way that allows displayers to carry this task out. The OBI tools are designed to give earners total control over where their badges are displayed.
 
 One way for earners to display their badges is within the [Mozilla hosted Backpack](https://backpack.openbadges.org) - you can see the code on GitHub: https://github.com/mozilla/openbadges
 
@@ -113,6 +115,7 @@ When a badge is awarded to an earner:
    * _Badge class describes what the badge represents and links to issuer organization_
      * _Issuer organization describes who issued the badge_
 * Displayers query the badge assertion info (_optionally extracting the data from a baked badge_)
+ * _Displayers can only query for badges the earner has chosen to make public_
  * _Identity can be verified, as can signatures where appropriate._
 
 Before serving an assertion, issuers can use the [Validator](http://validator.openbadges.org/) to check that the structure is correctly formed - the tool works for both signed and hosted assertions.
@@ -123,7 +126,7 @@ The process of creating a badge will depend on the nature of the badge and on yo
 
 ## Creating Assertions
 
-Issuing a badge essentially means serving an image plus the three parts of the assertion from your server. Depending on the nature of your badge, this may involve relatively complex and lengthy JSON structures. You may also wish to __bake__ your badges - embedding the metadata into the image file, which allows the badge to be used outwith the OBI. If you plan on using the Issuer API to give earners the ability to push their badges to the Mozilla Backpack, your assertions do not need to be baked.
+Issuing a badge essentially means serving an image plus the three parts of the assertion from your server. Depending on the nature of your badge, this may involve relatively complex and lengthy JSON structures. You may also wish to __bake__ your badges - embedding the metadata into the image file, which potentially allows the badge to be used outside of the OBI. If you plan on using the Issuer API to give earners the ability to push their badges to the Mozilla Backpack, your assertions do not need to be baked.
 
 The Badge Lab tutorial walks you through the process of creating a badge assertion, including the image file and the three sets of JSON data: https://badgelab.herokuapp.com/
 
@@ -149,15 +152,15 @@ _The Mozilla Backpack APIs for issuers use JavaScript._
 
 ## Verification
 
-Although as an issuer you may not be displaying earned badges, you will still need to include information for displayers in your badge assertions. This is so that displayers can verify the information regarding the badges you have awarded.
+Although as an issuer you may not be displaying earned badges, you will still need to include information for displayers in your badge assertions. This is so that displayers can verify the information regarding the badges you have awarded - displayers are expected to __only__ display badges they have verified as belonging to the earner, using the data included in the assertion.
 
-One of the key features making Open Badges valuable as a method of representing achievements is the ability to verify that a user did indeed earn a particular badge. Badges can also have expiry dates built into them, after which an awarded badge is no longer considered valid.
+One of the key features making Open Badges valuable as a method of representing achievements is the ability to verify that a user did indeed earn a particular badge. Badges can also have expiry dates built into them, after which an awarded badge can be considered invalid.
 
 The `identity` section of a badge assertion includes a hash of the earner email address. A displayer can compare this value to the hashed email of the earner claiming the badge to establish authenticity. This facilitates verification, while preventing the need to store the earner email explicitly within the badge assertion. For signed assertions, the displayer can also use the public key to check for verification. Issuers can also revoke badges, in which case a revocation list is created including the UIDs for revoked badges - displayers can check this list in case a displayed badge has been revoked.
 
 ## BadgeKit
 
-If you plan on issuing multiple badges within your organization, you may benefit from BadgeKit. BadgeKit is an API and Web app issuers can use to automate several parts of the badge issuing process. The API manages the data for published and earned badges, as well as applications and reviews. The Web app aids the badge creation and assessment process. If you use both the API and Web app, you can focus on plugging your own earner-facing site into these resources. The only parts of the badging process not handled by BadgeKit relate to earner interaction, so that issuers can design this to suit their own communities.
+If you plan on issuing multiple badges within your organization, you may benefit from BadgeKit. BadgeKit is an API and Web app issuers can use to automate several parts of the badge issuing process. The API manages the data for published and earned badges, as well as applications and reviews. The Web app aids the badge creation and assessment process. If you host both the API and an instance of the Web app, you can focus on plugging your own earner-facing site into these resources. The only parts of the badging process not handled by BadgeKit relate to earner interaction, so that issuers can design this to suit their own communities.
 
 The BadgeKit tools are built in node.js - see the [installation guide](https://github.com/mozilla/openbadges-badgekit/wiki/BadgeKit-Self-Hosting-Guide)
 
