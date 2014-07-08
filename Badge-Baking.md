@@ -4,7 +4,7 @@ Issuers use assertions to represent the badges they have awarded to earners. Eac
 
 You can bake a badge in various ways, including with the [`baker` API](#using-the-baking-service-rest-api) provided within the Mozilla hosted Backpack.
 
-For a detailed overview of the structures used in a baked badge, see the [Badge Baking](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md) specification.
+For a detailed overview of the structures used in a baked badge, see the [Badge Baking](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md) specification. For PNG badge badges, baking involves inserting an `iTXt` chunk with the keyword `openbadges` - the text is the badge assertion JSON or signature.
 
 ## Local Baking
 
