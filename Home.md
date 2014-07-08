@@ -9,6 +9,7 @@ We're currently in the process of updating the documentation for the Mozilla hos
 * [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
 * [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
 * [Using the Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
+* [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
 
 We'll get through the rest soon!
 
