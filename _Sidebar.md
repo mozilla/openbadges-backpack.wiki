@@ -11,7 +11,7 @@
 
 ## Displaying
 
-* [Displayer API](https://github.com/mozilla/openbadges/wiki/Displayer-API)
+* [Using the Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API)
 
 ## Tips and Resources
 
