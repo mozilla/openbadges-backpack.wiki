@@ -1,5 +1,3 @@
-__This guide is currently being redrafted - be done soon!__
-
 With the Displayer API, you can query the Mozilla Hosted Backpack for public badges awarded to a particular earner. See the [documentation](https://github.com/mozilla/openbadges/blob/doc-updates/docs/apis/displayer_api.md) for a technical overview and for a step-by-step tutorial to using the API, read on.
 
 Earners can use their Mozilla Backpack to organize their awarded badges into groups and to control whether or not a group of badges is publicly available. Given the earner's email address for the Backpack, you can query for the groups of badges they have made public, displaying these within your own site, application or widget.
