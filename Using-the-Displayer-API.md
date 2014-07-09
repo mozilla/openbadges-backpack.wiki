@@ -66,12 +66,11 @@ To use the `convert` service in a simple node.js app, your code might look somet
 var express = require("express");
 var logfmt = require("logfmt");
 var app = express();
-var querystring = require('querystring');
 var http = require("http");
 app.use(logfmt.requestLogger());
 
 app.get('/', function(req, res) {
-	var earnerData = querystring.stringify({
+	var earnerData = JSON.stringify({
 		email: 'earner@example.org'
 	});
 
@@ -79,7 +78,7 @@ app.get('/', function(req, res) {
 		host : 'backpack.openbadges.org', 
 		path : '/displayer/convert/email', 
 		method : 'POST', 
-		headers: {'Content-Type': 'application/x-www-form-urlencoded',
+		headers: {'Content-Type': 'application/json',
 			'Content-Length': Buffer.byteLength(earnerData)
 		}
 	};
