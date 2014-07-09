@@ -18,7 +18,10 @@ _To display earner badges, you will need to parse assertion data. If you are new
     * [Converting in an Application](#converting-in-an-application)
     * [Conversion Response](#conversion-response)
 * [Querying for Badge Groups](#querying-for-badge-groups)
+ * [Earner Groups Response](#earner-groups-response)
 * [Querying for Badges in a Group](#querying-for-badges-in-a-group)
+ * [Earner Group Badges Response](#earner-group-badges-response)
+* [Security](#security)
 
 ## Converting Email to ID
 
@@ -67,7 +70,10 @@ var express = require("express");
 var logfmt = require("logfmt");
 var app = express();
 var http = require("http");
+var bodyParser = require('body-parser');
+
 app.use(logfmt.requestLogger());
+app.use(bodyParser.json());
 
 app.get('/', function(req, res) {
 	var earnerData = JSON.stringify({
@@ -163,8 +169,222 @@ _Note that the user ID is returned as a number, not a text string._
 
 ## Querying for Badge Groups
 
-_coming soon_
+Once you have the earner's Backpack user ID, you can query for their public badge groups. In the Backpack, earners can arrange badges into collections - these collections are modeled as groups in the Displayer API requests. Earners can make a collection/ group public, in which case it can be queried by displayers they have given their email address to.
+
+![backpack-collection](https://cloud.githubusercontent.com/assets/6666370/3526462/1a0f7872-077c-11e4-9ea9-3e21fd60bb10.png)
+
+You can request a user's public badge groups in a terminal as follows (__using the earner's Backpack ID instead of `12345`__):
+
+```bash
+curl -i -X GET http://backpack.openbadges.org/displayer/12345/groups.json
+```
+
+In the Web browser:
+
+```
+http://backpack.openbadges.org/displayer/12345/groups.json
+```
+
+In a node.js app:
+
+```js
+var express = require("express");
+var logfmt = require("logfmt");
+var app = express();
+var http = require("http");
+app.use(logfmt.requestLogger());
+
+app.get('/', function(req, res) {
+
+	var earnerId = 12345;//could be retrieved from convert service
+
+	var requestOptions = {
+		host : 'backpack.openbadges.org', 
+		path : '/displayer/'+earnerId+'/groups', 
+		method : 'GET'
+	};
+
+	var displayRequest = http.request(requestOptions, function(reqResponse) {
+		var response = [];
+		reqResponse.setEncoding('utf8');
+
+		//store data
+		reqResponse.on('data', function (responseData) {					
+			response.push(responseData);
+		});
+
+		reqResponse.on('end', function(){
+			var recData=JSON.parse(response.join('')); 
+			console.log('response: ' + recData);
+			res.send(recData);
+		});
+	});
+
+	displayRequest.on('error', function(e) {
+		console.error(e);
+	});
+	displayRequest.end();
+});
+```
+
+Your own code will differ when storing the earner's user ID following your call to the `convert` service. The ID is built into the URL for retrieving groups:
+
+```
+<backpack>/displayer/<user-id>/groups
+```
+
+### Earner Groups Response
+
+If your request was successful, the Displayer API will respond with `200 OK` and some JSON including an array of the earner's public badge groups:
+
+```json
+{
+    "userId": 12345,
+    "groups": [
+        {
+            "groupId": 67890,
+            "name": "My Badge Group",
+            "badges": 3
+        },
+        ...
+    ]
+}
+```
+
+The response includes the user ID and the `groups` array. Each group is listed with an ID, name and number of badges. In your application code, you may wish to use all of these data items, however you will definitely need the `groupId` of any group whose badges you want to display.
+
+The Displayer API may return a `404 Not Found` error:
+
+```json
+{
+    "httpStatus": 404,
+    "status": "missing"
+}
+```
 
 ## Querying for Badges in a Group
 
-_coming soon_
+Once you have the earner's Backpack user ID and the IDs for any groups you are interested in, you can make a request that will provide you with the earner's awarded badges within each specified group.
+
+You can request the badges in a particular group in a terminal as follows (__using the earner's Backpack ID instead of `12345` and the group ID instead of `67890`__):
+
+```bash
+curl -i -X GET http://backpack.openbadges.org/displayer/12345/group/67890.json
+```
+
+In the Web browser:
+
+```
+http://backpack.openbadges.org/displayer/12345/group/67890.json
+```
+
+In a node.js app:
+
+```js
+var express = require("express");
+var logfmt = require("logfmt");
+var app = express();
+var http = require("http");
+app.use(logfmt.requestLogger());
+
+app.get('/', function(req, res) {
+
+	var earnerId = 12345;//could be retrieved from convert service
+	var  groupId = 67890;//could be retrieved from earner groups request
+
+	var requestOptions = {
+		host : 'backpack.openbadges.org', 
+		path : '/displayer/'+earnerId+'/group/'+groupId, 
+		method : 'GET'
+	};
+
+	var displayRequest = http.request(requestOptions, function(reqResponse) {
+		var response = [];
+		reqResponse.setEncoding('utf8');
+
+		//store data
+		reqResponse.on('data', function (responseData) {					
+			response.push(responseData);
+		});
+
+		reqResponse.on('end', function(){
+			var recData=JSON.parse(response.join('')); 
+			console.log('response: ' + recData);
+			res.send(recData);
+		});
+	});
+
+	displayRequest.on('error', function(e) {
+		console.error(e);
+	});
+	displayRequest.end();
+});
+```
+
+Your own code will differ when storing the earner's user ID following your call to the `convert` service and group ID following your groups request from the Displayer API. The IDs are built into the URL for retrieving group badges:
+
+```
+<backpack>/displayer/<user-id>/group/<group-id>
+```
+
+### Earner Group Badges Response
+
+If your request was successful, the Displayer API will respond with `200 OK` and some JSON including an array of the earner's badges within the requested group:
+
+```json
+{
+    "userId": 12345,
+    "groupId": 67890,
+    "badges": [
+    {
+        "lastValidated": "2014-04-28T17:27:22.000Z",
+        "hostedUrl": "http://example.org/badge-assertion.json",
+        "assertion": {
+            "uid": "abcde12345",
+            "recipient": "sha256$abcde1345",
+            "badge": {
+                "name": "Badge Name",
+                "description": "Badge description.",
+                "image": "https://example.org/badge.png",
+                "criteria": "https://example.org/criteria",
+                "issuer": {
+                    "name": "Issuer Name",
+                    "url": "http://issuersite.org",
+                    "_location": "http://example.org/issuer-organization.json",
+                    "origin": "http://issuersite.org"
+                },
+            "_location": "http://issuersite.org/badge-class.json"
+            },
+            "verify": {
+                "url": "http://example.org/badge-assertion.json",
+                "type": "hosted"
+            },
+            "issuedOn": 1398705955,
+            "_originalRecipient": {
+                "identity": "sha256$abcde1345",
+                "type": "email",
+                "hashed": true
+            },
+            "issued_on": 1398705955
+        },
+        "imageUrl": "https://backpack.openbadges.org/images/badge/abcde12345.png"
+    },
+    ...
+    ]
+}
+```
+
+The response includes the user ID, group ID and list of badges in the group. Each badge in the array is represented as an assertion, together with validation and location data. You will be able to use this data to verify and display the badges this earner has been awarded, within a website, application or widget.
+
+The Displayer API may return a `404 Not Found` error:
+
+```json
+{
+    "httpStatus": 404,
+    "status": "missing"
+}
+```
+
+## Security
+
+We send the assertion exactly as we received it, without any escaping or sanitization. You will need to carry out context-relevant escaping of any fields you plan on including in output HTML. Read more about Cross Site Scripting at the [Open Web Application Security Project site](https://www.owasp.org/index.php/Cross-site_Scripting_%28XSS%29).
