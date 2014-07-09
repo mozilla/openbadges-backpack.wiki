@@ -156,7 +156,7 @@ Although as an issuer you may not be displaying earned badges, you will still ne
 
 One of the key features making Open Badges valuable as a method of representing achievements is the ability to verify that a user did indeed earn a particular badge. Badges can also have expiry dates built into them, after which an awarded badge can be considered invalid.
 
-The `identity` section of a badge assertion includes a hash of the earner email address. A displayer can compare this value to the hashed email of the earner claiming the badge to establish authenticity. This facilitates verification, while preventing the need to store the earner email explicitly within the badge assertion. For signed assertions, the displayer can also use the public key to check for verification. Issuers can also revoke badges, in which case a revocation list is created including the UIDs for revoked badges - displayers can check this list in case a displayed badge has been revoked.
+The `identity` section of a badge assertion includes a hash of the earner email address. A displayer can compare this value to the hashed email of the earner claiming the badge to establish authenticity. This facilitates verification, while preventing the need to store the earner email explicitly within the badge assertion. For signed assertions, the displayer can also use the public key to check for verification. Issuers can also revoke badges, in which case a revocation list is created including the UIDs for revoked badges - displayers can check this list in case a displayed badge has been revoked - see [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges).
 
 ## BadgeKit
 
