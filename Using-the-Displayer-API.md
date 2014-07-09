@@ -83,7 +83,7 @@ app.get('/', function(req, res) {
 		}
 	};
 
-	var postRequest = http.request(requestOptions, function(reqResponse) {
+	var convertRequest = http.request(requestOptions, function(reqResponse) {
 		var response = [];
 		reqResponse.setEncoding('utf8');
 
@@ -99,17 +99,12 @@ app.get('/', function(req, res) {
 		});
 	});
 
-	postRequest.on('error', function(e) {
+	convertRequest.on('error', function(e) {
 		console.error(e);
 	});
 	// post the data
-	postRequest.write(earnerData);
-	postRequest.end();
-});
-
-var port = Number(process.env.PORT || 5000);
-app.listen(port, function() {
-  console.log("Listening on " + port);
+	convertRequest.write(earnerData);
+	convertRequest.end();
 });
 ```
 
