@@ -164,6 +164,8 @@ var recData=JSON.parse(response.join(''));
 var earnerId = recData.userId;//use this in displayer api requests next
 ```
 
+_Note that the user ID is returned as a number, not a text string._
+
 ## Querying for Badge Groups
 
 _coming soon_
