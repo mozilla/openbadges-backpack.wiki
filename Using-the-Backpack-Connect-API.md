@@ -96,7 +96,7 @@ If you attempt to use the API when your token has expired, you will receive an `
 To refresh your token, use the `token` endpoint at the location you received as `api_root`, passing the `refresh_token` and `grant_type` parameters as in the following node.js example:
 
 ```js
-var claimData = querystring.stringify({
+var tokenData = querystring.stringify({
 			grant_type: 'refresh_token',
 			refresh_token: 'your-refresh-token-value'
 	});
@@ -107,7 +107,7 @@ var requestOptions = {
 		path : '/api/token', 
 		method : 'POST', 
 		headers: {'Content-Type': 'application/json',
-			'Content-Length': Buffer.byteLength(claimData)
+			'Content-Length': Buffer.byteLength(tokenData)
 		}
 };
 
@@ -133,7 +133,7 @@ postRequest.on('error', function(e) {
 });
 
 // post the data
-postRequest.write(claimData);
+postRequest.write(tokenData);
 postRequest.end();
 ```
 
@@ -166,7 +166,7 @@ You also need to authenticate your attempt to push to the Backpack by including 
 See the following node.js example for a hosted badge assertion:
 
 ```js
-var claimData = querystring.stringify({
+var assertionData = querystring.stringify({
 			badge: 'http://yoursite.com/badge-assertion.json'
 	});
 
@@ -176,7 +176,7 @@ var requestOptions = {
 		method : 'POST', 
 		headers: { 'Authorization': 'Bearer ' + b64enc('your-access-token'),
 			'Content-Type': 'application/json',
-			'Content-Length': Buffer.byteLength(claimData)
+			'Content-Length': Buffer.byteLength(assertionData)
 		}
 };
 
@@ -200,7 +200,7 @@ postRequest.on('error', function(e) {
 });
 
 // post the data
-postRequest.write(claimData);
+postRequest.write(assertionData);
 postRequest.end();
 ```
 
@@ -231,7 +231,7 @@ const signature = jws.sign({
     });
 
 /*as above except badge field is signature string instead of url*/
-var claimData = querystring.stringify({
+var signatureData = querystring.stringify({
 			badge: signature
 	});
 
@@ -241,7 +241,7 @@ var requestOptions = {
 		method : 'POST', 
 		headers: { 'Authorization': 'Bearer ' + b64enc('your-access-token'),
 			'Content-Type': 'application/json',
-			'Content-Length': Buffer.byteLength(claimData)
+			'Content-Length': Buffer.byteLength(signatureData)
 		}
 };
 
@@ -265,7 +265,7 @@ postRequest.on('error', function(e) {
 });
 
 // post the data
-postRequest.write(claimData);
+postRequest.write(signatureData);
 postRequest.end();
 ```
 
@@ -332,31 +332,31 @@ The Connect API also provides the `identity` endpoint, which allows you to query
 
 ```js
 var requestOptions = {
-			host : 'backpack.openbadges.org',//adjust for your api root
-			path : '/api/identity', 
-			method : 'GET',
-			headers: { 'Authorization': 'Bearer ' + b64enc('your-access-token') }
+	host : 'backpack.openbadges.org',//adjust for your api root
+	path : '/api/identity', 
+	method : 'GET',
+	headers: { 'Authorization': 'Bearer ' + b64enc('your-access-token') }
 	};
 
 var idRequest = http.request(requestOptions, function(idResponse) {
-		var response = [];
-		idResponse.setEncoding('utf8');
+	var response = [];
+	idResponse.setEncoding('utf8');
 
-		//store data
-		idResponse.on('data', function (responseData) {
-			response.push(responseData);
-		});
-
-		idResponse.on('end', function(){
-			var idData=JSON.parse(response.join('')); 
-			//...
-
-		});
+	//store data
+	idResponse.on('data', function (responseData) {
+		response.push(responseData);
 	});
+
+	idResponse.on('end', function(){
+		var idData=JSON.parse(response.join('')); 
+		//...
+
+	});
+});
 
 idRequest.on('error', function(e) {
-		console.error(e);
-	});
+	console.error(e);
+});
 idRequest.end();
 ```
 
