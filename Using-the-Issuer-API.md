@@ -1,6 +1,8 @@
 With the Issuer API, you can push earner badges to the Mozilla hosted Backpack. This tutorial will walk you through the process of sending earner badges to the Backpack via the Issuer API script. The API handles getting the earner's permission to push to their Backpack, so your own code only has to pass the details of badges you are trying to send, then if necessary retrieve the response from the API.
 
-__In order to use the Issuer API, you must have your badge assertions stored as hosted files (at a stable location) or as JSON Web signatures. To find out more about assertion structure, see the [current assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md) and if you're completely new to badge assertions, check out [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated).__
+__In order to use the Issuer API, you must have your badge assertions stored as hosted files (at a stable location) or as JSON Web signatures. To find out more about assertion structure, see the [current assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md).__
+
+__If you're completely new to badge issuing, see [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers) and if you're new to badge assertions, check out [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated).__
 
 ## Contents
 
