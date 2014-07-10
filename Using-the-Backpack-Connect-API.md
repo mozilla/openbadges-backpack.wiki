@@ -4,7 +4,7 @@ With the Issuer API, the user must grant permission every time you attempt to pu
 
 To manage your interaction with the earner Backpack, the Connect API uses access tokens.
 
-__In order to use the Issuer API, you must have your badge assertions stored as hosted files (at a stable location) or as JSON Web signatures. To check your assertions for validity, use the [Validator](http://validator.openbadges.org/). To find out more about assertion structure, see the [current assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md) and if you're new to Open Badges, check out [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated).__
+__In order to use the Issuer API, you must have your badge assertions stored as hosted files (at a stable location) or as JSON Web signatures. To check your assertions for validity, use the [Validator](http://validator.openbadges.org/). To find out more about assertion structure, see the [current assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md). If you're new to Open Badges, check out [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers) and [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated).__
 
 ## Contents
 
