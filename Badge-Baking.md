@@ -2,7 +2,7 @@ A baked badge is a badge image with assertion data embedded in it. If you're new
 
 Issuers use assertions to represent the badges they have awarded to earners. Each badge assertion includes an image file for the badge and some metadata describing the earner, their awarded badge and the issuing organization. Issuers can bake the assertion data into the badge image, so linking to a baked badge provides a link to all of the descriptive and verification data about that awarded badge instance. Software with an awareness of the Open Badges structures can extract the metadata from a baked badge and carry out the same actions as on a hosted or signed badge assertion.
 
-You can bake a badge in various ways, including with the [`baker` API](#using-the-baking-service-rest-api) provided within the Mozilla hosted Backpack.
+You can bake a badge in various ways, including with the [`baker` API](#using-the-baking-service-rest-api) provided within the Mozilla hosted Backpack. _If you use the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) to push earner badges to the Backpack, it will handle baking the badges for you._
 
 For a detailed overview of the structures used in a baked badge, see the [Badge Baking](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md) specification. For PNG badges, baking involves inserting an `iTXt` chunk with the keyword `openbadges` - the text is the badge assertion JSON or signature.
 
@@ -15,8 +15,6 @@ The [openbadges-bakery](https://github.com/mozilla/openbadges-bakery) tool is a 
 ## Using the Baking Service REST API
 
 The Backpack repo documentation contains an overview of using the [Badge Baking API](https://github.com/mozilla/openbadges/blob/doc-updates/docs/apis/baking_api.md).
-
-You may also find this helpful [blogpost by Billy Meinke](http://billymeinke.wordpress.com/2012/05/24/open-badges-want-to-make-your-own-badges-by-hand-heres-how/) useful.
 
 Essentially, to use the `baker` API, send a `GET` request to:
 
