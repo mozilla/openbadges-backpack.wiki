@@ -2,6 +2,7 @@ If you issue Open Badges to your community of earners, you may find yourself in 
 
 If you're new to badge assertions, see these pages first:
 
+* [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
 * [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
 * [Assertion Specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md)
 
