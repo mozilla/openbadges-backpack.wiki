@@ -179,26 +179,29 @@ If the URL does return a `200 OK` status, displayers can proceed to [check the b
 
 ## Verifying Signed Badges
 
-Signed badges involve the badge assertion being packaged into a JSON Web Signature. 
+Signed badges involve the badge assertion being packaged into a JSON Web Signature. Verification of signed badges involves a few more steps than with hosted badges.
 
-__Note on signatures:_
+----------
+> __Note on signatures:__
 
-If you're receiving the badges you want to display from the Mozilla Backpack, you will not have to unpack the JWS payload, as the assertion structure will be sent in the array of badges. However, if you are receiving a badge assertion as a signature (from another source), you will need to decode it in order to get at the badge assertion structure.
+> If you're receiving the badges you want to display from the Mozilla Backpack, you will not have to unpack the JWS payload, as the assertion structure will be sent in the array of badges. However, if you are receiving a badge assertion as a signature (from another source), you will need to decode it in order to get at the badge assertion structure.
 
-To decode a JWS in a node.js app, you could use this kind of approach:
+> To decode a JWS in a node.js app, you could use this kind of approach:
 
 ```js
-var jws = require('jws');
+> var jws = require('jws');
 
-//decode signature string
-var decodedSignature = jws.decode('abcdeFGHIJ12345.abcdeFGHIJ12345abcdeFGHIJ12345._abcdeFGHIJ12345-abcdeFGHIJ12345');
-//retrieve payload
-var assertionPayload = decodedSignature.payload;
+> //decode signature string
+> var decodedSignature = jws.decode('abcdeFGHIJ12345.abcdeFGHIJ12345abcdeFGHIJ12345._abcdeFGHIJ12345-abcdeFGHIJ12345');
+> //retrieve payload
+> var assertionPayload = decodedSignature.payload;
 ```
 
-The payload from the decoded signature should contain a badge assertion (JSON with fields including `uid`, `recipient`, `badge` etc). If the payload does not parse as a JSON object, the badge assertion should be considered invalid. Otherwise, you can proceed to the following steps on the assertion as you would when retrieving from the Backpack.
+> The payload from the decoded signature should contain a badge assertion (JSON with fields including `uid`, `recipient`, `badge` etc). If the payload does not parse as a JSON object, the badge assertion should be considered invalid. Otherwise, you can proceed to the following steps on the assertion as you would when retrieving from the Backpack.
 
-Once you have access to the badge assertion JSON, you can validate its content.
+----------
+
+You can use the assertion JSON for a signed badge to validate its content.
 
 _more coming soon_
 
