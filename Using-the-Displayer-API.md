@@ -351,7 +351,7 @@ If your request was successful, the Displayer API will respond with `200 OK` and
                     "_location": "http://example.org/issuer-organization.json",
                     "origin": "http://issuersite.org"
                 },
-            "_location": "http://issuersite.org/badge-class.json"
+                "_location": "http://issuersite.org/badge-class.json"
             },
             "verify": {
                 "url": "http://example.org/badge-assertion.json",
