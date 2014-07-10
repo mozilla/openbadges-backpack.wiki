@@ -241,3 +241,5 @@ A __signed__ assertion is provided in the form of a JSON Web signature, which in
 Badge assertions can be verified both by checking for structural validity and using the verification data included within them. Verification is carried out using the URL included in the [VerificationObject](#verification-object).
 
 See the [assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#badge-verification) for a step-by-step guide to verifying awarded badges.
+
+For more on what's involved in being an issuer, see [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
