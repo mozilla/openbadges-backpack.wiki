@@ -9,6 +9,8 @@ You can use the Displayer API to retrieve badges from the earner's Mozilla Backp
 
 The public badge list that you retrieve from the Backpack will include an assertion for each badge awarded to the earner. In order to verify and display the badges, your application, site or widget code will naturally need to parse the included JSON data. Some familiarity with the structure of an [assertion](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md) is therefore required.
 
+__If you are retrieving awarded badge data from a source other than the Mozilla hosted Backpack, you should be able to follow the same steps to work within the OBI standard.__
+
 To verify an earner badge, you need to:
 
 * __check that the badge assertion is structurally valid__
@@ -177,7 +179,28 @@ If the URL does return a `200 OK` status, displayers can proceed to [check the b
 
 ## Verifying Signed Badges
 
-_coming soon_
+Signed badges involve the badge assertion being packaged into a JSON Web Signature. 
+
+__Note on signatures:_
+
+If you're receiving the badges you want to display from the Mozilla Backpack, you will not have to unpack the JWS payload, as the assertion structure will be sent in the array of badges. However, if you are receiving a badge assertion as a signature (from another source), you will need to decode it in order to get at the badge assertion structure.
+
+To decode a JWS in a node.js app, you could use this kind of approach:
+
+```js
+var jws = require('jws');
+
+//decode signature string
+var decodedSignature = jws.decode('abcdeFGHIJ12345.abcdeFGHIJ12345abcdeFGHIJ12345._abcdeFGHIJ12345-abcdeFGHIJ12345');
+//retrieve payload
+var assertionPayload = decodedSignature.payload;
+```
+
+The payload from the decoded signature should contain a badge assertion (JSON with fields including `uid`, `recipient`, `badge` etc). If the payload does not parse as a JSON object, the badge assertion should be considered invalid. Otherwise, you can proceed to the following steps on the assertion as you would when retrieving from the Backpack.
+
+Once you have access to the badge assertion JSON, you can validate its content.
+
+_more coming soon_
 
 ## Checking Badge Structure
 
