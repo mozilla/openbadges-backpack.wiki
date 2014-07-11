@@ -182,6 +182,7 @@ If the URL does return a `200 OK` status, displayers can proceed to [check the b
 Signed badges involve the badge assertion being packaged into a JSON Web Signature. Verification of signed badges involves a few more steps than with hosted badges.
 
 ----------
+
 > __Note on signatures:__
 
 > If you're receiving the badges you want to display from the Mozilla Backpack, you will not have to unpack the JWS payload, as the assertion structure will be sent in the array of badges. However, if you are receiving a badge assertion as a signature (from another source), you will need to decode it in order to get at the badge assertion structure.
@@ -189,25 +190,68 @@ Signed badges involve the badge assertion being packaged into a JSON Web Signatu
 > To decode a JWS in a node.js app, you could use this kind of approach:
 
 ```js
-> var jws = require('jws');
+var jws = require('jws');
 
-> //decode signature string
-> var decodedSignature = jws.decode('abcdeFGHIJ12345.abcdeFGHIJ12345abcdeFGHIJ12345._abcdeFGHIJ12345-abcdeFGHIJ12345');
-> //retrieve payload
-> var assertionPayload = decodedSignature.payload;
+//decode signature string
+var decodedSignature = jws.decode('abcdeFGHIJ12345.abcdeFGHIJ12345abcdeFGHIJ12345._abcdeFGHIJ12345-abcdeFGHIJ12345');
+//retrieve payload
+var assertionPayload = decodedSignature.payload;
 ```
 
 > The payload from the decoded signature should contain a badge assertion (JSON with fields including `uid`, `recipient`, `badge` etc). If the payload does not parse as a JSON object, the badge assertion should be considered invalid. Otherwise, you can proceed to the following steps on the assertion as you would when retrieving from the Backpack.
 
 ----------
 
-You can use the assertion JSON for a signed badge to validate its content.
+You can use the assertion JSON for a signed badge to validate its content. At this stage you can [check the badge structure](#checking-badge-structure), then verify the badge assertion using the public key that should be listed in the `assertion.verify.url` field.
+
+### JWS Verification
 
 _more coming soon_
 
 ## Checking Badge Structure
 
-_coming soon_
+To verify that a badge assertion has a valid structure, your code needs to establish the following:
+
+* the `badge` field includes a __valid URL__ which eventually returns a `200 OK` response
+* the `recipient` value is an __object__:
+ * `type` is `email` (_only value supported at the moment_)
+ * `identity` is __text__
+ * `hashed` (_optional_) is __boolean__
+ * `salt` (_optional_) is __text__
+* `image` (_optional_) is a valid __URL__ or __Data URL__
+* `evidence` (_optional_) is a valid __URL__
+* `issuedOn` (_optional_) is a __DateTime__
+* `expires` (_optional_) is a __DateTime__
+* `verify` is an __object__:
+ * `type` is either `hosted` or `signed`
+ * `url` is a valid __URL__
+
+You will naturally need to carry out validation using a method to suit the technology or language you are building your display implementation in. If you're using node.js, you can use the [openbadges-validator](https://github.com/mozilla/openbadges-validator), which provides methods for validating signed and hosted badges, as well as checking recipient data.
+
+The following represents a simple excerpt of a node.js app using the validator (in the context of the code above in which we have an array of badges returned from the Displayer API:
+
+```js
+var validator = require('openbadges-validator');
+
+for(var b=0; b<badges.length; b++){
+	var badge=badges[b];
+	var type = badge.assertion.verify.type;
+	if(type==='hosted'){
+		validator(badge.assertion, function(err, info){ 
+			if(err) console.log(err);
+			else if(info) console.log(JSON.stringify(info.structures));//for demonstration
+		});
+	}
+	else if(type==='signed'){
+		validator(badge.assertion, function(err, info){ 
+			if(err) console.log(err);
+			else if(info) console.log(JSON.stringify(info.structures));//for demonstration
+		});
+	}
+}
+```
+
+If you're dealing with a signed badge, once you've finished checking for structural validity, you can then [carry out JWS verification on the assertion](#jws-verification).
 
 ## Checking Earner Email Addresses
 
