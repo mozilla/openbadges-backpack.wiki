@@ -239,13 +239,13 @@ for(var b=0; b<badges.length; b++){
 	if(type==='hosted'){
 		validator(badge.assertion, function(err, info){ 
 			if(err) console.log(err);
-			else if(info) console.log(JSON.stringify(info.structures));//for demonstration
+			else if(info) console.log(JSON.stringify(info.version));//for demonstration
 		});
 	}
 	else if(type==='signed'){
 		validator(badge.assertion, function(err, info){ 
 			if(err) console.log(err);
-			else if(info) console.log(JSON.stringify(info.structures));//for demonstration
+			else if(info) console.log(JSON.stringify(info.version));//for demonstration
 		});
 	}
 }
