@@ -19,6 +19,8 @@ To verify an earner badge, you need to:
 * verify the hashed earner identity - _particularly if identity has been hashed_
 * carry out JWS verification using a public key - _only for signed assertions_
 
+__If you're developing your display implementation in node.js, you may be able to use the [openbadges-validator](https://github.com/mozilla/openbadges-validator), which provides methods for validating signed and hosted badges, as well as checking recipient data. See the [example](#openbadges-validator-example) below.__
+
 ## Contents
 
 * [Badge Types](#badge-types)
@@ -27,7 +29,7 @@ To verify an earner badge, you need to:
 * [Checking Badge Structure](#checking-badge-structure)
 * [Checking Earner Email Addresses](#checking-earner-email-addresses)
 
-### Badge Types
+## Badge Types
 
 Awarded badges can be either hosted or signed. With a hosted badge, the issuer hosts three JSON files representing:
 
@@ -226,9 +228,11 @@ To verify that a badge assertion has a valid structure, your code needs to estab
  * `type` is either `hosted` or `signed`
  * `url` is a valid __URL__
 
-You will naturally need to carry out validation using a method to suit the technology or language you are building your display implementation in. If you're using node.js, you can use the [openbadges-validator](https://github.com/mozilla/openbadges-validator), which provides methods for validating signed and hosted badges, as well as checking recipient data.
+You will naturally need to carry out structural validation using a method to suit the technology or language you are building your display implementation in. 
 
-The following represents a simple excerpt of a node.js app using the validator (in the context of the code above in which we have an array of badges returned from the Displayer API:
+### OpenBadges Validator Example
+
+The following represents a simple excerpt of a node.js app using the validator (in the context of the code above in which we have an array of badges returned from the Displayer API):
 
 ```js
 var validator = require('openbadges-validator');
