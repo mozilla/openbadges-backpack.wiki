@@ -188,4 +188,14 @@ If you're dealing with a signed badge, once you've finished checking for structu
 
 ## Checking Earner Email Addresses
 
-_more to follow_
+A badge assertion includes information about the recipient identity in the `recipient` object. The fields can include `type`, `hashed`, `salt` and `identity`. The `type` should be `email`, with the address value in the `identity` field. The email address may be included as plain text, or may be hashed for additional security. If hashed, the email address may also have been salted, in which case the `salt` value will be provided.
+
+If an earner is claiming a badge using their email address, you can therefore check it against the email address stored in the assertion `recipient` object. To do this in cases where the email address has been hashed, you can hash the email address of the claimed earner (with salt if appropriate) and compare it to the (salted) hash in the `recipient` object.
+
+The following demonstrates the process in Python:
+
+```python
+>>> 'sha256$' + hashlib.sha256(claimedEmail + salt).hexdigest();
+```
+
+In this case `claimedEmail` is the address of the earner claiming the badge and `salt` is the value in the `recipient.salt` field of the assertion (if provided). You can compare the output to the `identity` value in the assertion - if they match, the earner identity is verified. See also [How to hash and salt in various languages](https://github.com/mozilla/openbadges/wiki/How-to-hash-&-salt-in-various-languages.).
