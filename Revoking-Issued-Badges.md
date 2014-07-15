@@ -60,6 +60,10 @@ The JSON data at the revocation list URL (`revoked-badges.json` in the example) 
 
 Each entry represents a revoked badge, listed by its assertion `uid` and a string describing the reason for revoking it.
 
+Display implementations should check the revocation list in case a badge has been revoked. The Mozilla Backpack uses the [openbadges-validator](https://github.com/mozilla/openbadges-validator) for verification - if you check a badge signature for a badge that has been revoked the validator will return the reason for revocation:
+
+![revoked-badge](https://cloud.githubusercontent.com/assets/6666370/3587544/1837d50e-0c3a-11e4-8a3a-a7dad947c15c.png)
+
 ## Verification
 
 To understand a bit more about the revocation information you can include as an issuer, see the following overview of what badge displayers are encouraged to do in order to verify that an awarded badge is genuine:
