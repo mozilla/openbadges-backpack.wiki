@@ -14,7 +14,9 @@
 
 ## Displaying
 
+* [Open Badges Onboarding: Displayers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Displayers)
 * [Using the Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API)
+* [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display)
 
 ## Tips and Resources
 
