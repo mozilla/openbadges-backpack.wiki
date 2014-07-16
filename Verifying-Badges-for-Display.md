@@ -184,6 +184,20 @@ To verify that a badge assertion has a valid structure, your code needs to estab
 
 You will naturally need to carry out structural validation using a method to suit the technology or language you are building your display implementation in. 
 
+The following demonstrates checking the http status of the URL in the `badge` field in Python:
+
+```python
+>>> import requests
+>>> import json
+>>> # assertion has badge assertion json in it
+>>> badgeclass=json.loads(assertion)['badge']
+>>> print badgeclass
+http://example.org/badge-class.json
+>>> badgereq=requests.get(badgeclass)
+>>> print badgereq.status_code
+200
+```
+
 If you're dealing with a signed badge, once you've finished checking for structural validity, you can then [carry out JWS verification on the assertion](#jws-verification).
 
 ## Checking Earner Email Addresses
