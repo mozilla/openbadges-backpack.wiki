@@ -6,7 +6,7 @@ Open Badges displayers present earner badges within digital contexts such as app
 * [Concepts](#concepts)
  * [Open Badges](#open-badges)
  * [Assertions](#assertions)
- * [Badge Issuing](#issuing)
+ * [Badge Issuing](#badge-issuing)
 * [Badge Display Tasks](#badge-display-tasks)
  * [Retrieving Badges](#retrieving-badges)
  * [Verifying Badges](#verifying-badges)
