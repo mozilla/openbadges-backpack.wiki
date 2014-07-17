@@ -31,6 +31,7 @@ To verify an earner badge, you need to:
  * [Checking Badge Structure](#checking-badge-structure)
  * [Checking Earner Email Addresses](#checking-earner-email-addresses)
 * [Overview](#overview)
+* [Notes](#notes)
 
 ## Using the Validator
 
@@ -243,3 +244,10 @@ For a __signed__ badge:
 * check revocation list
 
 You can carry the steps out in a way that suits your display implementation.
+
+## Notes 
+
+* It is strongly recommended that a display implementation show the `verify.url`, with the origin (protocol, hostname, port if non-default) highlighted.
+* When checking relevant URLs for availability, the implication is that 3xx redirects are allowed, as long as the request eventually terminates on a resource that returns a `200 OK` status.
+
+_See the [assertion specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#badge-verification) for more on verification._
