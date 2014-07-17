@@ -1,7 +1,7 @@
 If you plan on displaying earner badges within a site, application or widget, you are encouraged to verify the badges first. In this guide we will work through the recommended verification steps - first, check what your options are:
 
-1. __Are you retrieving the badges from the earner's Mozilla Backpack via the [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API)?__
- * You can consider badges returned from the Backpack as valid and do not need to carry out additional verification on them!
+1. __Are you retrieving the badges from the earner's Mozilla hosted Backpack via the [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API)?__
+ * Badges returned from the Backpack can be assumed valid so there's no need to carry out additional verification on them!
 2. __Are you developing your display implementation in node.js?__
  * You can use the [Validator](https://github.com/mozilla/openbadges-validator) to verify the badges in a few lines of code - see [using the validator](#using-the-validator) below.
 3. __Otherwise you can verify badges for display by following the [recommended steps](#verification-steps).__
@@ -30,6 +30,7 @@ To verify an earner badge, you need to:
  * [Verifying Signed Badges](#verifying-signed-badges)
  * [Checking Badge Structure](#checking-badge-structure)
  * [Checking Earner Email Addresses](#checking-earner-email-addresses)
+* [Overview](#overview)
 
 ## Using the Validator
 
@@ -39,7 +40,7 @@ You can install the validator in a node.js app via npm as follows:
 npm install mozilla/openbadges-validator
 ```
 
-Then include it in your app as follows:
+Then include it in your app:
 
 ```js
 var validator = require('openbadges-validator');
@@ -48,6 +49,7 @@ var validator = require('openbadges-validator');
 The validator provides a range of methods you can see on the [repo readme](https://github.com/mozilla/openbadges-validator/blob/master/README.md). The following example works for both signed and hosted assertions:
 
 ```js
+//pass assertion JSON as parameter
 validator(assertion, function(err, info){ 
 	if(err) console.log(err);
 	else if(info) console.log(JSON.stringify(info.version));//for demonstration
@@ -78,11 +80,11 @@ If validation was successful, the validator will return several fields in the `i
 
 ## Verification Steps
 
-If you aren't using the validator and need to verify badges for display, your application, site or widget code will need to carry out verification steps tailored to the type of badge you are dealing with in each case.
+If you can't use the node.js validator and need to verify badges for display, you will need to implement a number of verification steps - _tailored to the type of badge you are dealing with in each case_.
 
 ### Badge Types
 
-Awarded badges can be either hosted or signed. With a hosted badge, the issuer hosts three JSON files representing:
+Awarded badges can be either **hosted** or **signed**. With a hosted badge, the issuer hosts three JSON files representing:
 
 * the badge assertion
 * the badge class
@@ -90,11 +92,11 @@ Awarded badges can be either hosted or signed. With a hosted badge, the issuer h
 
 The badge assertion includes a link to the badge class, which includes a link to the issuer organization. With a hosted badge, the issuer stores the badge assertion at a stable URL and validation will be performed via that URL.
 
-With a signed badge, the issuer provides a JSON Web Signature representing the badge assertion - the badge class and issuer organization are still stored in hosted files.
+With a signed badge, the issuer provides a JSON Web Signature representing the badge assertion - the badge class and issuer organization are still stored in hosted files. Validation for a signed badge is performed via the signature string.
 
-The structure is discussed in more detail here: [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
+_The assertion structure is discussed in more detail here: [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)_
 
-In order to verify a badge before displaying it, you will need to establish whether it is signed or hosted, as the verification process is different. If you're retrieving a hosted badge for display you will be dealing with raw JSON (or a URL hosting a raw JSON file). With a signed badge, you will be dealing with a JSON Web Signature (JWS).
+In order to verify a badge before displaying it, you will need to establish whether it is signed or hosted, as the verification processes are different. If you're retrieving a hosted badge for display you will be dealing with raw JSON (or a URL hosting a raw JSON file). With a signed badge, you will be dealing with a JSON Web Signature (JWS).
 
 A badge assertion should have the following sample structure:
 
@@ -122,7 +124,7 @@ The `verify.type` field indicates whether the badge is signed or hosted.
 
 ### Verifying Hosted Badges
 
-For a hosted badge, the verification process could include: 
+For a hosted badge, the verification process is as follows: 
 * checking that the `verify.url` resource is available
 * checking any included expiry date
 * [checking structural validity](#checking-badge-structure)
@@ -139,7 +141,7 @@ To check any expiry date set in the badge assertion, retrieve the timestamp in t
 
 Signed badges involve the badge assertion being packaged into a JSON Web Signature. Verification of signed badges involves a few more steps than with hosted badges.
 
-If you are receiving a badge assertion as a signature (from another source), you will need to decode it, unpacking the JWS payload in order to get at the badge assertion structure.
+If you are receiving a badge assertion as a signature, you will need to decode it, unpacking the JWS payload in order to get at the badge assertion structure.
 
 Your approach will depend on the technologies/ languages you are using in your display application. The following demonstrates a technique you could use in Python:
 
@@ -156,11 +158,11 @@ Your approach will depend on the technologies/ languages you are using in your d
 
 The payload from the decoded signature should contain a badge assertion (JSON with fields including `uid`, `recipient`, `badge` etc). If the payload does not parse as a JSON object, the badge assertion should be considered invalid. 
 
-You can then use the assertion JSON for a signed badge to validate its content. At this stage you can [check the badge structure](#checking-badge-structure), then verify the badge assertion using the public key that should be listed in the `verify.url` field.
+You can then use the assertion JSON for a signed badge to validate its content. At this stage you can [check the badge structure](#checking-badge-structure) and [earner email address](#checking-earner-email-addresses), then verify the badge assertion using the public key that should be listed in the `verify.url` field.
 
 #### JWS Verification
 
-Signed badge assertions, should include the URL for the public key corresponding to the private key used for signing in the `verify.url` field. You can carry out a `GET` request on the URL to retrieve the public key - if the key cannot be retrieved (i.e. it doesn't eventually return a `200 OK` status response), the badge should be considered invalid.
+Signed badge assertions should include the URL for the public key corresponding to the private key used for signing - in the `verify.url` field. You can carry out a `GET` request on the URL to retrieve the public key - if the key cannot be retrieved (i.e. it doesn't eventually return a `200 OK` status response), the badge should be considered invalid.
 
 Once you have retrieved the public key from the `verify.url` location, you can attempt to carry out verification on the JWS object. Again, your approach will be determined by your implementation language/ technology. 
 
@@ -198,13 +200,20 @@ http://example.org/badge-class.json
 200
 ```
 
-If you're dealing with a signed badge, once you've finished checking for structural validity, you can then [carry out JWS verification on the assertion](#jws-verification).
+Once you've finished checking for structural validity, you can then [check the earner email address](#checking-earner-email-addresses).
 
 ## Checking Earner Email Addresses
 
-A badge assertion includes information about the recipient identity in the `recipient` object. The fields can include `type`, `hashed`, `salt` and `identity`. The `type` should be `email`, with the address value in the `identity` field. The email address may be included as plain text, or may be hashed for additional security. If hashed, the email address may also have been salted, in which case the `salt` value will be provided.
+A badge assertion includes information about the recipient identity in the `recipient` object. The fields can include:
 
-If an earner is claiming a badge using their email address, you can therefore check it against the email address stored in the assertion `recipient` object. To do this in cases where the email address has been hashed, you can hash the email address of the claimed earner (with salt if appropriate) and compare it to the (salted) hash in the `recipient` object.
+* `type`
+* `hashed`
+* `salt`
+* `identity`
+
+The `type` should be `email`, with the address value in the `identity` field. The email address may be included as plain text, or may be hashed for additional security. If hashed, the email address may also have been salted, in which case the `salt` value will be provided.
+
+If an earner is claiming a badge using their email address, you can therefore check that against the email address stored in the assertion `recipient` object. To do this in cases where the email address has been hashed, you can hash the email address of the claimed earner (with salt if appropriate) and compare it to the (salted) hash in the `recipient` object.
 
 The following demonstrates the process in Python:
 
@@ -213,3 +222,24 @@ The following demonstrates the process in Python:
 ```
 
 In this case `claimedEmail` is the address of the earner claiming the badge and `salt` is the value in the `recipient.salt` field of the assertion (if provided). You can compare the output to the `identity` value in the assertion - if they match, the earner identity is verified. See also [How to hash and salt in various languages](https://github.com/mozilla/openbadges/wiki/How-to-hash-&-salt-in-various-languages.).
+
+If you're dealing with a signed badge, once you've finished checking structural validity and the earner email, you can then [carry out JWS verification on the assertion](#jws-verification).
+
+## Overview
+
+To recap, these are the verification steps for a __hosted__ badge:
+
+* carry out `GET` request on `verify.url` to check for `200` status
+* check badge assertion structure
+* check earner email
+
+For a __signed__ badge:
+
+* unpack assertion from signature payload
+* check badge assertion structure
+* check earner email
+* retrieve public key from `verify.url`
+* perform JWS verification
+* check revocation list
+
+You can carry the steps out in a way that suits your display implementation.
