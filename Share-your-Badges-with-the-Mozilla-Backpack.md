@@ -15,7 +15,7 @@ To use the Mozilla Backpack, visit https://backpack.openbadges.org/ - sign up an
 
 ![Mozilla Backpack Login](https://wiki.mozilla.org/images/2/2d/Backpack_welcome.png)
 
-Once signed in, you will be able to access your Mozilla Backpack. You can add a badge to the Backpack either directly yourself or by following instructions from the organization that issued you the badge. 
+Once signed in, you will be able to access your Mozilla Backpack. You can add a badge to the Backpack either directly yourself or by following instructions from the organization that issued you the badge. You can add any Open Badge you have earned from any badge issuer.
 
 ## Adding Badges
 
@@ -64,6 +64,8 @@ You can remove badges from your Mozilla Backpack at any time by clicking the _Re
 The Mozilla Backpack gives you total control over how visible the badges you earn are. You can manage your earned badges in groups - click _Collections_ to configure yours:
 
 ![Backpack Collections](https://cloud.githubusercontent.com/assets/6666370/3626886/06e843ce-0e83-11e4-83e7-025afafb9fef.png)
+
+You can organize your badges into groups that are meaningful to you, for example grouping badges on a subject area or type of skill/ achievement - it's totally up to you how you want your badges you be grouped for sharing.
 
 To create a new collection or add a badge to an existing collection, drag the badge from the listing over to the collection area. To remove a badge from a collection, simply drag it back.
 
