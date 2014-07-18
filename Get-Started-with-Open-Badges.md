@@ -1,5 +1,3 @@
-# Getting Started with Open Badges
-
 If you're looking to get involved with Open Badges projects, this page will get you acquainted with some of the key concepts and technologies involved. Open Badges involve a diverse range of people and organizations in a variety of roles - see the links below for information relevant to the role you plan on taking with your badging projects. However you see yourself getting involved, you will need some familiarity with the conceptual aspects of badging outlined here.
 
 ## Contents
