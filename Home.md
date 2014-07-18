@@ -11,6 +11,7 @@ We're currently in the process of updating the documentation for the Mozilla hos
 * [Using the Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
 * [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
 * [Open Badges Onboarding: Displayers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Displayers)
+* [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges)
 * [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display)
 
 You can also see progress on the docs in the code on this branch: https://github.com/mozilla/openbadges/blob/doc-updates/docs/apis
