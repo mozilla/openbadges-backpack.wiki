@@ -65,7 +65,7 @@ The Mozilla Backpack gives you total control over how visible the badges you ear
 
 ![Backpack Collections](https://cloud.githubusercontent.com/assets/6666370/3626886/06e843ce-0e83-11e4-83e7-025afafb9fef.png)
 
-You can organize your badges into groups that are meaningful to you, for example grouping badges on a subject area or type of skill/ achievement - it's totally up to you how you want your badges you be grouped for sharing.
+You can organize your badges into groups that are meaningful to you, for example grouping badges on a subject area or type of skill/ achievement - it's totally up to you how you want your badges to be grouped for sharing.
 
 To create a new collection or add a badge to an existing collection, drag the badge from the listing over to the collection area. To remove a badge from a collection, simply drag it back.
 
