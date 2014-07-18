@@ -69,7 +69,7 @@ You can organize your badges into groups that are meaningful to you, for example
 
 To create a new collection or add a badge to an existing collection, drag the badge from the listing over to the collection area. To remove a badge from a collection, simply drag it back.
 
-Notice the _public_ checkbox on each collection - if you check this, your badges will be available for embedding in website widgets and other online contexts.
+Notice the _public_ checkbox on each collection - if you check this, the collection will become publicly available. Your public badges will be discoverable to __badge displayers__. _Badge displayers_ retrieve the public badges awarded to your email address and present those badges online, in a widget, site or application.
 
 You can change the title of a collection at any time by clicking the title text and editing it.
 
