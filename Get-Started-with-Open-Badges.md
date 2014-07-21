@@ -19,7 +19,7 @@ Before we get stuck into the details, let's take a moment to explore why we're d
 
 Today, learning happens in all sorts of different places: in the classroom, online, at work and within the community. Traditional education and methods of accreditation only account for a tiny portion of the learning and achievements that make up a person's skill-set. Open Badges aim to provide a way to recognize the full diversity of skills, knowledge and experience a person has, painting a much fuller picture of who that person is.
 
-Open Badges are more granular than many traditional types of credential. This lets you describe yourself in a more representative way to employers, peers, college admin and anyone else who is interested. Open Badges also aim to empower earners to take control over their own learning and development, facilitating ongoing development.
+Open Badges can be more granular than many traditional types of credential. This lets you describe yourself in a more representative way to employers, peers, college admin and anyone else who is interested. Open Badges also aim to empower earners to take control over their own learning and development, facilitating ongoing development.
 
 Open Badges can represent a wide range of earner attributes, but they also need to be trusted, so the legitimacy of the people and organizations who award badges must be verifiable. By using a digital image with embedded data about a badge award, Open Badges can be shared and viewed in online contexts, together with supporting material.
 
@@ -45,7 +45,7 @@ As we have already seen, the key roles in a badging system include: issuers; ear
 
 Badge issuers create badges and make them available for earning. The process of creating a badge involves deciding what skills, knowledge or experience the badge represents. 
 
-The issuer also needs to decide how an earner can demonstrate that they meet the requirements for a badge, as well as how this will be assessed. In some cases the assessment may involve processing an application and comparing earner evidence against badge criteria, but in others the procedure will be much more lightweight, for example where a badge represents attending an event. Issuers can be educational institutions, employers and organizations such as community groups. 
+The issuer also needs to decide how an earner can demonstrate that they meet the requirements for a badge, as well as how this will be assessed. In some cases the assessment may involve processing an application and comparing earner evidence against badge criteria, but in others the procedure will be much more lightweight, for example where a badge represents attending an event. Issuers can be educational institutions, employers, individuals and organizations such as community groups. 
 
 Issuers need to define earnable badges as we have seen, but they also need to define __earned__ badges. When an issuer decides to award a badge to an earner, the issuer uses a badge __assertion__ to represent this particular award. The badge assertion then becomes the digital demonstration and proof of the earner's achievement.
 
