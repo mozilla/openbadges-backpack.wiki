@@ -22,3 +22,6 @@
 
 * [How to Hash and Salt in Various Languages](https://github.com/mozilla/openbadges/wiki/How-to-hash-&-salt-in-various-languages.)
 * [Open Badges Related Widgets](https://github.com/mozilla/openbadges/wiki/Open-Badges-related-widgets)
+* [Get Started with Open Badges](https://github.com/mozilla/openbadges/wiki/Get-Started-with-Open-Badges)
+* [Share your Badges with the Mozilla Backpack](https://github.com/mozilla/openbadges/wiki/Share-your-Badges-with-the-Mozilla-Backpack)
+* [Open Badges FAQs](https://github.com/mozilla/openbadges/wiki/Open-Badges-FAQs)
