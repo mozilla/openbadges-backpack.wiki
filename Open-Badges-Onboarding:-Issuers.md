@@ -150,6 +150,15 @@ Additionally, for signed assertions, you need to:
 
 _The Mozilla Backpack APIs for issuers use JavaScript._
 
+Issuers should consider the following guidelines on badge images:
+
+* Images should be PNGs.
+* Images should be square and not exceed 256kb. They should have dimensions not smaller that 90 x 90.
+* Images are linked to in assertions via URL to the image on the issuer server, stored within the metadata.
+* For the Mozilla Backpack, image will be cached in at least two sizes.
+* When a Mozilla Backpack badge is displayed, it will be loaded from the Mozilla cache to avoid extra burden on the issuer servers. This also helps if the issuer is not available or the link is broken.
+* When using BadgeKit, issuers can design badges inside the Web app using a graphical tool, or can upload images prepared elsewhere. 
+
 ## Verification
 
 Although as an issuer you may not be displaying earned badges, you will still need to include information for displayers in your badge assertions. This is so that displayers can verify the information regarding the badges you have awarded - displayers are expected to __only__ display badges they have verified as belonging to the earner, using the data included in the assertion.
