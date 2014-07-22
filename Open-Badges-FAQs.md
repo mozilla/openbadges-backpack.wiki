@@ -79,6 +79,8 @@ A badge assertion describes an awarded badge - it includes the earner identity a
 
 All of the data for the badges is defined using **JSON** structures. To award a badge to an earner, the issuer creates a badge assertion in JSON.
 
+Issuers decide what approach will best suit their community of badge earners - a range of tools are available to support whichever approach an issuer chooses to take, as is the [community](http://community.openbadges.org/), which provides access to a depth of expertise.
+
 ## How are badges created?
 
 Issuers create badges using a method that suits their own circumstances. The process of creating a badge involves designing the image and data, then hosting them for online display. Issuers can use a variety of tools to aid the process of designing and defining badge JSON data, including [BadgeKit](https://github.com/mozilla/openbadges-badgekit).
