@@ -18,7 +18,7 @@ These days, learning happens everywhere - badges provide a way to demonstrate th
 
 * Badges can demonstrate a **wider range** of skills and achievements than many traditional forms of accreditation - representing these experiences in a more detailed, representative way. Each badge can include a description of the achievement, together with the evidence used to support the badge award. The badge packages all of this information in a **portable**, __verifiable__ digital object.
 * Badges can be used to **unlock learning and career pathways**, making them a _motivator_ - and a way to break down barriers to further development. _The detailed, diverse nature of badges can help employers and educators to better match individuals to opportunities._
-* A badge can represent a **formal** or **informal** learning experience - most people's skill-sets are a rich and _unique_ mix of both.
+* A badge can represent a **formal** or **informal** learning experience - most people's skill-sets are a rich and a _unique_ mix of both.
 * Since Open Badges are open and _portable_, earners can use them to convey their achievements in a **variety of contexts**, rather than traditional types of accreditation, which tend to be siloed to separate environments.
 * Although individual badges can be granular and detailed in nature, they can **accumulate** to represent larger scale achievements, like degrees and certificates. 
 * Being digital and open, badges can _evolve faster_ than traditional models, allowing them to represent emerging specialties and innovations - for example new skills and literacies, which are valuable to further education and employment, but are not always quantified.
