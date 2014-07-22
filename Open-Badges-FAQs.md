@@ -2,7 +2,7 @@ Open Badges involve a few complex concepts and technologies to get your head aro
 
 ## What is a badge?
 
-A badge is a digital representation of a skill, learning outcome, achievement or experience. Badges can represent such diverse experiences as attending a festival or achieving a professional accreditation.
+A badge is a digital representation of a skill, learning outcome, achievement or experience. Badges can represent such diverse accomplishments as attending a festival or achieving a professional accreditation.
 
 * badges can represent knowledge, competencies and involvements
 * badges can recognize experiences gained online or in offline life
@@ -17,18 +17,18 @@ These days, learning happens everywhere - badges provide a way to demonstrate th
 ## What are the benefits of badges?
 
 * Badges can demonstrate a **wider range** of skills and achievements than many traditional forms of accreditation - representing these experiences in a more detailed, representative way. Each badge can include a description of the achievement, together with the evidence used to support the badge award. The badge packages all of this information in a **portable**, __verifiable__ digital object.
-* Badges can be used to **unlock learning and career pathways**, making them a _motivator_ - and a way to break down barriers to opportunity. _The detailed, diverse nature of badges can help employers and educators to better match individuals to opportunities._
-* A badge can represent a **formal** or **informal** learning experience - most people's skill-sets are a rich __and unique__ mix of both.
-* Since Open Badges are open _and portable_, earners can use them to convey their achievements in a **variety of contexts**, rather than traditional types of accreditation, which tended to be siloed to separate environments.
-* Although individual badges can be granular and detailed in nature, they can **accumulate** to represent larger scale achievements, like degrees and certificates. _If you were to look at two different people with the same degree, the degree itself only tells you something very generic about the earner achievement - badges can provide the detail necessary to better match those individuals to their next opportunity._
-* Being digital and open, badges can _evolve faster_ than traditional models, allowing them to represent emerging specialities and innovations - for example new skills and literacies which are valuable to further education and employment but that are not always quantified for example in school.
-* Badges can represent many of the personal attributes that matter to employers (such as "soft skills") but that traditional education makes little or no attempt to measure.
-* The "gamification" potential of badges can aid the motivation process in learning environments, unlocking privileges, encouraging engagement and reinforcing the sense of reward.
-* The granular nature of badges encourages varying __pathways__ to learning, allowing learners to discover their own strengths, rather than following strict recognized routes to assumed outcomes.
+* Badges can be used to **unlock learning and career pathways**, making them a _motivator_ - and a way to break down barriers to further development. _The detailed, diverse nature of badges can help employers and educators to better match individuals to opportunities._
+* A badge can represent a **formal** or **informal** learning experience - most people's skill-sets are a rich and _unique_ mix of both.
+* Since Open Badges are open and _portable_, earners can use them to convey their achievements in a **variety of contexts**, rather than traditional types of accreditation, which tend to be siloed to separate environments.
+* Although individual badges can be granular and detailed in nature, they can **accumulate** to represent larger scale achievements, like degrees and certificates. 
+* Being digital and open, badges can _evolve faster_ than traditional models, allowing them to represent emerging specialties and innovations - for example new skills and literacies, which are valuable to further education and employment, but are not always quantified.
+* Badges can represent many of the personal attributes that matter to employers (such as _soft skills_) but that traditional education makes little or no attempt to measure.
+* The _gamification_ potential of badges can aid the motivation process in learning environments, unlocking privileges, encouraging engagement and reinforcing the sense of reward.
+* The granular nature of badges encourages varying __pathways__ to learning, allowing learners to discover their own strengths, rather than following strict, recognized routes.
 * Badges can be used in _professional contexts_, such as CPD programs and professional associations.
-* Badges give earners **control over their online identity**, building community links via social technologies.
+* Badges give earners **control over their online identity**, integrating with web channels for building community links, for example via social media.
 * Unlike traditional qualifications, badges describe the path a particular learner took along the way to an achievement.
-* Badges use technologies which make them inherently **interoperable** with a range of existing applications as well as whatever applications are coming down the line.
+* Badges use technologies which make them inherently **interoperable** with a range of existing and future applications.
 
 ## What kinds of skills or achievements can badges represent?
 
@@ -46,13 +46,13 @@ Resumes and CVs are static, so need to be continually updated. Badges are inhere
 
 ## What form does a badge take?
 
-A badge is a digital image and some metadata. The data can be _baked_ into the badge, meaning that it is embedded into the image file. The individuals and organizations who issue badges create the badge metadata - which is designed to support verification of badges, so that you an earner's badges can be checked for authenticity. The data includes information about:
+A badge is a digital image and some metadata. The data can be _baked_ into the badge, meaning that it is embedded into the image file. The individuals and organizations who issue badges create the badge metadata - which is designed to support verification of badges, so that an earner's badges can be checked for authenticity. The data includes information about:
 
 * **what the badge represents**
 * **who earned it**
 * **who issued it**
 
-The data for an awarded badge is described as a badge assertion - see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated) for an introduction.
+The data for an awarded badge is described as a _badge assertion_ - see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated) for an introduction.
 
 ## Who can issue badges?
 
@@ -71,7 +71,9 @@ Put simply - anyone who wants to and has access to the technical resources requi
 
 ## How does someone issue a badge?
 
-Badges issuers first create badges to make available for earning. This process involves designing the badge image and creating the metadata for the badge. An __earnable__ badge is defined as a __badge class__, using a variety of data items, including descriptions, criteria and information about the issuing organization itself. When an issuer decides to award that badge to a specific earner, they create a badge __assertion__. 
+Badge issuers first create badges then make them available for earning, for example via a listing on a website. This process involves designing the badge image and creating the metadata for the badge. 
+
+An __earnable__ badge is defined as a __badge class__, using a variety of data items, including descriptions, criteria and information about the issuing organization itself. When an issuer decides to award that badge to a specific earner, they create a badge __assertion__. 
 
 A badge assertion describes an awarded badge - it includes the earner identity and a link to the generic __badge class__, which in turn links to information about the badge issuer.
 
@@ -109,21 +111,21 @@ The OBI aims to support badge issuing, collection and display. This involves:
 
 All of this is supported within a framework that is **open and decentralized** to facilitate badging across sites and sources.
 
-The success of badges as an alternative path to accreditation and credentialing for learners relies on a significant "ecosystem" of badge issuers, badge seekers, and badge displayers. Each digital badge, or collection of badges, can inspire learning and translate “anytime, anyplace, any age” learning into a powerful tool for getting jobs, finding communities of interest, and demonstrating skills, competencies and achievements.
+The success of badges as an alternative path to accreditation and credentialing for learners relies on a significant ecosystem of badge issuers, badge seekers, and badge displayers. Each digital badge, or collection of badges, can inspire learning and translate “anytime, anyplace, any age” learning into a powerful tool for getting jobs, finding communities of interest, and demonstrating skills, competencies and achievements.
 
 ## What does a badge issuer do?
 
-A badge issuer creates badges and awards them to earners. This may involve a range of complex tasks, such as assessment and comparing evidence against criteria - alternatively it may be lightweight, for example where a badge is issued for attending an event. Depending on the level of complexity, badge issuing can involve several people operating within a larger organization or may involve one individual.
+A badge issuer creates badges and awards them to earners. This may involve a range of complex tasks, such as assessment and comparing evidence against criteria - alternatively it may be lightweight, for example where a badge is issued for attending an event. Depending on the level of complexity, badge issuing can involve several people operating within a larger organization or could simply involve one individual.
 
 At a minimum, a badge issuer has to host some JSON files at a persistent online location.
 
 ## What does a badge displayer do? 
 
-A badge displayer creates sites, applications, widgets and social media tools for displaying an earner's badges online. Displayers can utilize the [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API) for retrieving earner badges from the Mozilla hosted Backpack. When the displayer code retrieves a list of badges, they need to parse the JSON data for each badge and may also need to carry out verification steps depending on the badges' source. When retrieving badges from the earner's Mozilla Backpack (using the earner email address), the displayer will only be able to access those badges that the earner has chosen to make publicly discoverable.
+A badge displayer creates sites, applications, widgets and social media tools for displaying an earner's badges online. Displayers can utilize the [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API) for retrieving earner badges from the Mozilla hosted Backpack. When the displayer code retrieves a list of badges, they need to parse the JSON data for each badge and may also need to carry out verification steps, depending on the badges' source. When retrieving badges from the earner's Mozilla Backpack (using the earner email address), the displayer will only be able to access those badges that the earner has chosen to make publicly discoverable.
 
 ## What is a badge backpack?
 
-A badge backpack is a tool for collecting, managing and controlling privacy settings for badges you have been awarded as an earner. The Mozilla Backpack is one such tool - it includes a variety of APIs for issuers and displayers to plug into an earner's badges. A [federated backpack](https://github.com/mozilla/badgekit-backpack/) is currently also under development.
+A badge backpack is a tool for collecting, managing and controlling privacy settings for badges you have been awarded as an earner. The [Mozilla Backpack](https://github.com/mozilla/openbadges) is one such tool - it includes a variety of APIs for issuers and displayers to plug into an earner's badges. A [federated backpack](https://github.com/mozilla/badgekit-backpack/) is currently also under development.
 
 Badge displayers can connect to the Mozilla Backpack to retrieve the public badges for a particular earner. For example, an earner could give their email address to the displayer tool, which would then convert this to their Backpack ID and query for their public badges. The displayer can then build the public badges into a site or application so that the earner can share their achievements with others online. The earner chooses which badges to make public via their Mozilla Backpack account, as well as grouping the badges into collections of their choosing.
 
@@ -138,7 +140,9 @@ In order for badges to be truly valuable, they must be verifiable. The data buil
 * a badge assertion includes the earner identity, represented as the earner email address
  * _which may be hashed (optionally also salted)_
 * the verification information in a badge includes either a link to the _hosted badge assertion file_ or a _public key_ used to sign the assertion data
+ * _the public key can be used to carry out JWS verification on signed badges_
 * the assertion includes a link to the generic badge class, which in turn links to the issuer organization
+ * _which can be used to verify that the badge was issued by that organization_
 * for signed badges, issuers can also create revocation lists for badges they have decided to revoke
 
 ## How is the OBI accessed?
@@ -185,7 +189,7 @@ Badges can provide greater flexibility and innovation in assessment by:
 For example:
 
 * __Asynchronous assessment__ - instead of being required to take an exam at a pre-determined time, for example, learners can seek out the assessment on their own time.
-* __"Stealth assessment"__ - assessment and awarding badges can happen automatically and provide immediate feedback. This can create reinforcement of learning in less formal environments.
+* __Stealth assessment__ - assessment and awarding badges can happen automatically and provide immediate feedback. This can create reinforcement of learning in less formal environments.
 * __Portfolio assessment__ - work samples, projects and other artifacts the learner has produced or been involved in can demonstrate skills and competencies.
 * __Multiple assessors or group assessment__ - in traditional classrooms, an individual instructor generally does most of the assessing. An Open Badge system can support assessment from multiple contexts, including course organizers, peers, or learners themselves. This flexible and networked nature can mean that there are multiple paths or assessment options for earning a badge, making the system more flexible, ensuring that the needs of each earner are met and limiting the learning path constraints. 
 
@@ -227,7 +231,7 @@ A baked badge is a badge image with the metadata embedded into it. If you have a
 
 ## What is a claim code?
 
-Badge issuers can choose to issue badges using claim codes. A claim code is a string of characters the earner can enter into a form on the issuer website to receive the relevant badge. A typical scenario for this could be an event or festival at which the organizer handed out claim codes to attendees.
+Badge issuers can choose to issue badges using claim codes. A claim code is a string of characters the earner can enter into a form on the issuer website to receive the relevant badge. A typical scenario for this could be an event or festival at which the organizer hands out claim codes to attendees.
 
 ## How can earners share their badges?
 
