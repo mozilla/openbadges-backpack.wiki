@@ -23,7 +23,7 @@ These days, learning happens everywhere - badges provide a way to demonstrate th
 * Although individual badges can be granular and detailed in nature, they can **accumulate** to represent larger scale achievements, like degrees and certificates. 
 * Being digital and open, badges can _evolve faster_ than traditional models, allowing them to represent emerging specialties and innovations - for example new skills and literacies, which are valuable to further education and employment, but are not always quantified.
 * Badges can represent many of the personal attributes that matter to employers (such as _soft skills_) but that traditional education makes little or no attempt to measure.
-* The _gamification_ potential of badges can aid the motivation process in learning environments, unlocking privileges, encouraging engagement and reinforcing the sense of reward.
+* Badges have the potential to aid the motivation process in learning environments, unlocking privileges, encouraging engagement and reinforcing the sense of reward.
 * The granular nature of badges encourages varying __pathways__ to learning, allowing learners to discover their own strengths, rather than following strict, recognized routes.
 * Badges can be used in _professional contexts_, such as CPD programs and professional associations.
 * Badges give earners **control over their online identity**, integrating with web channels for building community links, for example via social media.
@@ -43,6 +43,8 @@ The short answer is any! Badges are open, so you can potentially represent any s
 ## How are badges different from resumes and CVs?
 
 Resumes and CVs are static, so need to be continually updated. Badges are inherently **_dynamic_** and so create a constantly evolving picture of a person's development - particularly since they can be integrated into automated systems. Badges can also represent a much more detailed picture than a CV or resume typically would.
+
+While a CV or resume is "self-reported", i.e. the individual lists their own experiences and attributes - badges are verified before being displayed. This means that interested parties (e.g. employers) can rest assured that a badge represents a legitimate, authenticated achievement, the nature of which is described within the badge itself, which is also linked to the awarding organization.
 
 ## What form does a badge take?
 
@@ -68,6 +70,7 @@ Put simply - anyone who wants to and has access to the technical resources requi
 * **online courses, open courseware initiatives**
 * **government agencies, public sector bodies** e.g. libraries, museums, NASA
 * **employers**
+* **individuals** e.g. teachers, tutors, coaches and community instructors
 
 ## How does someone issue a badge?
 
@@ -79,25 +82,46 @@ A badge assertion describes an awarded badge - it includes the earner identity a
 
 All of the data for the badges is defined using **JSON** structures. To award a badge to an earner, the issuer creates a badge assertion in JSON.
 
-Issuers decide what approach will best suit their community of badge earners - a range of tools are available to support whichever approach an issuer chooses to take, as is the [community](http://community.openbadges.org/), which provides access to a depth of expertise.
+Issuers decide what approach will best suit their community of badge earners - a range of tools are available to support whichever approach an issuer chooses to take. The [Open Badges Group](http://bit.ly/OBIGeneral) and [Open Badges Dev Group](http://bit.ly/OBIDev) also provide access to plenty of expertise and support.
 
 ## How are badges created?
 
-Issuers create badges using a method that suits their own circumstances. The process of creating a badge involves designing the image and data, then hosting them for online display. Issuers can use a variety of tools to aid the process of designing and defining badge JSON data, including [BadgeKit](https://github.com/mozilla/openbadges-badgekit).
+The process of creating a badge typically involves two broad tasks:
 
-For advice and support creating badges, join the [community](http://community.openbadges.org/).
+* creating a learning or other experience (and optionally assessment)
+* creating a badge to represent that experience within the Open Badges framework
+
+For example, an issuer could define a competency in a subject such as math, then design learning materials for it, assess students with regard to that competency and so on. Once the competency is defined (and the method for learning/ assessing it), the issuer can create a badge to represent the achievement of earning that competency. For non-educational badges, the first task is simply to create or plan the experience you plan to award a badge for.
+
+The process of creating a badge within the Open Badges framework involves designing the image and data, then hosting them for online display. In technical terms, a badge consists of a generic badge class and a badge assertion for each earner who is awarded it. Essentially this means hosting some JSON files and an image file. 
+
+Issuers can use a variety of tools to aid the process of designing and defining badge JSON data, including [BadgeKit](https://github.com/mozilla/openbadges-badgekit).
+
+For advice and support creating badges, join the [Open Badges Group](http://bit.ly/OBIGeneral) and/ or the [Open Badges Dev Group](http://bit.ly/OBIDev).
 
 ## What kinds of badging systems are there?
 
-A host of real-world badging systems exist - see the [participating issuers](http://openbadges.org/participating-issuers/) for links to more information. Badging systems vary from lightweight to rigorous - if you plan on getting started as an issuer you can benefit from a variety of existing resources and expertise.
+A host of real-world badging systems exist, supporting badge issuing, collection and display. Badging can be a fairly straightforward, lightweight task, or can be rigorous and involve various processing stages. 
 
-Badging systems can support the range of tasks associated with Open Badges:
+A badging system for issuers can include badge image design and metadata creation tools, as well as publishing in HTML, for example if badges are to be made available for earner applications via a website. For issuers using assessment, the ability to review and process applications can also be part of a badging system. Badge collection and display systems primarily focus on handling the data for awarded badges, providing the ability to embed badges within sites, applications and on social media.
 
-* creating badges
-* assessment and badge awarding
-* collecting badges
-* displaying and sharing badges
-* badge verification
+Badging systems can involve the following tasks:
+
+* creating badge classes
+ * designing badge images
+ * defining badge data items such as descriptions and criteria
+ * _[BadgeKit](https://github.com/mozilla/openbadges-badgekit) is an example of this_
+* creating badge assertions (i.e. awarding badges)
+* assessing earner applications for badges
+ * handling evidence for applications
+ * _[BadgeKit](https://github.com/mozilla/openbadges-badgekit) can also handle this_
+* collecting the badges a particular earner has been awarded
+ * giving the earner control over privacy and visibility
+ * _the [Mozilla Backpack](https://github.com/mozilla/openbadges) is an example of this_
+* writing badges out to a digital context for display or sharing
+ * verifying badge authenticity
+
+See the [participating issuers](http://openbadges.org/participating-issuers/) for links to more information about existing systems.
 
 ## What is the OBI (Open Badge Infrastructure)?
 
@@ -197,7 +221,7 @@ For example:
 
 ## How do earners actually receive their badges?
 
-A badge award at its most basic involves the issuer creating a badge assertion file for the earner and badge. Typically, the issuer will contact the earner when a badge is awarded, but the nature of this communication is decided by the issuer, who knows their community of badge earners best.
+A badge award at its most basic involves the issuer creating a badge assertion file for the earner and badge. Typically, the issuer will contact the earner when a badge is awarded - the nature of this communication is decided by the issuer (e.g. email or SMS), who knows their community of badge earners best.
 
 ## The badge assertion and metadata seem very complex - do I need all of the items?
 
@@ -229,7 +253,7 @@ When an issuer creates a new badge, the data can include details of the criteria
 
 ## What is a baked badge?
 
-A baked badge is a badge image with the metadata embedded into it. If you have a badge image and assertion data prepared, you can use the [Backpack Baker API](https://github.com/mozilla/openbadges/wiki/Badge-Baking) to bake it.
+A baked badge is a badge image with the metadata embedded into it. If you have a badge image and assertion data prepared, you can use the [Baker API](https://github.com/mozilla/openbadges/wiki/Badge-Baking) to bake it.
 
 ## What is a claim code?
 
