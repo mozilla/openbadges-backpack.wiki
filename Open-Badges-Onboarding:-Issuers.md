@@ -180,7 +180,7 @@ You can see an overview of what BadgeKit does in the [tutorial](https://github.c
 If you want to get started issuing badges straight away, head for the [Badge Lab tutorial](http://badgelab.herokuapp.com/) or [BadgeKit](https://github.com/mozilla/openbadges-badgekit/wiki)
 
 For additional support:
-* Post general questions in our [Community Google Groups](http://bit.ly/OBIGeneral) and post technical questions in our [Dev Google Group](http://bit.ly/OBIDev). 
+* Post general questions in our [Community Google Group](http://bit.ly/OBIGeneral) and post technical questions in our [Dev Google Group](http://bit.ly/OBIDev). 
 * Reach members of the Open Badges team directly on IRC (irc.mozilla.org) on the #badges channel. 
 * Email questions directly to badges@mozillafoundation.org and a member of the team will follow-up.
 * Follow or tweet the Open Badges team [@OpenBadges](https://twitter.com/OpenBadges).
