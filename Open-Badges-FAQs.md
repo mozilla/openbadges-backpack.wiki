@@ -56,6 +56,16 @@ A badge is a digital image and some metadata. The data can be _baked_ into the b
 
 The data for an awarded badge is described as a _badge assertion_ - see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated) for an introduction.
 
+## What does a badge issuer do?
+
+A badge issuer creates badges and awards them to earners. This may involve a range of complex tasks, such as assessment and comparing evidence against criteria - alternatively it may be lightweight, for example where a badge is issued for attending an event. Depending on the level of complexity, badge issuing can involve several people operating within a larger organization or could simply involve one individual.
+
+At a minimum, a badge issuer has to host some JSON files at a persistent online location.
+
+## What does a badge displayer do? 
+
+A badge displayer creates sites, applications, widgets and social media tools for displaying an earner's badges online. Displayers can utilize the [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API) for retrieving earner badges from the Mozilla hosted Backpack. When the displayer code retrieves a list of badges, they need to parse the JSON data for each badge and may also need to carry out verification steps, depending on the badges' source. When retrieving badges from the earner's Mozilla Backpack (using the earner email address), the displayer will only be able to access those badges that the earner has chosen to make publicly discoverable.
+
 ## Who can issue badges?
 
 Put simply - anyone who wants to and has access to the technical resources required. Issuers can be:
@@ -72,18 +82,6 @@ Put simply - anyone who wants to and has access to the technical resources requi
 * **employers**
 * **individuals** e.g. teachers, tutors, coaches and community instructors
 
-## How does someone issue a badge?
-
-Badge issuers first create badges then make them available for earning, for example via a listing on a website. This process involves designing the badge image and creating the metadata for the badge. 
-
-An __earnable__ badge is defined as a __badge class__, using a variety of data items, including descriptions, criteria and information about the issuing organization itself. When an issuer decides to award that badge to a specific earner, they create a badge __assertion__. 
-
-A badge assertion describes an awarded badge - it includes the earner identity and a link to the generic __badge class__, which in turn links to information about the badge issuer.
-
-All of the data for the badges is defined using **JSON** structures. To award a badge to an earner, the issuer creates a badge assertion in JSON.
-
-Issuers decide what approach will best suit their community of badge earners - a range of tools are available to support whichever approach an issuer chooses to take. The [Open Badges Group](http://bit.ly/OBIGeneral) and [Open Badges Dev Group](http://bit.ly/OBIDev) also provide access to plenty of expertise and support.
-
 ## How are badges created?
 
 The process of creating a badge typically involves two broad tasks:
@@ -98,6 +96,52 @@ The process of creating a badge within the Open Badges framework involves design
 Issuers can use a variety of tools to aid the process of designing and defining badge JSON data, including [BadgeKit](https://github.com/mozilla/openbadges-badgekit).
 
 For advice and support creating badges, join the [Open Badges Group](http://bit.ly/OBIGeneral) and/ or the [Open Badges Dev Group](http://bit.ly/OBIDev).
+
+## How does someone issue a badge?
+
+Badge issuers first create badges then make them available for earning, for example via a listing on a website. This process involves designing the badge image and creating the metadata for the badge. 
+
+An __earnable__ badge is defined as a __badge class__, using a variety of data items, including descriptions, criteria and information about the issuing organization itself. When an issuer decides to award that badge to a specific earner, they create a badge __assertion__. 
+
+A badge assertion describes an awarded badge - it includes the earner identity and a link to the generic __badge class__, which in turn links to information about the badge issuer.
+
+All of the data for the badges is defined using **JSON** structures. To award a badge to an earner, the issuer creates a badge assertion in JSON.
+
+Issuers decide what approach will best suit their community of badge earners - a range of tools are available to support whichever approach an issuer chooses to take. The [Open Badges Group](http://bit.ly/OBIGeneral) and [Open Badges Dev Group](http://bit.ly/OBIDev) also provide access to plenty of expertise and support.
+
+## What is the OBI (Open Badge Infrastructure)?
+
+The OBI (Open Badge Infrastructure) is a set of software tools and specifications to support people and organizations who want to adopt badging. The OBI is the core underlying technical scaffolding for the badge ecosystem. 
+
+The OBI supports a multitude of issuers conferring badges into the ecosystem, as well as many displayers and earners using badges to share their competencies and achievements. Anyone can earn badges across many issuers, collect them in one place tied to their identity, then share them with various websites and audiences (including career sites, social networks or personal portfolios).
+
+The OBI aims to support badge issuing, collection and display. This involves:
+
+* allowing earners to tie badges to their identity and carry their badges with them wherever they go
+* displaying badges to parties the earner cares about (e.g. employers, college admin, peers)
+* allowing earners to manage collections of badges and control visibility of those collections
+
+All of this is supported within a framework that is **open and decentralized** to facilitate badging across sites and sources.
+
+The success of badges as an alternative path to accreditation and credentialing for learners relies on a significant ecosystem of badge issuers, badge seekers, and badge displayers. Each digital badge, or collection of badges, can inspire learning and translate “anytime, anyplace, any age” learning into a powerful tool for getting jobs, finding communities of interest, and demonstrating skills, competencies and achievements.
+
+## How is the OBI accessed?
+
+A range of OBI tools and resources are available via GitHub, including:
+
+* [Mozilla Backpack](https://github.com/mozilla/openbadges)
+* [BadgeKit](https://github.com/mozilla/openbadges-badgekit)
+* [Badge Validator](https://github.com/mozilla/openbadges-validator)
+* [The Specifications](https://github.com/mozilla/openbadges-specification)
+* [Federated Backpack](https://github.com/mozilla/badgekit-backpack)
+* [Bakery](https://github.com/mozilla/openbadges-bakery)
+* [Discovery](https://github.com/mozilla/openbadges-discovery)
+
+See also the [resource list](https://github.com/mozilla/openbadges-badgekit/wiki/BadgeKit-and-Open-Badges-Resources).
+
+## What is the tech behind Open Badges?
+
+The tech behind Open Badges involves a number of projects - all of them deal with JSON and many are built using node.js. You can see all of the source code on GitHub!
 
 ## What kinds of badging systems are there?
 
@@ -123,32 +167,6 @@ Badging systems can involve the following tasks:
 
 See the [participating issuers](http://openbadges.org/participating-issuers/) for links to more information about existing systems.
 
-## What is the OBI (Open Badge Infrastructure)?
-
-The OBI (Open Badge Infrastructure) is a set of software tools and specifications to support people and organizations who want to adopt badging. The OBI is the core underlying technical scaffolding for the badge ecosystem. 
-
-The OBI supports a multitude of issuers conferring badges into the ecosystem, as well as many displayers and earners using badges to share their competencies and achievements. Anyone can earn badges across many issuers, collect them in one place tied to their identity, then share them with various websites and audiences (including career sites, social networks or personal portfolios).
-
-The OBI aims to support badge issuing, collection and display. This involves:
-
-* allowing earners to tie badges to their identity and carry their badges with them wherever they go
-* displaying badges to parties the earner cares about (e.g. employers, college admin, peers)
-* allowing earners to manage collections of badges and control visibility of those collections
-
-All of this is supported within a framework that is **open and decentralized** to facilitate badging across sites and sources.
-
-The success of badges as an alternative path to accreditation and credentialing for learners relies on a significant ecosystem of badge issuers, badge seekers, and badge displayers. Each digital badge, or collection of badges, can inspire learning and translate “anytime, anyplace, any age” learning into a powerful tool for getting jobs, finding communities of interest, and demonstrating skills, competencies and achievements.
-
-## What does a badge issuer do?
-
-A badge issuer creates badges and awards them to earners. This may involve a range of complex tasks, such as assessment and comparing evidence against criteria - alternatively it may be lightweight, for example where a badge is issued for attending an event. Depending on the level of complexity, badge issuing can involve several people operating within a larger organization or could simply involve one individual.
-
-At a minimum, a badge issuer has to host some JSON files at a persistent online location.
-
-## What does a badge displayer do? 
-
-A badge displayer creates sites, applications, widgets and social media tools for displaying an earner's badges online. Displayers can utilize the [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API) for retrieving earner badges from the Mozilla hosted Backpack. When the displayer code retrieves a list of badges, they need to parse the JSON data for each badge and may also need to carry out verification steps, depending on the badges' source. When retrieving badges from the earner's Mozilla Backpack (using the earner email address), the displayer will only be able to access those badges that the earner has chosen to make publicly discoverable.
-
 ## What is a badge backpack?
 
 A badge backpack is a tool for collecting, managing and controlling privacy settings for badges you have been awarded as an earner. The [Mozilla Backpack](https://github.com/mozilla/openbadges) is one such tool - it includes a variety of APIs for issuers and displayers to plug into an earner's badges. A [federated backpack](https://github.com/mozilla/badgekit-backpack/) is currently also under development.
@@ -170,24 +188,6 @@ In order for badges to be truly valuable, they must be verifiable. The data buil
 * the assertion includes a link to the generic badge class, which in turn links to the issuer organization
  * _which can be used to verify that the badge was issued by that organization_
 * for signed badges, issuers can also create revocation lists for badges they have decided to revoke
-
-## How is the OBI accessed?
-
-A range of OBI tools and resources are available via GitHub, including:
-
-* [Mozilla Backpack](https://github.com/mozilla/openbadges)
-* [BadgeKit](https://github.com/mozilla/openbadges-badgekit)
-* [Badge Validator](https://github.com/mozilla/openbadges-validator)
-* [The Specifications](https://github.com/mozilla/openbadges-specification)
-* [Federated Backpack](https://github.com/mozilla/badgekit-backpack)
-* [Bakery](https://github.com/mozilla/openbadges-bakery)
-* [Discovery](https://github.com/mozilla/openbadges-discovery)
-
-See also the [resource list](https://github.com/mozilla/openbadges-badgekit/wiki/BadgeKit-and-Open-Badges-Resources).
-
-## What is the tech behind Open Badges?
-
-The tech behind Open Badges involves a number of projects - all of them deal with JSON and many are built using node.js. You can see all of the source code on GitHub!
 
 ## How does assessment fit in with badging?
 
@@ -219,6 +219,10 @@ For example:
 * __Portfolio assessment__ - work samples, projects and other artifacts the learner has produced or been involved in can demonstrate skills and competencies.
 * __Multiple assessors or group assessment__ - in traditional classrooms, an individual instructor generally does most of the assessing. An Open Badge system can support assessment from multiple contexts, including course organizers, peers, or learners themselves. This flexible and networked nature can mean that there are multiple paths or assessment options for earning a badge, making the system more flexible, ensuring that the needs of each earner are met and limiting the learning path constraints. 
 
+## What happens if an earner does not meet the requirements for a badge?
+
+The issuer can provide the earner with feedback and allow them to re-apply for the badge.
+
 ## How do earners actually receive their badges?
 
 A badge award at its most basic involves the issuer creating a badge assertion file for the earner and badge. Typically, the issuer will contact the earner when a badge is awarded - the nature of this communication is decided by the issuer (e.g. email or SMS), who knows their community of badge earners best.
@@ -234,10 +238,6 @@ This depends on the badge issuer and the earner community. For example, the issu
 ## What is evidence in badging?
 
 Evidence is supporting information earners can submit when the apply for a badge. The badge issuer can compare the earner evidence against the criteria for the badge when deciding whether or not to award it.
-
-## What happens if an earner does not meet the requirements for a badge?
-
-The issuer can provide the earner with feedback and allow them to re-apply for the badge.
 
 ## Can more than one person earn the same badge?
 
