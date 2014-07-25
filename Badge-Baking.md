@@ -19,7 +19,7 @@ The Backpack repo documentation contains an overview of using the [Badge Baking 
 Essentially, to use the `baker` API, send a `GET` request to:
 
 ```
-http://beta.openbadges.org/baker?assertion=http://yoursite.com/badge-assertion.json
+http://backpack.openbadges.org/baker?assertion=http://yoursite.com/badge-assertion.json
 ```
 
 ...passing the URL for the assertion you want to bake. The assertion should include a link to the badge class, which should include an `image` field which is the URL of the badge image. The baker will retrieve this image and bake your assertion data into it, returning it to you if your API call was successful. 
