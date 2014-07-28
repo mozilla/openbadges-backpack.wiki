@@ -143,7 +143,7 @@ See also the [resource list](https://github.com/mozilla/openbadges-badgekit/wiki
 
 The tech behind Open Badges involves a number of projects - all of them deal with JSON and many are built using node.js. You can see all of the source code on GitHub!
 
-## What kinds of badging systems are there?
+## What does a badging system do?
 
 A host of real-world badging systems exist, supporting badge issuing, collection and display. Badging can be a fairly straightforward, lightweight task, or can be rigorous and involve various processing stages. 
 
