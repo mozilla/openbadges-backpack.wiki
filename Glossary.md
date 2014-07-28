@@ -1,14 +1,28 @@
 Welcome to the Open Badges glossary. When you're working with Open Badges you might wonder about some of the terms we use! Below you will find definitions of badging terms, linked so that you can explore the concepts in an intuitive way.
 
+<a name="alignment"></a>**Alignment**
+
+An Open Badge can optionally align to an educational standard, in which case the badge [metadata](#metadata) will include the name, a URL and a description representing the standard. The alignment information may be relevant to people viewing an earner's awarded badges, or to a potential earner deciding whether to apply for the badge.
+
 <a name="assertion"></a>**Assertion**
 
-An assertion is a JSON-structured representation of the data for a specific [badge](#badge) that has been [awarded](#award). The assertion for a badge includes various data items required by the Open Badges Specification. 
+An assertion is a JSON-structured representation of the data for a specific [badge](#badge) that has been [awarded](#award). An assertion represents a single badge awarded to a single earner - it includes information about:
+
+* who earned the badge
+* what the badge represents
+* who issued the badge
+
+The assertion for a badge includes various data items required by the Open Badges Specification. 
 * Required data items in an assertion include: a unique ID; the recipient; the badge URL; verification data; the issue date. 
 * Assertions can optionally also include: the badge image; an evidence URL; an expiry date.
-* An assertion can be stored in a hosted file or can comprise a signed JSON representation returned from the issuer API.
+* An assertion can be stored in a hosted file or a JSON Web signature.
 * See the current [assertion specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md) for full details.
 
 <a name="assessment"></a>**Assessment**
+
+Assessment in a badging system can involve various optional stages. For example, a badge [issuer](#issuer) can present badges that are available for earning, capturing [earner](#earner) applications via the issuer website. The earners can submit [evidence](#evidence) in support of their applications, which the issuer will then review, comparing it to the badge criteria (which is defined when the badge is created). If an application for a badge is successful, the issuer may then award it to the earner, creating an [assertion](#assertion) and typically contacting the earner.
+
+_This is only an example of what an assessment process might look like in a badging system, but the issuer is free to choose a method that suits their community of earners._
 
 <a name="award"></a>**Award**
 
@@ -27,6 +41,7 @@ A tool used to [collect](#collect), [share](#share) and display earned [badges](
 
 A digital representation of a skill, learning achievement or experience. Badges can represent competencies and involvements recognized in online or offline life. Each badge is associated with an image and some [metadata](#metadata). The metadata provides information about what the badge represents and the evidence used to support it.
 * [Earners](#earner) can display their badges online and can [share](#share) badge information through social networks.
+* [Issuers](#issuer) define badges and award them to earners.
 
 <a name="badge-class"></a>**Badge Class**
 
@@ -54,9 +69,9 @@ Badge baking is the process of embedding [assertion](#assertion) data into a bad
 A code created by an [issuer](#issuer) and given to an [earner](#earner) when they earn a badge. The earner can take the code and claim the badge associated with that code. 
 * Claim codes can be unique to the [earner](#earner) or multi-use so that many different earners can use a code to claim the same badge.
 
-<a name="collect"></a>**Collect**
+<a name="collect"></a>**Collect**, **Collection**
 
-[Earners](#earner) can collect [awarded](#award) badges and display them in [backpacks](#backpack).
+[Earners](#earner) can collect [awarded](#award) badges and display them in [backpacks](#backpack). In the [Mozilla Backpack](#mozilla-backpack), earners can group badges into collections, deciding whether each collection is publicly discoverable. If a badge collection is designated as public by the earner, [displayers](#displayer) will be able to retrieve the badges within it, given the earner email address.
 
 <a name="consumer"></a>**Consumer**
 
@@ -68,6 +83,7 @@ The consumer is someone viewing a badge [awarded](#award) to an [earner](#earner
 A definition of the requirements for earning a [badge](#badge)
 * A badge may be associated with multiple criteria
 * Criteria can be required or not
+* Reviewers compare submitted earner evidence against criteria during [assessment](#assessment)
 * Criteria must be associated with a description and indication of acceptable [evidence](#evidence).
 
 <a name="description"></a>**Description**
@@ -77,7 +93,7 @@ Badges are accompanied by descriptions when they are listed, shared and displaye
 
 <a name="directory"></a>**Directory**
 
-An interactive listing of badges.
+An interactive listing of badges. Examples include [directory.openbadges.org](http://directory.openbadges.org/) - source code at: https://github.com/mozilla/openbadges-directory
 
 <a name="displayer"></a>**Displayer**
 
@@ -85,12 +101,11 @@ A badge displayer accesses badges that are publicly available and displays them 
 
 <a name="displayer-api"></a>**Displayer API**
 
-The [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API) is a tool provided within the [Mozilla Backpack](#mozilla-backpack). Badge [displayers](#displayer) can use the API to retrieve badges associated with an earner's email address. Displayers can only retrieve badges the earner has designated as public.
+The [Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API) is a tool provided within the [Mozilla Backpack](#mozilla-backpack). Badge [displayers](#displayer) can use the API to retrieve badges associated with an earner's email address. Displayers can only retrieve badges the earner has designated as public - within [collections](#collect).
 
 <a name="earner"></a>**Earner**
 
-A person who has met the necessary requirements to earn a [badge](#badge).
-* Earners apply for badges through issuer sites, their applications can then be reviewed in BadgeKit.
+A person who has met the necessary requirements to earn a [badge](#badge). Badge [issuers](#issuer) decide who to award badges to. Earners can opt to [apply](#assessment) for available badges.
 
 <a name="evidence"></a>**Evidence**
 
@@ -102,16 +117,26 @@ Submitted proof that an [earner](#earner) meets the [criteria](#criteria) for a 
 When an assessor decides whether or not an applicant has met the [criteria](#criteria) for a badge, they can forward feedback regarding the decision
 * Depending on whether the [earner](#earner) is under 13 or not, the feedback will be a set of pre-canned messages or come free-form. 
 
+<a name="hosted"></a>**Hosted Badge**
+
+When an [issuer](#issuer) awards a badge to an [earner](#earner), they create a badge [assertion](#assertion) to represent the award. This assertion may be _hosted_ or [signed](#signed). A hosted assertion comprises 3 JSON files and a badge image, all stored at persistent Web locations.
+
+<a name="identity"></a>**Identity**
+
+A badge [assertion](#assertion) includes information about the identity of the [earner](#earner). This information typically comprises the earner email address. Badge [displayers](#displayer) can check earner email addresses against the assertion email to verify that a badge was awarded to the person claiming it.
+
+The email address within a badge assertion may be hashed for additional security - _the hash can also be salted, in which case the salt value is provided within the assertion JSON_.
+
 <a name="issue"></a>**Issue**
 
-Connect a badge to a person - this happens when an [earner](#earner) makes a successful badge [application](#assessment). Badges can also be issued by submitting claim codes, or directly by the issuer to the earner email address. Issuing a badge means creating a badge instance for the earner email address.
+Connect a badge to a person - technically this is the act of awarding the badge to the earner. This may happen when an [earner](#earner) makes a successful badge [application](#assessment). Badges can also be issued by submitting claim codes, or directly by the issuer to the earner email address. Issuing a badge means creating a badge instance for the earner email address.
 * Non-technical term: [award](#award)
 
 To create a badge instance, the issuer creates an [assertion](#assertion) file, which includes JSON indicating information about the badge award.
 
 <a name="issuer"></a>**Issuer**
 
-Person or organization who creates/ offers badges and [issues](#issue) them to [earners](#earner)
+Person or organization who creates/ offers badges and [issues](#issue) them to [earners](#earner). Issuers can be individuals or organizations.
 
 <a name="issuer-api"></a>**Issuer API**
 
@@ -123,17 +148,25 @@ When an [issuer](#issuer) creates badge classes, they include a link to another 
 
 <a name="metadata"></a>**Metadata**
 
-Information contained within a [badge](#badge) that defines it
+Information contained within a [badge](#badge) that defines it:
 * Includes name, [description](#description), and links to other important details like the badge's [criteria](#criteria), [evidence](#evidence) and [issuer](#issuer) information.
-* You can define the metadata when you create a badge in [BadgeKit](#badgekit).
+* The metadata for an awarded badge is defined in a badge [assertion](#assertion).
 
 <a name="mozilla-backpack"></a>**Mozilla Backpack**
 
 The [Mozilla Backpack](https://github.com/mozilla/openbadges) is a tool for earners to collect, share and display the badges they have been awarded. [Earners](#earner) can import badges into the Mozilla Backpack and [issuers](#issuer) can offer to push the badges they award to the Backpack. Once a badge is in the earner's Mozilla Backpack, they can organize it into groups and control visibility. Public badges are discoverable by badge [displayers](#displayer).
 
+<a name="obi"></a>**Open Badge Infrastructure**, **OBI**
+
+The OBI is a set of software tools and specifications to support badging systems. These tools define the structures used in Open Badges and facilitate creating, issuing and displaying them.
+
+<a name="public"></a>**Public Badge**
+
+A public badge is a badge an [earner](#earner) has placed in a [collection](#collection) that they have designated as public. If a [displayer](#displayer) has access to the earner email address, they can retrieve the earner's public badges from the [Mozilla Backpack](#mozilla-backpack).
+
 <a name="revoke"></a>**Revoke**
 
-A badge issuer can decide to revoke a badge they issued. Badge [displayers](#displayers) are required not to display badges that have been revoked.
+A badge issuer can decide to revoke a badge they issued. Badge [displayers](#displayers) are required not to display badges that have been revoked. Badge revocation is different for [signed](#signed) and [hosted](#hosted) badges.
 
 <a name="rubric"></a>**Rubric**
 
@@ -143,13 +176,23 @@ A tool used to [assess](#assessment) badge [criteria](#criteria) in a standardiz
 
 <a name="share"></a>**Share**
 
-* [Earners](#earner) can share [awarded](#award) badges through social media.
-* [Issuers](#issuer) can share draft badges for input from colleagues or other parties.
+* [Earners](#earner) can share [awarded](#award) badges through social media, for example from a [Backpack](#backpack).
 
 <a name="signed"></a>**Signed Badge**
 
+A signed badge is a badge awarded to an earner, which the issuer is using a JSON Web Signature to represent. In a [hosted](#hosted) badge, the [assertion](#assertion), [badge class](#badge-class) and [issuer organization](#issuer-organization) are each stored in a hosted JSON file. With a _signed_ badge, the badge class and issuer organization are still stored in hosted files, but the assertion itself is represented by a JWS.
+
 <a name="specification"></a>**Specification**
 
-<a name="verify"></a>**Verify**
+The [specification repo](https://github.com/mozilla/openbadges-specification) defines the structures and some of the practices involved in implementing OBI-compliant badging systems.
 
-Confirmation that a specific badge was [awarded](#award) by the [issuer](#issuer) to a specific person. Badge [displayers](#displayer) are responsible for verifying issued badges using badge [assertion](#assertion) data.
+<a name="validate"></a>**Validate**, **Validator**
+
+[Issuers](#issuer) and [displayers](#displayer) can use the validator to check badge assertions for structural validity. The validator is available via:
+
+* a Web interface at: http://validator.openbadges.org/
+* programmatically via: https://github.com/mozilla/openbadges-validator/
+
+<a name="verify"></a>**Verify**, **Verification**
+
+Confirmation that a specific badge was [awarded](#award) by the [issuer](#issuer) to a specific person. Badge [displayers](#displayer) are responsible for verifying issued badges using badge [assertion](#assertion) data. Badge verification can involve a series of steps tailored to whether the badge is [hosted](#hosted) or [signed](#signed) - guidance is available in the [specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md).
