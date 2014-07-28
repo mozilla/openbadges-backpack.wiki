@@ -275,4 +275,4 @@ The data for an awarded badge includes a link to information about the issuer, i
 
 The data for an awarded badge includes a link to the __badge class__ information, which includes descriptions of what the badge represents.
 
-See also the [Open Badges and BadgeKit Glossary](https://github.com/mozilla/openbadges-badgekit/wiki/Glossary).
+See also the [Open Badges Glossary](https://github.com/mozilla/openbadges/wiki/Glossary).
