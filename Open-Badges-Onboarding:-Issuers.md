@@ -93,7 +93,7 @@ One way for earners to display their badges is within the [Mozilla hosted Backpa
 
 A new federated Backpack is also under development: https://github.com/mozilla/badgekit-backpack/
 
-For more badging concepts, see the [Glossary](https://github.com/mozilla/openbadges-badgekit/wiki/Glossary).
+For more badging concepts, see the [Glossary](https://github.com/mozilla/openbadges/wiki/Glossary).
 
 ## Badge Issuing Flow
 
