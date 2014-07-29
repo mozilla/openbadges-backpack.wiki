@@ -150,6 +150,18 @@ Person or organization who creates/ offers badges and [issues](#issue) them to [
 
 See also [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
 
+The OBI provides a range of tools to support badge issuing. Additionally, a number of badge issuing platforms are available, including:
+* ___Achievery___: a free platform for evidence-based credentialing issuers can use to manage Open Badges http://achievery.com/
+* ___Badge List___: build, host and award Open Badges together with supporting evidence http://badgelist.com/
+* ___BadgeOS&trade;___: an operating system/ WordPress plugin for recognizing achievement with Open Badges http://badgeos.org
+* ___Credly___: a complete end-to-end platform for creating, issuing, sharing and displaying Open Badges http://credly.com/
+* ___ForAllRubrics___: rubric and badging platform for teaching/ learning https://www.forallrubrics.com/
+* ___Makewaves___: social learning environment for schools and other communities https://www.makewav.es/
+* ___Open Badge Factory___: cloud system for creating and issuing Open Badges https://openbadgefactory.com/
+* ___Peer 2 Peer University (P2PU)___: platform to support learning communities focused on peer interaction http://badges.p2pu.org/
+* ___Remix Learning___: customizable cloud based social learning network for primary and secondary education http://remixlearning.com/
+* ___Youtopia___: manage activities, goals and badges to encourage engagement and recognize achievement http://www.youtopia.com/info/
+
 <a name="issuer-api"></a>**Issuer API**
 
 The [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) is a resource provided within the [Mozilla Backpack](#mozilla-backpack). With the Issuer API, badge [issuers](#issuer) can push the badges they [award](#award) earners to the earner's Mozilla Backpack. The [earner](#earner) can then manage visibility of the badge, optionally making it available for public display.
