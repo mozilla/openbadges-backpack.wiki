@@ -177,7 +177,7 @@ You can see an overview of what BadgeKit does in the [tutorial](https://github.c
 
 ## Resources and Next Steps
 
-If you want to get started issuing badges straight away, head for the [Badge Lab tutorial](http://badgelab.herokuapp.com/) or [BadgeKit](https://github.com/mozilla/openbadges-badgekit/wiki)
+If you want to get started issuing badges straight away, head for the [Badge Lab tutorial](http://badgelab.herokuapp.com/), [BadgeKit](https://github.com/mozilla/openbadges-badgekit/wiki) or [give yourself a badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge).
 
 For additional support:
 * Post general questions in our [Community Google Group](http://bit.ly/OBIGeneral) and post technical questions in our [Dev Google Group](http://bit.ly/OBIDev). 
