@@ -109,6 +109,8 @@ All of the data for the badges is defined using **JSON** structures. To award a 
 
 Issuers decide what approach will best suit their community of badge earners - a range of tools are available to support whichever approach an issuer chooses to take. The [Open Badges Group](http://bit.ly/OBIGeneral) and [Open Badges Dev Group](http://bit.ly/OBIDev) also provide access to plenty of expertise and support.
 
+If you're interested in becoming an issuer, try [giving yourself a badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge).
+
 ## What is the OBI (Open Badge Infrastructure)?
 
 The OBI (Open Badge Infrastructure) is a set of software tools and specifications to support people and organizations who want to adopt badging. The OBI is the core underlying technical scaffolding for the badge ecosystem. 
