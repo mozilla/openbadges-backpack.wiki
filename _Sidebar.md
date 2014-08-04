@@ -7,6 +7,7 @@
 ## Issuing
 
 * [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
+* [New Issuers: Give Yourself a Badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge)
 * [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
 * [Using the Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
 * [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
