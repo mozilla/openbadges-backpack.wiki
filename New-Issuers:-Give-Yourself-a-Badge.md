@@ -90,7 +90,7 @@ __Notes:__
 * The `recipient` object outlines the earner who is being awarded the badge - __alter this to the email address you use for your Mozilla Backpack__. You can hash the email address for additional security, but in this case we will keep things simple. 
 * The `issuedOn` field is a timestamp. 
 * The `badge` field __should match the location you uploaded your badge class to__ so alter it now.
-* The `verify` object indicates the type of badge assertion, which can be _hosted_ or _signed_ - in this case it is `hosted` and __the value of the `url` field should be match the location you upload the assertion file to__ so alter it now and save the file with the same name (`rookie-badge-award.json` in the example).
+* The `verify` object indicates the type of badge assertion, which can be _hosted_ or _signed_ - in this case it is `hosted` and __the value of the `url` field should match the location you upload the assertion file to__ so alter it now and save the file with the same name (`rookie-badge-award.json` in the example).
 
 _In a real-world badge issuing application, you would likely be generating these data items programmatically._
 
