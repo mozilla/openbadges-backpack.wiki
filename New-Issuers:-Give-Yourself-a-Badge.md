@@ -58,6 +58,11 @@ As you saw in the badge class JSON, each badge is linked to information about th
 
 Alter the `name` value to whatever you want your name to be as a badge issuer - _this could be your name as an individual or the name of your organization/ department/ program_. Replace the `url` value with your website address - _this link to the issuer site is used to validate awarded badges for verification_. Save the file with the name listed in your _badge class_ `issuer` field (`badge-issuer.json`) in the example above.
 
+__Note:__ 
+Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
+* [Representing assertion objects inline](https://github.com/mozilla/openbadges-specification/issues/5)
+* [Extending the assertion structure](https://github.com/mozilla/openbadges-discussion/issues/20)
+
 ### Host the Badge
 
 Upload your badge class JSON file, image file and issuer JSON file to your server, __making sure the image and issuer JSON are stored at the locations you listed as URLs in the badge class `image` and `issuer` fields__.
