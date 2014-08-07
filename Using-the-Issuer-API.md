@@ -27,6 +27,11 @@ _You can pass more than one assertion at a time if you wish to push multiple bad
 
 **You can validate both hosted and signed assertions using the [Validator](http://validator.openbadges.org/).**
 
+__Note:__ 
+Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
+* [Representing assertion objects inline](https://github.com/mozilla/openbadges-specification/issues/5)
+* [Extending the assertion structure](https://github.com/mozilla/openbadges-discussion/issues/20)
+
 ## Include the Issuer API script
 
 To access the Issuer API, include a link to the script in your site or application:
