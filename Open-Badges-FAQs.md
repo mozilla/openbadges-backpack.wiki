@@ -99,7 +99,7 @@ For advice and support creating badges, join the [Open Badges Group](http://bit.
 
 ## What properties should a badge image have?
 
-The image for a badge should be a square **PNG** (or **SVG**). The file size should be a **maximum of 256kb**. When you create your badge image, it is recommended that you _**view it at a size of 50px square**_ to ensure that the content remains legible when scaled down. 
+The image for a badge should be a square **PNG** (or **SVG**). The file size should be a **maximum of 256kb** and should **not be smaller than 90px square**. When you create your badge image, it is recommended that you _**view it at a size of 50px square**_ to ensure that the content remains legible when scaled down. 
 
 ## How does someone issue a badge?
 
