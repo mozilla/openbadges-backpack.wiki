@@ -83,6 +83,11 @@ For more on assertions see:
 * [Assertion Specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md)
 * [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
 
+__Note:__ 
+Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
+* [Representing assertion objects inline](https://github.com/mozilla/openbadges-specification/issues/5)
+* [Extending the assertion structure](https://github.com/mozilla/openbadges-discussion/issues/20)
+
 ### Display
 
 Once an earner has achieved one or more badges, they may naturally want a way to display or communicate these achievements. This is where badge __displayers__ come in. Displayers are responsible for querying and verifying the information about an earner's badges (from the issuer) and presenting them within a digital context. Displayers can use the [Displayer API](https://github.com/mozilla/openbadges/blob/development/docs/apis/displayer_api.md) to query for an earner's badges by passing the earner email address, which is converted into a unique internal ID. Earners decide which of their badges are public, determining whether or not a displayer can show them.
