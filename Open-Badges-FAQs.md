@@ -56,6 +56,11 @@ A badge is a digital image and some metadata. The data can be _baked_ into the b
 
 The data for an awarded badge is described as a _badge assertion_ - see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated) for an introduction.
 
+__Note:__ 
+Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
+* [Representing assertion objects inline](https://github.com/mozilla/openbadges-specification/issues/5)
+* [Extending the assertion structure](https://github.com/mozilla/openbadges-discussion/issues/20)
+
 ## What does a badge issuer do?
 
 A badge issuer creates badges and awards them to earners. This may involve a range of complex tasks, such as assessment and comparing evidence against criteria - alternatively it may be lightweight, for example where a badge is issued for attending an event. Depending on the level of complexity, badge issuing can involve several people operating within a larger organization or could simply involve one individual.
