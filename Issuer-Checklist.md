@@ -10,7 +10,10 @@ When you're issuing Open Badges, there can be a lot to remember. Check out the l
     * [ ] __criteria__ - _url_
     * [ ] __issuer__ - _url_
  * _Optional fields_:
-    * [ ] alignment - _array, each item having `name` (text), `url` (url) and optional `description` (text)_
+    * [ ] alignment - _array_, each item having:
+      * [ ] __name__ - _text_
+      * [ ] __url__ - _url_
+      * [ ] description - _text_ (_optional_)
     * [ ] tags - _array of text items_
  * [ ] __Badge class hosted at a stable location__
  * [ ] Issuer JSON stored in a hosted file:
@@ -21,7 +24,9 @@ When you're issuing Open Badges, there can be a lot to remember. Check out the l
       * [ ] description - _text_
       * [ ] image - _url_
       * [ ] email - _text email address_
-      * [ ] revocationList - _url of JSON file, each item listing badge `uid` and `reason`_
+      * [ ] revocationList - _url of JSON file_, each item listing:
+        * [ ] __uid__
+        * [ ] __reason__
     * [ ] __location matches badge class `issuer` field__
 * [ ] Badge image created and hosted:
  * [ ] __a square PNG or SVG__
@@ -35,20 +40,25 @@ When you're issuing Open Badges, there can be a lot to remember. Check out the l
 * [ ] Badge assertion created and hosted
  * Required fields:
     * [ ] __uid__ - _unique identifier_
-    * [ ] __recipient__ - _object containing `identity` (hash or text), `type` ("email"), `hashed` (boolean) and optionally `salt` (text)_
-      * `identity` can be: 
-        * earner email address as text
-        * a hash of the earner email address
-        * a salted hash of the earner email address
+    * [ ] __recipient__ - object containing:
+      * [ ] __identity__ - _hash or text_, can be:
+         * earner email address as text
+         * a hash of the earner email address
+         * a salted hash of the earner email address
+      * [ ] __type__ - _"email"_
+      * [ ] __hashed__ - _boolean_
+      * [ ] salt - _text_ (_optional_)
     * [ ] __badge__ - _url of badge class_
-    * [ ] __verify__ - _object including `type` ("hosted" or "signed), `url` (assertion url for hosted, public key url for signed)_
+    * [ ] __verify__ - object including:
+      * [ ] __type__ - _"hosted" or "signed"_
+      * [ ] __url__ - _assertion url for hosted, public key url for signed_
     * [ ] __issuedOn__ - _datetime_
  * _Optional fields_:
     * [ ] image - _url_
     * [ ] evidence - _url_
     * [ ] expires - _datetime_
 * [ ] ___If signed___ - assertion signed using private key corresponding to public key in `verify.url` field
-* [ ] __Assertion hosted at stable url__
+* [ ] ___If hosted___ - assertion hosted at stable url
 * [ ] Badge assertion validated (_optional_): 
  * via web interface http://validator.openbadges.org/
  * or programmatically https://github.com/mozilla/openbadges-validator/
