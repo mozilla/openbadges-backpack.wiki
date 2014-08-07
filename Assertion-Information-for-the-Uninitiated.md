@@ -30,6 +30,7 @@ Some proposed changes to the assertion specification are currently under discuss
     * [Badge Class Example](#badge-class-example)
  * [Issuer Organization](#issuer-organization)
     * [Issuer Example](#issuer-example)
+* [Extensions](#extensions)
 * [Assertion Format](#assertion-format)
 * [Verification](#verification)
 
@@ -117,6 +118,8 @@ The badge assertion contains information regarding a specific badge that has bee
 | evidence | URL | URL of the work that the recipient did to earn the achievement. This can be a page that links out to other pages if linking directly to the work is infeasible. |
 | expires | DateTime | If the achievment has some notion of expiry, this indicates when a badge should no longer be considered valid. |
 
+__Note:__ While the current specification indicates that the _**badge class**_ should be represented in the assertion `badge` field as a URL, with the linked file including the badge class JSON, there is currently a proposal to represent the badge class as an inline object, rather than as a link: https://github.com/mozilla/openbadges-specification/issues/5
+
 #### Identity Object
 
 Being able to verify the identity of a badge earner is essential for the badge to represent a reliable measure of the earner achievement.
@@ -172,6 +175,8 @@ Property | Expected Type | Description
 **issuer** | URL | URL of the organization that issued the badge. Endpoint should be an [IssuerOrganization](#issuer-organization)
 alignment | Array of [AlignmentObjects](#alignment-object) | List of objects describing which educational standards this badge aligns to, if any.
 tags | Array of Text | List of tags that describe the type of achievement.
+
+__Note:__ As with the assertion `badge` field, while the current specification indicates that the `issuer` should be represented in the badge class as a URL, with the linked file including the issuer organization JSON, there is currently a proposal to represent the issuer as an inline object, rather than as a link: https://github.com/mozilla/openbadges-specification/issues/5
 
 #### Alignment Object
 
@@ -232,6 +237,10 @@ revocationList | URL |  URL of the Badge Revocation List. The endpoint should be
 ```
 
 _Badge assertions can include additional properties - see the [assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#additional-properties) for guidance._
+
+## Extensions
+
+The Open Badges spec allows issuers to use additional data items in their assertions. A proposal is currently under discussion regarding standardizing how issuers could go about implementing these extensions. The following thread outlines the key considerations: https://github.com/mozilla/openbadges-discussion/issues/20
 
 ## Assertion Format
 
