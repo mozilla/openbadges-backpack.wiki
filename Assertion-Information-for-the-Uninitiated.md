@@ -11,6 +11,11 @@ Assertions are relevant to issuers and displayers:
 * _If you're planning to issue badges, you will create (and serve) an assertion for each badge awarded to an earner._
 * _If you're planning to display badges, the assertion contains the data you will query, verify and output for each badge displayed from an earner's public collections._
 
+__Note:__ 
+Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
+* [Representing assertion objects inline](https://github.com/mozilla/openbadges-specification/issues/5)
+* [Extending the assertion structure](https://github.com/mozilla/openbadges-discussion/issues/20)
+
 ## Contents
 
 * [Assertion Structure](#assertion-structure)
