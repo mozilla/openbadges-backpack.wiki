@@ -39,7 +39,7 @@ Replace the domain names/ URLs in the `image`, `criteria` and `issuer` fields to
 
 ### Create the Badge Image
 
-Now let's design an image for the badge. __Your badge image should be a square PNG file with a maximum size of 256kb.__ When you're working on your badge design, it's recommended that you _**view the result at 50 x 50px**_, making sure the content remains legible at that size. The badge may end up being displayed in a variety of contexts - taking care over how it scales will help it to have a consistent appearance wherever people see it.
+Now let's design an image for the badge. __Your badge image should be a square PNG (or SVG) with minimum dimensions of 90px and a maximum file size of 256kb.__ When you're working on your badge design, it's recommended that you _**view the result at 50 x 50px**_, making sure the content remains legible at that size. The badge may end up being displayed in a variety of contexts - taking care over how it scales will help it to have a consistent appearance wherever people see it.
 
 You can use the [Chicago Summer of Learning Badge Studio](http://toolness.github.io/chicago-badge-studio/studio.html) to create a suitable image - design your badge, click _Export_ and save the image to your computer, giving it the same name as the entry in your badge class `image` field (`rookie-badge-issuer.png` in the example above).
 
