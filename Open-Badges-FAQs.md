@@ -97,6 +97,10 @@ Issuers can use a variety of tools to aid the process of designing and defining 
 
 For advice and support creating badges, join the [Open Badges Group](http://bit.ly/OBIGeneral) and/ or the [Open Badges Dev Group](http://bit.ly/OBIDev).
 
+## What properties should a badge image have?
+
+The image for a badge should be a square **PNG** (or **SVG**). The file size should be a **maximum of 256kb**. When you create your badge image, it is recommended that you _**view it at a size of 50px square**_ to ensure that the content remains legible when scaled down. 
+
 ## How does someone issue a badge?
 
 Badge issuers first create badges then make them available for earning, for example via a listing on a website. This process involves designing the badge image and creating the metadata for the badge. 
