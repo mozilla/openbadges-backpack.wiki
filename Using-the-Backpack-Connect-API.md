@@ -28,6 +28,11 @@ As with the standard Issuer API, your hosted assertions should be at stable URLs
 
 __You can validate your assertions (signed or hosted) at the [Validator](http://validator.openbadges.org/).__
 
+__Note:__ 
+Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
+* [Representing assertion objects inline](https://github.com/mozilla/openbadges-specification/issues/5)
+* [Extending the assertion structure](https://github.com/mozilla/openbadges-discussion/issues/20)
+
 ## Get user permission
 
 To use the Connect API, you first need to get the earner permission. Include the issuer script in your site or application code:
