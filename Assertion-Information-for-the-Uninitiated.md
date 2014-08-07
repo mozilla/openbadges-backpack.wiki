@@ -240,7 +240,7 @@ _Badge assertions can include additional properties - see the [assertion spec](h
 
 ## Extensions
 
-The Open Badges spec allows issuers to use additional data items in their assertions. A proposal is currently under discussion regarding standardizing how issuers could go about implementing these extensions. The following thread outlines the key considerations: https://github.com/mozilla/openbadges-discussion/issues/20
+The Open Badges spec allows issuers to use additional data items in their assertions. A proposal is currently under discussion regarding standardization of these extensions. The following thread outlines the key considerations: https://github.com/mozilla/openbadges-discussion/issues/20
 
 ## Assertion Format
 
