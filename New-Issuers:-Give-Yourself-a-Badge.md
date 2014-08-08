@@ -148,6 +148,7 @@ See the following links for next steps:
 * [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
 * [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
 * [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
+* [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist)
 * [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
 * [Using Backpack Connect](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
 * [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
