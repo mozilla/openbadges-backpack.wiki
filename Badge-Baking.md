@@ -10,7 +10,7 @@ For a detailed overview of the structures used in a baked badge, see the [Badge 
 
 Fortunately, the [PNG specification](http://www.libpng.org/pub/png/spec/1.0/PNG-Contents.html) isn't very complicated, and libraries exist in many languages to easily manipulate them, so you can bake a badge locally using a technology of your choice.
 
-The [openbadges-bakery](https://github.com/mozilla/openbadges-bakery) tool is a node module for baking badges, which you can use in your own applications - _the Backpack `baker` API uses this_.
+The [openbadges-bakery](https://github.com/mozilla/openbadges-bakery) tool is a node module for baking badges, which you can use in your own applications.
 
 ## Using the Baking Service REST API
 
@@ -30,3 +30,12 @@ http://backpack.openbadges.org/baker?assertion=http://yoursite.com/badge-asserti
  * You may wish to [validate](http://validator.openbadges.org/) your assertions before attempting to bake them with the API.
 * If the assertion is well-formed, the baker will then carry out a `GET` request on the badge image URL.
 * Each `GET` request will be preceded by a `HEAD` request to ensure existence and reasonable response size.
+
+## Baking Options
+
+Historically, the baking tools have used a few different approaches you may need to bear in mind when handling baked badges. Baked badges may have the assertion URL or the assertion JSON embedded into them. Additionally, the assertion `badge` and badge class `issuer` fields, under the current specification, will have the URLs for separately hosted JSON files. However, a proposal is currently under discussion to allow inclusion of these as JSON objects rather than separate files.
+
+See these threads for more info on developments in the baking process:
+
+* https://github.com/mozilla/openbadges-specification/issues/5
+* https://github.com/mozilla/openbadges/issues/1029
