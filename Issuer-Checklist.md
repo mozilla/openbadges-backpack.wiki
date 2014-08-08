@@ -2,66 +2,51 @@ When you're issuing Open Badges, there can be a lot to remember. Check out the l
 
 ## Creating A Badge
 
-* [ ] Badge class JSON created and hosted:
- * Required fields:
-    * [ ] __name__ - _text_
-    * [ ] __description__ - _text_
-    * [ ] __image__ - _url_
-    * [ ] __criteria__ - _url_
-    * [ ] __issuer__ - _url_
- * _Optional fields_:
-    * [ ] alignment - _array_, each item having:
-      * [ ] __name__ - _text_
-      * [ ] __url__ - _url_
-      * [ ] description - _text_ (_optional_)
-    * [ ] tags - _array of text items_
- * [ ] __Badge class hosted at a stable location__
- * [ ] Issuer JSON stored in a hosted file:
-    * Required fields: 
-      * [ ] __name__ - _text_
-      * [ ] __url__ - _url_
-    * _Optional fields_:
-      * [ ] description - _text_
-      * [ ] image - _url_
-      * [ ] email - _text email address_
-      * [ ] revocationList - _url of JSON file_, each item listing:
-        * [ ] __uid__
-        * [ ] __reason__
-    * [ ] __location matches badge class `issuer` field__
-* [ ] Badge image created and hosted:
- * [ ] __a square PNG or SVG__
- * [ ] __dimensions 90px minimum__
- * [ ] __file size 256kb maximum__
- * [ ] __content renders legibly at 50px__
- * [ ] __location matches badge class JSON `image` field__
+| Required | Task | Details |
+|:--:|:---|:---|
+| &#10004; | **Badge class JSON hosted at stable location** | |
+| &#10004; | `name` field included in badge class | _text_ |
+| &#10004; | `description` field &#8243;&#8243; | _text_ |
+| &#10004; | `image` field &#8243;&#8243; | _url_ |
+| &#10004; | `criteria` field &#8243;&#8243; | _url_ |
+| &#10004; | `issuer` field &#8243;&#8243; | _url_ |
+| | `alignment` field &#8243;&#8243; | _array_ `[{` `name`, `url` and _optional_ `description` `},...]` |
+| | `tags` field &#8243;&#8243; | _array_ of _text_ values |
+| &#10004; | **Issuer organization JSON hosted at stable location** | |
+| &#10004; | `name` field included in issuer organization JSON | _text_ |
+| &#10004; | `url` field &#8243;&#8243; | _url_ |
+| | `description` field &#8243;&#8243; | _text_ |
+| | `image` field &#8243;&#8243; | _url_ |
+| | `email` field &#8243;&#8243; | _text_ |
+| | `revocationList` field &#8243;&#8243; | _url_ of JSON file: `{uid:reason,...}` |
+| &#10004; | Issuer JSON file location matches badge class `issuer` field | |
+| &#10004; | **Badge image created and hosted at stable location** | |
+| &#10004; | Badge image is square PNG or SVG | |
+| &#10004; | Badge image dimensions are 90px minimum | _- content renders legibly at 50px_ |
+| &#10004; | Badge image file size is 256kb maximum | |
+| &#10004; | Badge image location matches badge class `image` field | |
 
 ## Awarding A Badge
 
-* [ ] Badge assertion created and hosted
- * Required fields:
-    * [ ] __uid__ - _unique identifier_
-    * [ ] __recipient__ - object containing:
-      * [ ] __identity__ - _hash or text_, can be:
-         * earner email address as text
-         * a hash of the earner email address
-         * a salted hash of the earner email address
-      * [ ] __type__ - _"email"_
-      * [ ] __hashed__ - _boolean_
-      * [ ] salt - _text_ (_optional_)
-    * [ ] __badge__ - _url of badge class_
-    * [ ] __verify__ - object including:
-      * [ ] __type__ - _"hosted" or "signed"_
-      * [ ] __url__ - _assertion url for hosted, public key url for signed_
-    * [ ] __issuedOn__ - _datetime_
- * _Optional fields_:
-    * [ ] image - _url_
-    * [ ] evidence - _url_
-    * [ ] expires - _datetime_
-* [ ] ___If signed___ - assertion signed using private key corresponding to public key in `verify.url` field
-* [ ] ___If hosted___ - assertion hosted at stable url
-* [ ] Badge assertion validated (_optional_): 
- * via web interface http://validator.openbadges.org/
- * or programmatically https://github.com/mozilla/openbadges-validator/
-* [ ] Badge baked (_optional_):
- * https://github.com/mozilla/openbadges/wiki/Badge-Baking
-* [ ] Earner given opportunity to push badge to a backpack (_optional_)
+| Required | Task | Details |
+|:--:|:---|:---|
+| &#10004; | __Badge assertion created and hosted/ signed__ | |
+| &#10004; | `uid` field included in assertion | _unique identifier_ |
+| &#10004; | `recipient` field &#8243;&#8243; | _object_: <br/> &nbsp; - `identity` _hash or text_ <br/> &nbsp; - `type` "email" <br/> &nbsp; - `hashed` _boolean_ <br/> &nbsp; - `salt` _text_ (optional) |
+| &#10004; | `badge` field &#8243;&#8243; | _url_ of badge class |
+| &#10004; | `verify` field &#8243;&#8243; | _object_: <br/> &nbsp; - `type` "hosted" _or_ "signed" <br/> &nbsp; - `url` _assertion or public key url_ |
+| &#10004; | `issuedOn` field &#8243;&#8243; | _datetime_ |
+| | `image` field &#8243;&#8243; | _url_ |
+| | `evidence` field &#8243;&#8243; | _url_ |
+| | `expires` field &#8243;&#8243; | _datetime_ |
+| ___if signed___ | Assertion signed using private key | - corresponding to public key hosted at location in `verify.url` field |
+| ___If hosted___ | Assertion hosted at stable url | |
+| | Badge assertion validated | - via web interface http://validator.openbadges.org/ <br/> - or programmatically https://github.com/mozilla/openbadges-validator/ |
+| | Badge baked | - via a baking service https://github.com/mozilla/openbadges/wiki/Badge-Baking |
+| | Earner given opportunity to push badge to a backpack |  _e.g. to Mozilla Backpack_ via [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) |
+
+If you're just getting started as an issuer, see these resources:
+
+* [New Issuers: Give Yourself a Badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge)
+* [Issuer Onboarding](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
+* [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
