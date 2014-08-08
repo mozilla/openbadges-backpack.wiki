@@ -45,7 +45,9 @@ When you're issuing Open Badges, there can be a lot to remember. Check out the l
 | | Badge baked | - via a baking service https://github.com/mozilla/openbadges/wiki/Badge-Baking |
 | | Earner given opportunity to push badge to a backpack |  _e.g. to Mozilla Backpack_ via [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) |
 
-If you're just getting started as an issuer, see these resources:
+Badge issuing can involve lots of other tasks depending on your project, for example, you may be using assessment, claim codes or software tools to automate parts of the process. The checklists above outline the basic issuing requirements to comply with the OBI.
+
+If you're just getting started as an issuer, see these resources as well:
 
 * [New Issuers: Give Yourself a Badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge)
 * [Issuer Onboarding](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
