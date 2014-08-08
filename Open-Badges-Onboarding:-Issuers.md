@@ -125,6 +125,8 @@ When a badge is awarded to an earner:
 
 Before serving an assertion, issuers can use the [Validator](http://validator.openbadges.org/) to check that the structure is correctly formed - the tool works for both signed and hosted assertions.
 
+See also the [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist).
+
 ## Creating Badges
 
 The process of creating a badge will depend on the nature of the badge and on your own organization. How you make badges available to earners and decide whether to award them should also be tailored to your own community.
