@@ -256,4 +256,4 @@ Badge assertions can be verified both by checking for structural validity and us
 
 See the [assertion spec](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md#badge-verification) for a step-by-step guide to verifying awarded badges.
 
-For more on what's involved in being an issuer, see [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
+For more on what's involved in being an issuer, see [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers) and the [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist).
