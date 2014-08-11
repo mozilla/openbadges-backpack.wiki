@@ -51,7 +51,7 @@ Before we move on, let's make sure we have a clear understanding of a few key co
 
 An Open Badge is a digital representation of a skill or achievement. Each badge awarded to an earner comprises a digital image file and some metadata. The metadata describes what the badge represents, the identity of the earner and the issuing organization. The metadata conforms to the structure defined within the Open Badges specifications, which you can see on GitHub: https://github.com/mozilla/openbadges-specification
 
-The specifications help to define the standards that dictate Open Badges' creation and use. A range of technology projects support them - _developed by Mozilla and a network of partner organizations including those in the [Badge Alliance](http://badgealliance.org/)_.
+The specifications help to define the standards that guide Open Badges' creation and use. A range of technology projects also support badging - _developed by Mozilla and a network of partner organizations including those in the [Badge Alliance](http://badgealliance.org)_.
 
 ### Assertions
 
@@ -69,7 +69,7 @@ The **badge assertion** describes the specific instance of the badge awarded to 
 
 The badge metadata can be embedded into the badge image file - this is referred to as a **baked** badge.
 
-Assertions can be **hosted** (_stored as hosted files_) or **signed** (_a JSON Web Signature_).
+Assertions can be **hosted** (_stored as hosted files_) or **signed** (_JSON Web Signatures_).
 
 To display badges, you need some familiarity with badge assertion structure - see these pages for more:
 
