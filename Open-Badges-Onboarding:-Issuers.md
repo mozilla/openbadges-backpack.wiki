@@ -2,7 +2,7 @@ In the world of Open Badges, an issuer is an individual or organization who crea
 
 ## Contents
 
-* [Stakeholders and Participants](#stakeholders-and-participants)
+* [Who's Involved](#whos-involved)
 * [What does an Issuer do?](#what-does-an-issuer-do)
 * [Open Badge Infrastructure](#open-badge-infrastructure)
 * [Concepts](#concepts)
@@ -17,7 +17,7 @@ In the world of Open Badges, an issuer is an individual or organization who crea
 * [BadgeKit](#badgekit)
 * [Resources and Next Steps](#resources-and-next-steps)
 
-## Stakeholders and Participants
+## Who's Involved?
 
 Open Badges projects and applications can involve a range of individuals and organizations. The key participants are:
 
@@ -32,8 +32,8 @@ Issuers create, publish and award the badges to earners. Displayers present an e
 
 An issuer is a person or organization who awards badges to earners. The issuer is responsible for:
 
-* creating and defining the badges;
-* deciding who to issue them to;
+* creating and defining the badges
+* deciding who to issue them to
 * hosting the data for the badges they award.
 
 As an issuer, you can award badges to your community of earners in a variety of ways:
@@ -49,7 +49,7 @@ The issuer role can therefore involve a series of tasks - _each of which is supp
 
 ## Open Badge Infrastructure
 
-The Open Badge Infrastructure (OBI) is a range of specifications, technologies and tools which support the badging ecosystem. It includes APIs and software to aid the process of adopting Open Badges within your own environment. There are many Open Badges projects on GitHub - of particular relevance to issuers is the [Mozilla Backpack repo](https://github.com/mozilla/openbadges); it includes a range of issuing resources, such the Issuer API, which allows earners to push badges they earned from you to their Mozilla Backpack.
+The Open Badge Infrastructure (OBI) is a range of specifications, technologies and tools which support the badging ecosystem. It includes APIs and software to aid the process of adopting Open Badges within your own environment. There are many Open Badges projects on GitHub - of particular relevance to issuers is the [Mozilla Backpack repo](https://github.com/mozilla/openbadges); it includes a selection of issuing resources, such the Issuer API, which allows earners to push badges they earned from you to their Mozilla Backpack.
 
 ## Concepts
 
@@ -59,7 +59,7 @@ Before we move on, let's make sure we have a clear understanding of a few key co
 
 An Open Badge is a digital representation of a skill or achievement. Each badge awarded to an earner comprises a digital image file and some metadata. The metadata describes what the badge represents, the identity of the earner and the issuing organization. The metadata conforms to the structure defined within the Open Badges specifications, which you can see on GitHub: https://github.com/mozilla/openbadges-specification
 
-The specifications help to define the standards that dictate Open Badges' creation and use. A range of technology projects support them - _developed by Mozilla and a network of partner organizations including those in the [Badge Alliance](http://badgealliance.org)_.
+The specifications help to define the standards that guide Open Badges' creation and use. A range of technology projects also support badging - _developed by Mozilla and a network of partner organizations including those in the [Badge Alliance](http://badgealliance.org)_.
 
 ### Assertions
 
@@ -77,7 +77,7 @@ The __badge assertion__ describes the specific instance of the badge awarded to 
 
 The badge metadata can be embedded into the badge image file - this is referred to as a __baked__ badge.
 
-Assertions can be __hosted__ (_stored as hosted files_) or __signed__ (_a JSON Web Signature_).
+Assertions can be __hosted__ (_stored as hosted files_) or __signed__ (_JSON Web Signatures_).
 
 For more on assertions see:
 * [Assertion Specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md)
@@ -90,11 +90,11 @@ Some proposed changes to the assertion specification are currently under discuss
 
 ### Display
 
-Once an earner has achieved one or more badges, they may naturally want a way to display or communicate these achievements. This is where badge __displayers__ come in. Displayers are responsible for querying and verifying the information about an earner's badges (from the issuer) and presenting them within a digital context. Displayers can use the [Displayer API](https://github.com/mozilla/openbadges/blob/development/docs/apis/displayer_api.md) to query for an earner's badges by passing the earner email address, which is converted into a unique internal ID. Earners decide which of their badges are public, determining whether or not a displayer can show them.
+Once an earner has achieved one or more badges, they may naturally want a way to display or communicate these achievements. This is where badge __displayers__ come in. Displayers are responsible for querying and verifying the information about an earner's badges (from the issuer) and presenting them within a digital context. 
 
-Issuers need to include the assertion information for a badge in a way that allows displayers to carry this task out. The OBI tools are designed to give earners total control over where their badges are displayed.
+Displayers can use the [Displayer API](https://github.com/mozilla/openbadges/blob/development/docs/apis/displayer_api.md) to query the [Mozilla hosted Backpack](https://backpack.openbadges.org) for an earner's badges, by passing the earner email address, which is converted into a unique internal ID. Earners decide which of their backpack badges are public, determining whether or not a displayer can show them.
 
-One way for earners to display their badges is within the [Mozilla hosted Backpack](https://backpack.openbadges.org) - you can see the code on GitHub: https://github.com/mozilla/openbadges
+Issuers need to include the assertion information for a badge in a way that allows displayers to carry this task out, for example via verification data. The OBI tools are designed to give earners total control over where their badges are displayed.
 
 A new federated Backpack is also under development: https://github.com/mozilla/badgekit-backpack/
 
@@ -108,22 +108,25 @@ As an issuer, you can design a badge issuing flow to suit your own organization 
 * issuer makes the badge available for earner applications via a website
 * earners apply for the badge, attaching evidence in support of their applications
 * issuers review earner applications against criteria, making awarding decisions
-* badge is issued to earner, at which point the issuer creates a badge assertion for the earner (optionally baking the assertion into the badge)
-* earner is offered the opportunity to push their new badge to a Backpack (where they can e.g. manage collections of badges they have made publicly discoverable)
+* a badge is issued to an earner, at which point the issuer creates a badge assertion for the earner (optionally baking the assertion into the badge image)
+* earner is offered the opportunity to push their new badge to a Backpack (where they can manage collections of badges they have made publicly discoverable)
 
-When a badge is awarded to an earner:
+When a badge is awarded to an earner, these typical steps may be carried out:
 
-* Issuer creates and hosts a badge assertion at stable URLs 
- * _3 JSON files/ optionally a JSON Web Signature describing the badge award_
+* Issuer creates and hosts a badge assertion 
+ * _3 hosted JSON files OR a JSON Web Signature describing the badge award_
  * _Metadata should not change after the badge is awarded_
- * _Includes the earner identity info and link to badge class_
-   * _Badge class describes what the badge represents and links to issuer organization_
-     * _Issuer organization describes who issued the badge_
-* Displayers query the badge assertion info (_optionally extracting the data from a baked badge_)
+ * _Includes the earner identity info_
+ * _Assertion includes badge class, either as a URL or an inline object_
+   * _Badge class describes what the badge represents and includes issuer organization_
+     * _Issuer organization describes who issued the badge (can be a URL or inline object)_
+* Issuer offers to push the earner's badge to their Mozilla Backpack
+ * _here the earner can decide whether to make the badge part of a public collection_
+* Displayers query the earner's Mozilla Backpack (or another resource) for badge assertion info
  * _Displayers can only query for badges the earner has chosen to make public_
  * _Identity can be verified, as can signatures where appropriate._
 
-Before serving an assertion, issuers can use the [Validator](http://validator.openbadges.org/) to check that the structure is correctly formed - the tool works for both signed and hosted assertions.
+Before serving or displaying an assertion, issuers and displayers can use the [Validator](http://validator.openbadges.org/) to check that the structure is correctly formed - the tool works for both signed and hosted assertions.
 
 See also the [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist).
 
@@ -131,9 +134,11 @@ See also the [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issue
 
 The process of creating a badge will depend on the nature of the badge and on your own organization. How you make badges available to earners and decide whether to award them should also be tailored to your own community.
 
+You may benefit from one of the [available issuing platforms](http://wiki.badgealliance.org/index.php/Badge_Issuing_Platforms) or [BadgeKit](https://github.com/mozilla/openbadges-badgekit/wiki/BadgeKit-Self-Hosting-Guide).
+
 ## Creating Assertions
 
-Issuing a badge essentially means serving an image plus the three parts of the assertion from your server. Depending on the nature of your badge, this may involve relatively complex and lengthy JSON structures. You may also wish to __bake__ your badges - embedding the metadata into the image file, which potentially allows the badge to be used outside of the OBI. If you plan on using the Issuer API to give earners the ability to push their badges to the Mozilla Backpack, your assertions do not need to be baked.
+Issuing a badge essentially means serving an image plus the three parts of the assertion from your server. Depending on the nature of your badge, this may involve relatively complex and lengthy JSON structures. You may also wish to __bake__ your badges - embedding the metadata into the image file, which potentially allows the badge to be used outside of the OBI. _If you plan on using the Issuer API to give earners the ability to push their badges to the Mozilla Backpack, your assertions do not need to be baked as it bakes them for you._
 
 The Badge Lab tutorial walks you through the process of creating a badge assertion, including the image file and the three sets of JSON data: https://badgelab.herokuapp.com/
 
@@ -148,7 +153,6 @@ To act as an issuer, you need:
 * a Web server you can serve your assertions from at stable URLs
 * the ability to make a POST request and read a JSON response
 * earner email addresses (_each assertion describes a badge issued to an email address_)
-* correctly structured assertions hosted on your server
 
 Additionally, for signed assertions, you need to:
 
@@ -159,8 +163,8 @@ _The Mozilla Backpack APIs for issuers use JavaScript._
 
 Issuers should consider the following guidelines on badge images:
 
-* Images should be PNGs.
-* Images should be square and not exceed 256kb. They should have dimensions not smaller that 90 x 90.
+* Images should be PNGs (or SVGs).
+* Images should be square and not exceed 256kb. They should have dimensions not smaller that 90 x 90px. _You are advised to view your badge images at 50px to ensure that the content remains legible when scaled._
 * Images are linked to in assertions via URL to the image on the issuer server, stored within the metadata.
 * For the Mozilla Backpack, image will be cached in at least two sizes.
 * When a Mozilla Backpack badge is displayed, it will be loaded from the Mozilla cache to avoid extra burden on the issuer servers. This also helps if the issuer is not available or the link is broken.
@@ -170,13 +174,17 @@ Issuers should consider the following guidelines on badge images:
 
 Although as an issuer you may not be displaying earned badges, you will still need to include information for displayers in your badge assertions. This is so that displayers can verify the information regarding the badges you have awarded - displayers are expected to __only__ display badges they have verified as belonging to the earner, using the data included in the assertion.
 
-One of the key features making Open Badges valuable as a method of representing achievements is the ability to verify that a user did indeed earn a particular badge. Badges can also have expiry dates built into them, after which an awarded badge can be considered invalid.
+One of the key features making Open Badges valuable, as a method of representing achievements, is the ability to verify that a user did indeed earn a particular badge. Badges can also have expiry dates built into them, after which an awarded badge can be considered invalid.
 
-The `identity` section of a badge assertion includes a hash of the earner email address. A displayer can compare this value to the hashed email of the earner claiming the badge to establish authenticity. This facilitates verification, while preventing the need to store the earner email explicitly within the badge assertion. For signed assertions, the displayer can also use the public key to check for verification. Issuers can also revoke badges, in which case a revocation list is created including the UIDs for revoked badges - displayers can check this list in case a displayed badge has been revoked - see [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges).
+The `identity` section of a badge assertion includes the earner email address, a hash of the earner email address or a salted hash of the earner email address. A displayer can compare this value to the (hashed) email of the earner claiming the badge to establish authenticity. This facilitates verification, while preventing the need to store the earner email explicitly within the badge assertion. 
+
+For signed assertions, the displayer can also use the public key to carry out a verification check. Issuers can also revoke badges, in which case a revocation list is created, including the UIDs for revoked badges - displayers can check this list in case a badge has been revoked - see [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges).
 
 ## BadgeKit
 
-If you plan on issuing multiple badges within your organization, you may benefit from BadgeKit. BadgeKit is an API and Web app issuers can use to automate several parts of the badge issuing process. The API manages the data for published and earned badges, as well as applications and reviews. The Web app aids the badge creation and assessment process. If you host both the API and an instance of the Web app, you can focus on plugging your own earner-facing site into these resources. The only parts of the badging process not handled by BadgeKit relate to earner interaction, so that issuers can design this to suit their own communities.
+If you plan on issuing multiple badges within your organization, you may benefit from BadgeKit. BadgeKit is an API and Web app issuers can use to automate several parts of the badge issuing process. The API manages the data for published and earned badges, as well as applications and reviews. The Web app aids the badge creation and assessment process. 
+
+If you host both the API and an instance of the Web app, you can focus on plugging your own earner-facing site into these resources. The only parts of the badging process not handled by BadgeKit relate to earner interaction, so that issuers can design this to suit their own communities.
 
 The BadgeKit tools are built in node.js - see the [installation guide](https://github.com/mozilla/openbadges-badgekit/wiki/BadgeKit-Self-Hosting-Guide)
 
