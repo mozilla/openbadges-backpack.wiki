@@ -1,6 +1,6 @@
 Open Badges displayers present earner badges within digital contexts such as applications, websites and widgets. If you want to get started as a badge displayer, this document will introduce you to the key concepts and technologies involved.
 
-* [Stakeholders and Participants](#stakeholders-and-participants)
+* [Who's Involved](#whos-involved)
 * [What does a Displayer do?](#what-does-a-displayer-do)
 * [Open Badge Infrastructure](#open-badge-infrastructure)
 * [Concepts](#concepts)
@@ -13,7 +13,7 @@ Open Badges displayers present earner badges within digital contexts such as app
 * [Requirements](#requirements)
 * [Resources and Next Steps](#resources-and-next-steps)
 
-## Stakeholders and Participants
+## Who's Involved?
 
 Open Badges projects and applications can involve a range of individuals and organizations. The key participants are:
 
