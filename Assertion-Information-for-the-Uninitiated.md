@@ -57,6 +57,10 @@ Let's look at the detail of badge assertion structure.
 
 Three separate files define a functional assertion. They represent: __the badge assertion__; __the badge itself__; __the issuer__.
 
+| Badge Assertion &rarr; Badge Class &rarr; Issuer Organization |
+|:--:|
+| who earned what badge &rarr; what the badge represents &rarr; who awarded the badge |
+
 The badge assertion includes a link to the badge information, which in turn includes a link to the issuer information. Since issuing organizations and individual badges often repeat, this allows for reuse of the badge and issuer data.
 
 The content of the assertion files is JSON-formatted, and the structure includes fields, objects and arrays. Assertions can be either [__signed__ or __hosted__](#assertion-format) as we'll see below.
