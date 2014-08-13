@@ -30,6 +30,8 @@ If you're new to SVGs, you can pick up the basics really quickly as long as you 
 </svg>
 ```
 
+When included in a Web page, this would occupy whatever space its containing element was given.
+
 This is what the result looks like scaled to 100 x 100px:
 
 ![daft-svg](https://cloud.githubusercontent.com/assets/6666370/3911443/3439f8d8-2321-11e4-9ed1-6dec9ea7ba57.png)
