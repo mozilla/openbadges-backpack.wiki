@@ -1,15 +1,18 @@
 As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badges offer a range of potential advantages to issuers - for example:
 
-* You can _**generate SVG badge images dynamically**_ within your site or application code.
-* You can _generate **baked** SVG badges dynamically_ when you award badges to earners.
-* Your SVG image **files** will naturally be _**small in size**_ and will **scale** up and down _**with no loss of quality**_.
-* You can easily **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ code 
- * _without relying on tools_ such as the Mozilla Backpack `baker` or the Open Badges Bakery.
-* You can use SVG structures to build **templates** you can **_adapt_** to suit different badges
- * within markup (using a text editor or in code) and without requiring graphic design tools or image manipulation code.
-* Your SVG badge images can be presented with _animated_ and/or _interactive_ content
- * courtesy of HTML5, CSS3 and JavaScript coding, all of which runs in the browser.
-* Your baked SVG badges will be more readily parsed by displayer implementations as the _extraction process_ is _less labor-intensive_ than with baked PNGs.
+* ability to **generate SVG badge images dynamically**
+ * within your site or application code
+* ability to **generate _baked_ SVG badges dynamically** 
+ * when you award badges to earners
+* typically **small file sizes** for your badge images
+* badge images will **scale** up and down _**with no loss of quality**_
+* ability to **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ code 
+ * _without relying on tools_ such as the Mozilla Backpack `baker` or the Open Badges Bakery
+* ability to use SVG structures to build **templates** you can **_adapt_** to suit different badges
+ * within markup (using a text editor or in code) and without requiring graphic design tools or image manipulation code
+* potential for your SVG badge images to be presented with _animated_ and/or _interactive_ content
+ * courtesy of HTML5, CSS3 and JavaScript coding, all of which runs in the browser
+* baked SVG badges will be more readily parsed by displayer implementations as the _extraction process_ is _less labor-intensive_ than with baked PNGs
 
 ## SVG Basics
 
