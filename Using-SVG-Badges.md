@@ -1,4 +1,4 @@
-As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badges offer a range of potential advantages to issuers - for example:
+As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badges offer a range of potential advantages to issuers:
 
 * **generate SVG badge images dynamically**
  * within your site or application code
@@ -17,7 +17,7 @@ As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badge
 
 ## SVG Basics
 
-If you're new to SVGs, you can pick up the basics really quickly as long as you have experience of using a markup language such as HTML or XML. SVGs are XML-structured, so you can define the shapes and visual appearance of your badge image all using tags. Check out the following simple example:
+If you're new to SVGs, you can pick up the basics really quickly as long as you have experience of using a markup language such as HTML or XML. SVGs are XML-structured, so you can define the shapes and visual appearance of your badge image using tags. Check out the following simple example:
 
 ```xml
 <svg version="1.1"
@@ -44,9 +44,11 @@ SVGs can include complex shapes, paths, gradients, text and more - they can also
 
 ### Generating SVGs Dynamically
 
-As you can see from the code, you could write SVGs out dynamically from your application or site scripts, defining templates using tag structures as outlines, tweaking the content to suit each badge.
+As you can see from the example above, you could write SVGs out dynamically from your application or site code, defining templates using tag structures as outlines, tweaking the content to suit each badge.
 
-You could even create a basic Web interface for building badge images using SVG templates. When an SVG is presented inline within an HTML page, your JavaScript code can interact with it as it would any other page element - __including the SVG content__. As you can imagine, you could therefore create a set of controls to let people manipulate the elements in an SVG, presenting the results within the same page in real-time and allowing the user to access the resulting SVG markup code for the badge image.
+You could even create a basic Web interface for building badge images using SVG templates. When an SVG is presented inline within an HTML page, your JavaScript code can interact with it as it would any other page element - __including the SVG content__, i.e. the shapes inside it. 
+
+You could therefore create a set of controls to let people manipulate the elements in an SVG, presenting the results within the same page, updating in real-time. When the user is finished editing, your page could either write the SVG for the badge image to a file or into the page.
 
 Let's look at a simple example of implementing this so that you can see how achievable it is with a minimal amount of code. The final result looks like this:
 
@@ -87,7 +89,7 @@ Diamond <input type="radio" name="icon" value="diamond" onchange="setIcon()"/><b
 </div>
 ```
 
-The interface is very basic, but you could enhance it in any way you choose. After this `div` let's include a section for the SVG, with some elements included to begin with:
+The interface is very basic, but you could enhance it in any way you choose. After this `div` let's include a section for the SVG, with some elements - which will display initially but which the user can configure using the controls:
 
 ```html
 <div id="badge">
@@ -130,9 +132,9 @@ The interface is very basic, but you could enhance it in any way you choose. Aft
 </svg>
 ```
 
-Don't worry if the SVG content includes elements you haven't seen before, there is nothing complex in there. It includes a series of gradient definitions, then a series of shapes using those gradients as fills. As you will also notice, the badge shape itself is repeated a few times - this is so that we can apply a shadow, a shine and an outline layered on top of the other elements. Notice also that the shapes have ID attributes - we will use these to refer to them in JavaScript.
+Don't worry if the SVG content includes elements you haven't seen before - there is nothing complex in there. It includes a series of gradient definitions, then a series of shapes (some using those gradients as fills). As you will also notice, the badge shape itself is repeated a few times - this is so that we can apply a shadow, a shine and an outline layered on top of the other elements. Notice also that the shapes have ID attributes - we will use these to refer to them in JavaScript.
 
-Your own SVGs may be **much more** or **much less** complex than this!
+Your own SVGs may be **much more** or **much less** complex than this! The example is intentionally not too simple so that you can see how easily client-side code interacts with it regardless.
 
 For reference, the CSS code for the example image above is as follows:
 
@@ -186,7 +188,7 @@ function createBadge(){
 }
 ```
 
-The markup inside the containing element represents the SVG image - your site or application could __write this out to a file and use it for a badge by including it in the badge class JSON__. _To achieve this, you could send the content to a server side script - the detail will depend on the technologies you are using._
+The markup inside the containing element represents the SVG image - your site or application could __write this out to a file__ then _**use it for a badge by including it in the badge class JSON**_. _To achieve this, you could send the content to a server side script - the detail will depend on the technologies you are using._
 
 In this example we manipulated the content of the SVG by setting the attributes of existing elements inside the markup for the graphic - you could also use JavaScript to create new elements and alter the SVG in any way you like.
 
@@ -194,7 +196,7 @@ You can see a demo of the example here: http://suesmith.github.io/svg-badger.htm
 
 ## Baking SVGs
 
-If you do use SVGs as your badge images, you can create baked badges when you award them to earners as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (although they do handle SVGs).
+If you do use SVGs as your badge images, you can create baked badges when you award them to earners, as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (although they do handle SVGs).
 
 With a minimal amount of code, you can bake the data for an issued badge (whether the assertion is signed or hosted) into your SVGs within your own application or site code. This is because the process of baking an SVG badge simply involves including additional markup in the SVG file - so there's no need to rely on external libraries or tools.
 
