@@ -102,39 +102,25 @@ The interface is very basic, but you could enhance it in any way you choose. Aft
 	<defs>
 	<linearGradient id="badgeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
 		<stop offset="0%" style="stop-color:#660099; stop-opacity:1" />
-		<stop offset="20%" style="stop-color:#1220ba; stop-opacity:1" />
-		<stop offset="50%" style="stop-color:#00a67e; stop-opacity:1" />		
-		<stop offset="80%" style="stop-color:#1220ba; stop-opacity:1" />
+		<stop offset="50%" style="stop-color:#00a67e; stop-opacity:1" />
 		<stop offset="100%" style="stop-color:#660099; stop-opacity:1" />
 	</linearGradient>
-	<filter id="badgeShadow" x="0" y="0" width="200%" height="200%">
-		<feOffset result="offOut" in="SourceAlpha" dx="2" dy="2" />
-		<feGaussianBlur result="blurOut" in="offOut" stdDeviation="1" />
-	</filter>
 	<radialGradient id="starGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
 		<stop offset="0%" style="stop-color:#ffff00;" />
 		<stop offset="100%" style="stop-color:#ffaa00;" />
 	</radialGradient>
-	<linearGradient id="shineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-		<stop offset="0%" style="stop-color:#ffffff; stop-opacity:0" />
-		<stop offset="20%" style="stop-color:#ffffff; stop-opacity:0.5" />
-		<stop offset="50%" style="stop-color:#ffffff; stop-opacity:0.1" />	
-		<stop offset="100%" style="stop-color:#ffffff; stop-opacity:0" />	
-	</linearGradient>
 	</defs>
 
-	<polygon id="shadow" points="10 10 10 75 50 95 90 75 90 10" fill="#000000" filter="url(#badgeShadow)"/>
 	<polygon id="shape" points="10 10 10 75 50 95 90 75 90 10" fill="url(#badgeGradient)" />
 	<path id="icon" fill="url(#starGradient)" d="M50 30 L 55 45 L 70 45 L 58 54 L 62 70 L 50 60 L 38 70 L 42 54 L 30 45 L 45 45 z"/>
-	<polygon id="shine" points="10 10 10 75 50 95 90 75 90 10" fill="url(#shineGradient)"/>
-	<polygon id="stroke" points="10 10 10 75 50 95 90 75 90 10" fill="#000000" fill-opacity="0" stroke="#c40098" stroke-linejoin="round"/>
 
 </svg>
+</div>
 ```
 
-Don't worry if the SVG content includes elements you haven't seen before - there is nothing complex in there. It includes a series of gradient definitions, then a series of shapes (some using those gradients as fills). As you will also notice, the badge shape itself is repeated a few times - this is so that we can apply a shadow, a shine and an outline layered on top of the other elements. Notice also that the shapes have ID attributes - we will use these to refer to them in JavaScript.
+Don't worry if the SVG content includes elements you haven't seen before - there is nothing too complex in there. It includes a couple of gradient definitions, then two shapes using those gradients as fills. Notice also that the shapes have ID attributes - we will use these to refer to them in JavaScript.
 
-Your own SVGs may be **much more** or **much less** complex than this! The example is intentionally not too simple so that you can see how easily client-side code interacts with it regardless.
+Your own SVGs may be **much more** or **much less** complex than this!
 
 For reference, the CSS code for the example image above is as follows:
 
@@ -165,18 +151,10 @@ In this case the shape is a path, with its outline defined via the `d` attribute
 ```js
 function setShape(){
 	var selected=document.querySelector('input[name = "shape"]:checked').value;
-	if(selected==='badge'){
+	if(selected==='badge')
 	document.getElementById('shape').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
-	document.getElementById('shadow').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
-	document.getElementById('shine').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
-	document.getElementById('stroke').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
-	}
-	else if(selected==='hexagon'){
+	else if(selected==='hexagon')
 	document.getElementById('shape').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
-	document.getElementById('shadow').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
-	document.getElementById('shine').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
-	document.getElementById('stroke').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
-	}
 }
 ```
 
@@ -192,7 +170,8 @@ The markup inside the containing element represents the SVG image - your site or
 
 In this example we manipulated the content of the SVG by setting the attributes of existing elements inside the markup for the graphic - you could also use JavaScript to create new elements and alter the SVG in any way you like.
 
-You can see a demo of the example here: http://suesmith.github.io/svg-badger.html
+* You can see a demo of the example here: http://suesmith.github.io/svg-badger-basic.html
+* And a slightly more complex version here: http://suesmith.github.io/svg-badger.html
 
 ## Baking SVGs
 
@@ -200,6 +179,6 @@ If you do use SVGs as your badge images, you can create baked badges when you aw
 
 With a minimal amount of code, you can bake the data for an issued badge (whether the assertion is signed or hosted) into your SVGs within your own application or site code. This is because the process of baking an SVG badge simply involves including additional markup in the SVG file - so there's no need to rely on external libraries or tools.
 
-_Examples and more guidance coming soon..._
+_More guidance coming soon..._
 
 See also the [Baking Specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
