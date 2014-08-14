@@ -1,18 +1,19 @@
 As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badges offer a range of potential advantages to issuers - for example:
 
-* ability to **generate SVG badge images dynamically**
+* **generate SVG badge images dynamically**
  * within your site or application code
-* ability to **generate _baked_ SVG badges dynamically** 
+* **generate _baked_ SVG badges dynamically** 
  * when you award badges to earners
-* typically **small file sizes** for your badge images
+* **small file sizes** for your badge images
 * badge images will **scale** up and down _**with no loss of quality**_
-* ability to **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ code 
+* **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ code 
  * _without relying on tools_ such as the Mozilla Backpack `baker` or the Open Badges Bakery
-* ability to use SVG structures to build **templates** you can **_adapt_** to suit different badges
+* build **templates** you can **_adapt_** to suit different badges
  * within markup (using a text editor or in code) and without requiring graphic design tools or image manipulation code
-* potential for your SVG badge images to be presented with _animated_ and/or _interactive_ content
+* potential for your SVG badge images to be presented with **animated** and/or **interactive** content
  * courtesy of HTML5, CSS3 and JavaScript coding, all of which runs in the browser
-* baked SVG badges will be more readily parsed by displayer implementations as the _extraction process_ is _less labor-intensive_ than with baked PNGs
+* baked SVG badges will be more readily parsed by displayer implementations 
+ * as the _extraction process_ is _**less labor-intensive**_ than with baked PNGs
 
 ## SVG Basics
 
@@ -41,7 +42,153 @@ This is what the result looks like scaled to 100 x 100px:
 
 SVGs can include complex shapes, paths, gradients, text and more - they can also be scaled up and down as required by the display context. See the [SVG](https://developer.mozilla.org/en/docs/Web/SVG) section on Mozilla Developer Network for a detailed guide to creating SVGs.
 
-As you can see from the code, you could write SVGs out dynamically from your application code, defining templates using tag structures as outlines, tweaking the content to suit each badge.
+### Generating SVGs Dynamically
+
+As you can see from the code, you could write SVGs out dynamically from your application or site scripts, defining templates using tag structures as outlines, tweaking the content to suit each badge.
+
+You could even create a basic Web interface for building badge images using SVG templates. When an SVG is presented inline within an HTML page, your JavaScript code can interact with it as it would any other page element - __including the SVG content__. As you can imagine, you could therefore create a set of controls to let people manipulate the elements in an SVG, presenting the results within the same page in real-time and allowing the user to access the resulting SVG markup code for the badge image.
+
+Let's look at a simple example of implementing this so that you can see how achievable it is with a minimal amount of code. The final result looks like this:
+
+![svg-create-ui](https://cloud.githubusercontent.com/assets/6666370/3921685/8c6466fe-23c3-11e4-8e30-f33d5e502adc.png)
+
+For simplicity, we will explore how to allow the user to choose a badge image and an icon image, but you could extend this to let the user choose other elements such as color or text.
+
+Let's use the following HTML page outline:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style type="text/css">
+
+</style>
+<script type="text/javascript">
+
+</script>
+</head>
+<body>
+
+</body>
+</html>
+```
+
+Let's add an area for the controls:
+
+```html
+<div id="controls">
+<strong>Badge Shape</strong><br/>
+Badge <input type="radio" name="shape" value="badge" onchange="setShape()" checked="checked"/> 
+Hexagon <input type="radio" name="shape" value="hexagon" onchange="setShape()"/><br/><br/>
+<strong>Icon</strong><br/>
+Star <input type="radio" name="icon" value="star" onchange="setIcon()" checked="checked"/> 
+Diamond <input type="radio" name="icon" value="diamond" onchange="setIcon()"/><br/><br/>
+<input class="button" type="button" value="CREATE BADGE" onclick="createBadge()" title="create this svg badge image"/>
+</div>
+```
+
+The interface is very basic, but you could enhance it in any way you choose. After this `div` let's include a section for the SVG, with some elements included to begin with:
+
+```html
+<div id="badge">
+<svg version="1.1"
+	baseProfile="full"
+	width="100%" height="100%"
+	viewBox="0 0 100 100"
+	xmlns="http://www.w3.org/2000/svg">
+	
+	<defs>
+	<linearGradient id="badgeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+		<stop offset="0%" style="stop-color:#660099; stop-opacity:1" />
+		<stop offset="20%" style="stop-color:#1220ba; stop-opacity:1" />
+		<stop offset="50%" style="stop-color:#00a67e; stop-opacity:1" />		
+		<stop offset="80%" style="stop-color:#1220ba; stop-opacity:1" />
+		<stop offset="100%" style="stop-color:#660099; stop-opacity:1" />
+	</linearGradient>
+	<filter id="badgeShadow" x="0" y="0" width="200%" height="200%">
+		<feOffset result="offOut" in="SourceAlpha" dx="2" dy="2" />
+		<feGaussianBlur result="blurOut" in="offOut" stdDeviation="1" />
+	</filter>
+	<radialGradient id="starGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+		<stop offset="0%" style="stop-color:#ffff00;" />
+		<stop offset="100%" style="stop-color:#ffaa00;" />
+	</radialGradient>
+	<linearGradient id="shineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+		<stop offset="0%" style="stop-color:#ffffff; stop-opacity:0" />
+		<stop offset="20%" style="stop-color:#ffffff; stop-opacity:0.5" />
+		<stop offset="50%" style="stop-color:#ffffff; stop-opacity:0.1" />	
+		<stop offset="100%" style="stop-color:#ffffff; stop-opacity:0" />	
+	</linearGradient>
+	</defs>
+
+	<polygon id="shadow" points="10 10 10 75 50 95 90 75 90 10" fill="#000000" filter="url(#badgeShadow)"/>
+	<polygon id="shape" points="10 10 10 75 50 95 90 75 90 10" fill="url(#badgeGradient)" />
+	<path id="icon" fill="url(#starGradient)" d="M50 30 L 55 45 L 70 45 L 58 54 L 62 70 L 50 60 L 38 70 L 42 54 L 30 45 L 45 45 z"/>
+	<polygon id="shine" points="10 10 10 75 50 95 90 75 90 10" fill="url(#shineGradient)"/>
+	<polygon id="stroke" points="10 10 10 75 50 95 90 75 90 10" fill="#000000" fill-opacity="0" stroke="#c40098" stroke-linejoin="round"/>
+
+</svg>
+```
+
+Don't worry if the SVG content includes elements you haven't seen before, there is nothing complex in there. It includes a series of gradient definitions, then a series of shapes using those gradients as fills. As you will also notice, the badge shape itself is repeated a few times - this is so that we can apply a shadow, a shine and an outline layered on top of the other elements. Notice also that the shapes have ID attributes - we will use these to refer to them in JavaScript.
+
+Your own SVGs may be **much more** or **much less** complex than this!
+
+For reference, the CSS code for the example image above is as follows:
+
+```css
+body, html {background:#666666; font-family: sans-serif; color:#660000;}
+#controls, #badge {width:45%; padding: 1%; margin:1%; float:left;}
+#controls {background:#ffff66;}
+#badge {background:#ffffff;} #badge{width:500px; height:500px;}
+.button {background:#006600; color:#ffffff; border-radius:10px; border:1px solid #ffffff; padding:5px; font-weight:bold; cursor:pointer;}
+```
+
+Let's now look at the functions we listed for when the user chooses between the shapes. Starting with the badge icon shape, we called `setIcon`, so add it to the script section as follows:
+
+```js
+function setIcon(){
+	//find out which icon shape the user picked
+	var selected=document.querySelector('input[name = "icon"]:checked').value;
+	//the shape id is "icon" in the SVG
+	if(selected==='star')
+	document.getElementById('icon').setAttribute('d', 'M50 30 L 55 45 L 70 45 L 58 54 L 62 70 L 50 60 L 38 70 L 42 54 L 30 45 L 45 45 z');
+	else if(selected==='diamond')
+	document.getElementById('icon').setAttribute('d', 'M50 30 L 55 45 L 70 50 L 55 55 L 50 70 L 45 55 L 30 50 L 45 45 z');
+}
+```
+
+In this case the shape is a path, with its outline defined via the `d` attribute. We set this to describe whichever shape the user picked. The `setShape` function is similar, with a little more coding since the badge shape is reflected in the shadow, shine and outline items:
+
+```js
+function setShape(){
+	var selected=document.querySelector('input[name = "shape"]:checked').value;
+	if(selected==='badge'){
+	document.getElementById('shape').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
+	document.getElementById('shadow').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
+	document.getElementById('shine').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
+	document.getElementById('stroke').setAttribute('points', '10 10 10 75 50 95 90 75 90 10');
+	}
+	else if(selected==='hexagon'){
+	document.getElementById('shape').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
+	document.getElementById('shadow').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
+	document.getElementById('shine').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
+	document.getElementById('stroke').setAttribute('points', '25 10 75 10 90 50 75 90 25 90 10 50');
+	}
+}
+```
+
+Finally, we call `createBadge` when the user clicks the button - for demonstration you can write the SVG out to an alert:
+
+```js
+function createBadge(){
+	alert(document.getElementById('badge').innerHTML);
+}
+```
+
+The markup inside the containing element represents the SVG image - your site or application could __write this out to a file and use it for a badge by including it in the badge class JSON__. _To achieve this, you could send the content to a server side script - the detail will depend on the technologies you are using._
+
+In this example we manipulated the content of the SVG by setting the attributes of existing elements inside the markup for the graphic - you could also use JavaScript to create new elements and alter the SVG in any way you like.
 
 ## Baking SVGs
 
