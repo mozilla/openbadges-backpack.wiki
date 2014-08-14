@@ -52,7 +52,7 @@ You could therefore create a set of controls to let people manipulate the elemen
 
 Let's look at a simple example of implementing this so that you can see how achievable it is with a minimal amount of code. The final result looks like this:
 
-![svg-create-ui](https://cloud.githubusercontent.com/assets/6666370/3921685/8c6466fe-23c3-11e4-8e30-f33d5e502adc.png)
+![svg-badger](https://cloud.githubusercontent.com/assets/6666370/3923710/a58d77d0-23d5-11e4-8bf3-e5a1703a45c5.png)
 
 For simplicity, we will explore how to allow the user to choose a badge image and an icon image, but you could extend this to let the user choose other elements such as color or text.
 
@@ -126,9 +126,9 @@ For reference, the CSS code for the example image above is as follows:
 
 ```css
 body, html {background:#666666; font-family: sans-serif; color:#660000;}
-#controls, #badge {width:45%; padding: 1%; margin:1%; float:left;}
-#controls {background:#ffff66;}
-#badge {background:#ffffff;} #badge{width:500px; height:500px;}
+#controls, #badge {padding: 1%; margin:1%; float:left;}
+#controls {background:#ffff66; width:25%;}
+#badge {background:#ffffff; width:40%;}
 .button {background:#006600; color:#ffffff; border-radius:10px; border:1px solid #ffffff; padding:5px; font-weight:bold; cursor:pointer;}
 ```
 
