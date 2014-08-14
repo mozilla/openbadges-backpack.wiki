@@ -190,6 +190,8 @@ The markup inside the containing element represents the SVG image - your site or
 
 In this example we manipulated the content of the SVG by setting the attributes of existing elements inside the markup for the graphic - you could also use JavaScript to create new elements and alter the SVG in any way you like.
 
+You can see a demo of the example here: http://suesmith.github.io/svg-badger.html
+
 ## Baking SVGs
 
 If you do use SVGs as your badge images, you can create baked badges when you award them to earners as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (although they do handle SVGs).
