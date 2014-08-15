@@ -227,7 +227,7 @@ app.post('/badge', function(req, res) {
 
 In this example code we write the SVG out to an image file with an arbitrary name - in reality you could generate the file name programmatically or let the user choose it. Then we include the SVG image and a link to the new file in the page. Here is the result with a little CSS:
 
-![svg-created](https://cloud.githubusercontent.com/assets/6666370/3933279/235f5aec-247c-11e4-821c-faf9687c5108.png)
+![svg-created](https://cloud.githubusercontent.com/assets/6666370/3933350/8ea53f6e-247d-11e4-8173-ffda39f73dd5.png)
 
 As an issuer, your next step would be including the SVG as the image for a badge class, by using the url as `image` in the badge class JSON.
 
