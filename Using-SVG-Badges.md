@@ -15,6 +15,8 @@ As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badge
 * baked SVG badges will be more readily parsed by displayer implementations 
  * as the _extraction process_ is _**less labor-intensive**_ than with baked PNGs
 
+In this guide, we look at various aspects of using SVGs in a badging system, from building them dynamically to baking and displaying them.
+
 ## SVG Basics
 
 If you're new to SVGs, you can pick up the basics really quickly as long as you have experience of using a markup language such as HTML or XML. SVGs are XML-structured, so you can define the shapes and visual appearance of your badge image using tags. Check out the following simple example:
@@ -166,12 +168,68 @@ function createBadge(){
 }
 ```
 
-The markup inside the containing element represents the SVG image - your site or application could __write this out to a file__ then _**use it for a badge by including it in the badge class JSON**_. _To achieve this, you could send the content to a server side script - the detail will depend on the technologies you are using._
+The markup inside the containing element represents the SVG image - your site or application could __write this out to a file__ then _**use it for a badge by including it in the badge class JSON**_. The detail of how you do this will depend on the technologies you are using. 
 
 In this example we manipulated the content of the SVG by setting the attributes of existing elements inside the markup for the graphic - you could also use JavaScript to create new elements and alter the SVG in any way you like.
 
 * You can see a demo of the example here: http://suesmith.github.io/svg-badger-basic.html
 * And a slightly more complex version here: http://suesmith.github.io/svg-badger.html
+
+#### Writing to a File
+
+In the example above we output the user-defined SVG to an alert for demonstration. Let's briefly look at how you could instead write it to a file. We could include the controls in a form element as follows:
+
+```html
+<form action='/badge' method='post' enctype='multipart/form-data'>
+<!--shape and other controls-->
+</form>
+```
+
+The `action` would represent a server-side script we would send the form content to. Instead of the button via which we output the SVG in an alert, we could use a submit button to send the form data to the server-side script:
+
+```html
+<input class="button" type="submit" value="CREATE BADGE" title="create this svg badge image"/>
+```
+
+You could use the user choices to build the SVG as an image file in a couple of different ways, for example by rebuilding the SVG code according to the user choices in the server-side script. In the example above, since we've been writing the updated SVG into the page each time the user changes the shapes, we could send the SVG markup itself to the server-side script. For example, your form could include a hidden field:
+
+```html
+<input type="hidden" name="svgdata" id="svgdata"/>
+```
+
+Then you could write the updated SVG into this each time the user makes a selection from the controls. For example, at the end of the functions in which you update the SVG in the page:
+
+```js
+document.getElementById('svgdata').value=document.getElementById('badge').innerHTML;
+```
+
+The server-side script would then be able to access the SVG and write it to a file. The following example demonstrates how part of this process could look in a node.js app:
+
+```js
+app.post('/badge', function(req, res) { 
+	//svg badge sent from designer page - write it out
+	var svg=req.body.svgdata; 
+	var fileName='a-badge.svg';//generate or get from user
+	var imagePath = __dirname+"/badges/"+fileName;
+	fs.writeFile(imagePath, svg, function (err) {
+  	if (err){ 
+  		console.log(err);
+  		res.send('Whoops! Image not created.');
+	}
+	else
+		res.send('<html><head></head><body>'+
+		'<div id="container"><h1>Badge Image Created</h1><p>'+
+		'<a href="'+imagePath+'">image</a></p>'+
+		'<div id="badge">'+svg+'</div></div></body></html>');
+	});
+});
+```
+
+In this example code we write the SVG out to an image file with an arbitrary name - in reality you could generate the file name programmatically or let the user choose it. Then we include the SVG image and a link to the new file in the page. Here is the result with a little CSS:
+
+![svg-created](https://cloud.githubusercontent.com/assets/6666370/3933279/235f5aec-247c-11e4-821c-faf9687c5108.png)
+
+As an issuer, your next step would be including the SVG as the image for a badge class, by using the url as `image` in the badge class JSON.
 
 ## Baking SVGs
 
