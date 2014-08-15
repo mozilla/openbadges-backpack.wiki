@@ -231,6 +231,10 @@ In this example code we write the SVG out to an image file with an arbitrary nam
 
 As an issuer, your next step would be including the SVG as the image for a badge class, by using the url as `image` in the badge class JSON.
 
+As you can imagine, with a few additions to the example we explored above, you could create a simple interface for creating badge images as SVGs, __and creating badge classes using those SVGs as images__. 
+
+All you need to issue badges is a badge class JSON file linking to a badge image, plus another JSON file including the issuer organization information. You can then award a badge to an earner by creating an assertion file in which you link to your badge class. By using SVGs for your badge images, you can _**automate much of the badge issuing process**_ with a relatively small amount of code. As you will see below, the badge baking task is also easier when you use SVGs.
+
 ## Baking SVGs
 
 If you do use SVGs as your badge images, you can create baked badges when you award them to earners, as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (although they do handle SVGs).
