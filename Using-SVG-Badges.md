@@ -219,7 +219,7 @@ app.post('/badge', function(req, res) {
 	else
 		res.send('<html><head></head><body>'+
 		'<div id="container"><h1>Badge Image Created</h1><p>'+
-		'<a href="'+imagePath+'">- badge image -</a></p>'+
+		'<a href="http://yoursite.com'+imagePath+'">- badge image -</a></p>'+
 		'<div id="badge">'+svg+'</div></div></body></html>');
 	});
 });
