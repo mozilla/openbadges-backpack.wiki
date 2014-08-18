@@ -160,7 +160,9 @@ function setShape(){
 }
 ```
 
-In these examples we alter the properties of elements inside the SVG - you could also allow the user to add/ remove elements with `createElement` and `removeChild`, or you could simply toggle visibility of shapes in your SVG using `setAttribute` on the `fill-opacity` and/or `stroke-opacity` properties of the relevant SVG shapes. For example, if your SVG contained the following shape:
+_Don't worry too much about the complexity of defining your shapes using point values - if you prefer you can define a few shapes in a third-party application and copy it into your code. You can also stick to the simpler shapes you can define without using point values, such as rectangles, circles and ellipses._
+
+In the examples above we alter the properties of elements inside the SVG - you could also allow the user to add/ remove elements with `createElement` and `removeChild`, or you could simply toggle visibility of shapes in your SVG using `setAttribute` on the `fill-opacity` and/or `stroke-opacity` properties of the relevant SVG shapes. For example, if your SVG contained the following shape:
 
 ```xml
 <rect id="bgshape" x="30" y="30" width="40" height="40" fill="#ff0000"/>
@@ -213,7 +215,7 @@ In the example above we output the user-defined SVG to an alert for demonstratio
 The `action` would represent a server-side script we would send the form content to. Instead of the button via which we output the SVG in an alert, we could use a submit button to send the form data to the server-side script:
 
 ```html
-<input class="button" type="submit" value="CREATE BADGE" title="create this svg badge image"/>
+<input class="button" type="submit" value="CREATE BADGE" title="create this svg badge image" onclick="getSVG()"/>
 ```
 
 You could use the user choices to build the SVG as an image file in a couple of different ways, for example by rebuilding the SVG code according to the user choices in the server-side script. In the example above, since we've been writing the updated SVG into the page each time the user changes the shapes, we could send the SVG markup itself to the server-side script. For example, your form could include a hidden field:
@@ -222,10 +224,13 @@ You could use the user choices to build the SVG as an image file in a couple of 
 <input type="hidden" name="svgdata" id="svgdata"/>
 ```
 
-Then you could write the updated SVG into this each time the user makes a selection from the controls. For example, at the end of the functions in which you update the SVG in the page:
+Then you could write the updated SVG into this when the user clicks the submit button to create their badge. For example, the function we call when the submit button is clicked:
 
 ```js
-document.getElementById('svgdata').value=document.getElementById('badge').innerHTML;
+function getSVG(){
+	document.getElementById('svgdata').value=document.getElementById('badge').innerHTML;
+	return true;
+}
 ```
 
 The server-side script would then be able to access the SVG and write it to a file. The following example demonstrates how part of this process could look in a node.js app:
@@ -234,7 +239,7 @@ The server-side script would then be able to access the SVG and write it to a fi
 app.post('/badge', function(req, res) { 
 	//svg badge sent from designer page - write it out
 	var svg=req.body.svgdata; 
-	var fileName='a-badge.svg';//generate or get from user
+	var fileName='badge-name.svg';//generate or get from user
 	var imagePath = __dirname+"/badges/"+fileName;
 	fs.writeFile(imagePath, svg, function (err) {
   	if (err){ 
@@ -265,6 +270,159 @@ All you need to issue badges is a badge class JSON file linking to a badge image
 If you do use SVGs as your badge images, you can create baked badges when you award them to earners, as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (although they do handle SVGs).
 
 With a minimal amount of code, you can bake the data for an issued badge (whether the assertion is signed or hosted) into your SVGs within your own application or site code. This is because the process of baking an SVG badge simply involves including additional markup in the SVG file - so there's no need to rely on external libraries or tools.
+
+### Awarding your SVG Badge
+
+Let's assume that you have your badge class defined as a JSON file on your server, plus an issuer organization JSON file linked from the badge class. If you need guidance implementing these steps, see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated). __You could use a simple interface to allow users to create the badge class JSON as well as creating the SVG badge image.__
+
+To award the SVG badge to an earner, we need to create a badge assertion JSON file (or JSON Web Signature) and link it to the badge class. If you wanted to allow your users to enter email addresses to award the badge to, you could extend the node.js example we used above when writing the new badge image into the page:
+
+```js
+res.send('<html><head></head><body>'+
+	'<div id="container"><h1>Badge Image Created</h1><p>'+
+	'<a href="http://yoursite.com'+imagePath+'">- badge image -</a></p>'+
+	'<div id="badge">'+svg+'</div></div><h2>Award the badge to:</h2>'+
+	'<form action="award" method="post" enctype="multipart/form-data">'+
+	'<input type="email" name="earner" required/>'+
+	'<input type="hidden" value="badge-name" name="badge"/>'+
+	'<input type="Submit" value="Award"/></form></div></body></html>');
+```
+
+This is the additional HTML output:
+
+```html
+<h2>Award the badge to:</h2>
+<form action="award" method="post" enctype="multipart/form-data">
+<input type="email" name="earner" required/>
+<input type="hidden" value="badge-name" name="badge"/>
+<input type="Submit" value="Award"/></form>
+```
+
+![svg-award](https://cloud.githubusercontent.com/assets/6666370/3956224/be6ff7ec-2708-11e4-8ea6-11f65f5b363e.png)
+
+The code sends the earner email plus badge name to another page/ script, named `award`. In a node.js app this may appear as follows:
+
+```js
+app.post('/award', function(req, res) {
+	var earner=req.body.earner;
+	var badge=req.body.badge;
+	//create the assertion and bake it into the badge
+
+});
+```
+
+First we retrieve the earner email address and badge name, which we could use to refer to the badge SVG image and badge class JSON (presuming we're using the same name as the SVG badge image but `.json` extension). To create the assertion, we define a file name and path:
+
+```js
+var fileName='new-badge-award.json';//generate
+var filePath=__dirname+"/awards/"+fileName;
+```
+
+This example is just for demonstration - in reality you may generate the assertion file name within your code. This would work where the issued badges are going to live in a folder named `awards`. Next we could build the badge assertion JSON, using the earner email address and badge class:
+
+```js
+var assertion=JSON.stringify(
+	{
+		uid: 'abcde12345',
+		recipient: {
+			identity: earner,
+			type: 'email',
+			hashed: false,
+			},
+		badge: __dirname+"/badges/"+badge+".json",
+		verify: {
+			type: 'hosted',
+			url: filePath
+		},
+		issuedOn: Date.now()
+	},
+	null, 4
+);
+```
+
+You could hash the earner email address for additional security. We could then write the assertion out to a file:
+
+```js
+fs.writeFile(filePath, assertion, function (err) {
+	if (err){
+		console.log(err);
+  		res.send('Whoops! Assertion not created.');
+  	}
+  	else {
+  		//read badge and create baked badge file using hosted assertion details
+
+  	}
+});
+```
+
+If the assertion file is successfully created, we have awarded the badge to the earner. However, an additional step we can take is __baking__ the badge - which makes it more portable. In the `else`, we can start by reading the SVG file in:
+
+```js
+var badgeSVGPath=__dirname+"/badges/"+badge+".svg";
+fs.readFile(badgeSVGPath, 'utf8', function (err, data) {
+	if (err) {
+		console.log(err);
+		res.send('Whoops! No SVG Badge.');
+	}
+	else {
+		//add assertion information to SVG XML
+
+	}
+});
+```
+
+Once we have the SVG markup, we can append the necessary information to it (inside the new `else`, using `cheerio` as an example):
+
+```js
+$ = cheerio.load(data, {
+	xmlMode: true
+});
+$('svg').attr('xmlns:openbadges', 'http://openbadges.org');
+$('svg').prepend('<openbadges:assertion verify="'+filePath+'"><![CDATA['+assertion+']]></openbadges:assertion>');
+```
+
+To bake an SVG badge, we add this attribute to the `svg` element:
+
+```xml
+xmlns:openbadges="http://openbadges.org"
+```
+
+...and this element, including the assertion JSON (simplified here):
+
+```xml
+<openbadges:assertion verify="http://yoursite.com/new-badge-award.json">
+<![CDATA[
+{"uid":"123456789abcdefghi987654321jklmnopqr",
+...
+}]]>
+</openbadges:assertion>
+```
+
+The `verify` attribute points to the new assertion file, with the full assertion JSON included in the body of the element. Finally, we write the baked badge out as a new SVG image file:
+
+```js
+var svgOut=$.xml();
+var bakedSVGFilepath='new-baked-badge.svg';//generate
+var bakedPath=__dirname+"/awards/"+bakedSVGFilepath;
+fs.writeFile(bakedPath, svgOut, function(err) {
+	if(err) res.send('Whoops! Badge not baked.');
+	else res.send(svgOut);
+	//email baked badge to earner
+
+});
+```
+
+Again, you may wish to generate the file name in your code. We write the new SVG out to the page for demonstration - you may wish to email the badge to the earner at this point.
+
+#### Signed Badges
+
+The example above outlines how you could award and bake hosted SVG badges. If you use signed badges, your code will need to generate a JSON Web Signature for the assertion, hosting a public key corresponding to the private key you use for signing. The data you bake into the SVG is also different - the `openbadges:assertion` element should have no body, but the signature as `verify` attribute:
+
+```xml
+<openbadges:assertion verify="abcdefghi123456789.abcdefghi123456789abcdefghi123456789._abcdefghi123456789-abcdefghi123456789"/>
+```
+
+For more on signed assertions, see [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
 
 _More guidance coming soon..._
 
