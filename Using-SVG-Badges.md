@@ -160,7 +160,32 @@ function setShape(){
 }
 ```
 
-Finally, we call `createBadge` when the user clicks the button - for demonstration you can write the SVG out to an alert:
+In these examples we alter the properties of elements inside the SVG - you could also allow the user to add/ remove elements with `createElement` and `removeChild`, or you could simply toggle visibility of shapes in your SVG using `setAttribute` on the `fill-opacity` and/or `stroke-opacity` properties of the relevant SVG shapes. For example, if your SVG contained the following shape:
+
+```xml
+<rect id="bgshape" x="30" y="30" width="40" height="40" fill="#ff0000"/>
+```
+
+...and you had a control to toggle the shape on and off in your form:
+
+```html
+Background shape <input type="checkbox" checked="checked" onclick="toggleShape(this)"/>
+```
+
+...you could use the following approach to implement turning visibility of the shape on and off:
+
+```js
+function toggleShape(elem){
+	if(elem.checked) 
+		document.getElementById('bgshape').setAttribute('fill-opacity', '1.0');
+	else
+		document.getElementById('bgshape').setAttribute('fill-opacity', '0');
+}
+```
+
+___Since you can use JavaScript DOM manipulation on the content of your SVG badge, you can give the user detailed control over it with relatively straightforward coding. On the other hand, if you want your users to have a more complex level of configuration on the badge, you can do that too - all using client-side scripting.___
+
+Once the user has chosen their badge SVG design, we call `createBadge` when the user clicks the button - for demonstration you can write the SVG out to an alert:
 
 ```js
 function createBadge(){
