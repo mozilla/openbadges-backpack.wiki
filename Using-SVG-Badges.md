@@ -17,6 +17,16 @@ As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badge
 
 In this guide, we look at various aspects of using SVGs in a badging system, from building them dynamically to baking and displaying them.
 
+## Contents
+
+* [SVG Basics](#svg-basics)
+* [Generating SVGs Dynamically](#generating-svgs-dynamically)
+ * [Writing to a File](#writing-to-a-file)
+* [Baking SVGs](#baking-svgs)
+ * [Awarding your SVG Badge](#awarding-your-svg-badge)
+ * [Baking your SVG Badge](#baking-your-svg-badge)
+   * [Signed Badges](#signed-badges)
+
 ## SVG Basics
 
 If you're new to SVGs, you can pick up the basics really quickly as long as you have experience of using a markup language such as HTML or XML. SVGs are XML-structured, so you can define the shapes and visual appearance of your badge image using tags. Check out the following simple example:
@@ -44,7 +54,7 @@ This is what the result looks like scaled to 100 x 100px:
 
 SVGs can include complex shapes, paths, gradients, text and more - they can also be scaled up and down as required by the display context. See the [SVG](https://developer.mozilla.org/en/docs/Web/SVG) section on Mozilla Developer Network for a detailed guide to creating SVGs.
 
-### Generating SVGs Dynamically
+## Generating SVGs Dynamically
 
 As you can see from the example above, you could write SVGs out dynamically from your application or site code, defining templates using tag structures as outlines, tweaking the content to suit each badge.
 
@@ -202,7 +212,7 @@ In this example we manipulated the content of the SVG by setting the attributes 
 * You can see a demo of the example here: http://suesmith.github.io/svg-badger-basic.html
 * And a slightly more complex version here: http://suesmith.github.io/svg-badger.html
 
-#### Writing to a File
+### Writing to a File
 
 In the example above we output the user-defined SVG to an alert for demonstration. Let's briefly look at how you could instead write it to a file. We could include the controls in a form element as follows:
 
@@ -273,7 +283,7 @@ With a minimal amount of code, you can bake the data for an issued badge (whethe
 
 ### Awarding your SVG Badge
 
-Let's assume that you have your badge class defined as a JSON file on your server, plus an issuer organization JSON file linked from the badge class. If you need guidance implementing these steps, see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated). __You could use a simple interface to allow users to create the badge class JSON as well as creating the SVG badge image.__
+Let's assume that you have your badge class defined as a JSON file on your server, plus an issuer organization JSON file linked from the badge class. If you need guidance implementing these steps, see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated). ___You could use a simple interface to allow users to create the badge class JSON as well as creating the SVG badge image.___
 
 To award the SVG badge to an earner, we need to create a badge assertion JSON file (or JSON Web Signature) and link it to the badge class. If you wanted to allow your users to enter email addresses to award the badge to, you could extend the node.js example we used above when writing the new badge image into the page:
 
@@ -311,7 +321,7 @@ app.post('/award', function(req, res) {
 });
 ```
 
-First we retrieve the earner email address and badge name, which we could use to refer to the badge SVG image and badge class JSON (presuming we're using the same name as the SVG badge image but `.json` extension). To create the assertion, we define a file name and path:
+First we retrieve the earner email address and badge name, which we could use to refer to the badge SVG image and badge class JSON (assuming we're using the same name as the SVG badge image but with `.json` extension). To create the assertion, we define a file name and path:
 
 ```js
 var fileName='new-badge-award.json';//generate
@@ -340,7 +350,7 @@ var assertion=JSON.stringify(
 );
 ```
 
-You could hash the earner email address for additional security. We could then write the assertion out to a file:
+Again, you may be generating the `uid` within your code. You could also hash the earner email address for additional security. We could then write the assertion out to a file:
 
 ```js
 fs.writeFile(filePath, assertion, function (err) {
@@ -355,7 +365,9 @@ fs.writeFile(filePath, assertion, function (err) {
 });
 ```
 
-If the assertion file is successfully created, we have awarded the badge to the earner. However, an additional step we can take is __baking__ the badge - which makes it more portable. In the `else`, we can start by reading the SVG file in:
+### Baking your SVG Badge
+
+If the assertion file is successfully created, we have awarded the badge to the earner. However, an additional step we can take is __baking__ the badge - which makes it more portable. In the last `else`, we can start by reading the SVG file in:
 
 ```js
 var badgeSVGPath=__dirname+"/badges/"+badge+".svg";
@@ -371,7 +383,7 @@ fs.readFile(badgeSVGPath, 'utf8', function (err, data) {
 });
 ```
 
-Once we have the SVG markup, we can append the necessary information to it (inside the new `else`, using `cheerio` as an example):
+Once we have the SVG markup, we can append the necessary information to it (inside the last `else`, using `cheerio` for XML manipulation in this case):
 
 ```js
 $ = cheerio.load(data, {
@@ -387,7 +399,7 @@ To bake an SVG badge, we add this attribute to the `svg` element:
 xmlns:openbadges="http://openbadges.org"
 ```
 
-...and this element, including the assertion JSON (simplified here):
+...and this element inside the `svg` parent element, including the assertion JSON (simplified here):
 
 ```xml
 <openbadges:assertion verify="http://yoursite.com/new-badge-award.json">
@@ -398,12 +410,14 @@ xmlns:openbadges="http://openbadges.org"
 </openbadges:assertion>
 ```
 
-The `verify` attribute points to the new assertion file, with the full assertion JSON included in the body of the element. Finally, we write the baked badge out as a new SVG image file:
+The `verify` attribute points to the new assertion file, with the full assertion JSON included in the body of the element, wrapped in `CDATA` tags. For more on the structures we include when baking badges, see the [Baking Specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
+
+Finally, we write the baked badge out as a new SVG image file:
 
 ```js
 var svgOut=$.xml();
-var bakedSVGFilepath='new-baked-badge.svg';//generate
-var bakedPath=__dirname+"/awards/"+bakedSVGFilepath;
+var bakedSVGFilename='new-baked-badge.svg';//generate
+var bakedPath=__dirname+"/awards/"+bakedSVGFilename;
 fs.writeFile(bakedPath, svgOut, function(err) {
 	if(err) res.send('Whoops! Badge not baked.');
 	else res.send(svgOut);
