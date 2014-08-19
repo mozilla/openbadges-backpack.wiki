@@ -27,6 +27,7 @@ In this guide, we look at various aspects of using SVGs in a badging system, fro
  * [Baking your SVG Badge](#baking-your-svg-badge)
    * [Signed Badges](#signed-badges)
  * [Displaying Baked SVG Badges](#displaying-baked-svg-badges)
+   * [Displaying Signed Badges](#displaying-signed-badges)
 
 ## SVG Basics
 
@@ -439,10 +440,145 @@ For more on signed assertions, see [Creating Signed Assertions](https://github.c
 
 ### Displaying Baked SVG Badges
 
-Since you can interact with the content of an SVG in client-side scripts, this means that Web pages can also retrieve the assertion data in a baked SVG badge. Let's look at an example of how a Web page displaying baked SVG badges could interact with the assertion data baked into it, presenting selected items within the page alongside the badge.
+Since you can interact with the content of an SVG in client-side scripts, this means that a Web page can retrieve the assertion data from a baked SVG badge. Let's look at an example of how a Web page displaying baked SVG badges could interact with the assertion data baked into it, presenting selected items within the page alongside the badge.
 
 We will build a Web page in which a baked SVG badge is displayed in an `object` element. We will use jQuery to create an interactive effect on the badge - when the user hovers over it, we will show the date it was issued and the name from the badge class. To achieve this, we will need to extract the assertion data from the baked badge SVG image, then process it to retrieve the data items we want to display.
 
 ![svg-display](https://cloud.githubusercontent.com/assets/6666370/3970516/2045916c-27cb-11e4-89e2-e76944ed69f4.png)
+
+We will assume that we have a baked badge SVG image file, a hosted badge assertion JSON file for the award, plus the badge class and issuer organization JSON files all hosted online. Let's start our display page with the following outline:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style type="text/css">
+body, html {background:#000000; font-family:sans-serif;}
+.badgeHolder {width:500px; background:#ffffff; margin:auto; 
+	position:relative; border-radius:15px;}
+span {position:absolute; top:0; left:0; right:0; bottom:0; 
+	background-color:rgba(255, 255, 255, 0.5); z-index:9999; 
+	color:#660000; text-align:center; padding:3%; 
+	border: 2px solid #ffffff; border-radius:15px; 
+	margin:40% 25% 40% 25%;}
+</style>
+</head>
+<body>
+<div class='badgeHolder'>
+<object id="badge" data="baked-svg-badge.svg" type="image/svg+xml"></object>
+</div>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script>
+//show badge assertion data
+</script>
+</body>
+</html>
+```
+
+We have an `object` element with the SVG file for a baked badge in it. We also have the jQuery script and a section for more functions. The page head has some CSS to make it match the image above - you can alter it in any way you choose.
+
+Let's start retrieving the assertion data from the baked badge when the page loads - adding to the script section:
+
+```js
+$(window).load(function () {
+	//get the assertion
+
+});
+```
+
+All of our code will be placed in here. Remember we saw above that a baked SVG badge has an `openbadges:assertion` element containing the assertion JSON, inside `CDATA` tags as follows:
+
+```xml
+<svg version="1.1" baseProfile="full" width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:openbadges="http://openbadges.org">
+<openbadges:assertion verify="http://yoursite.com/the-badge-award.json"><![CDATA[{ "uid": "abcde12345", "recipient": { "identity": "earner@example.org", "type": "email", "hashed": false }, "badge": "http://yoursite.com/badge-class.json", "verify": { "type": "hosted", "url": "http://yoursite.com/the-badge-award.json" }, "issuedOn": 1408406400 }]]></openbadges:assertion>
+<!--shapes etc here-->
+</svg>
+```
+
+Let's retrieve the assertion:
+
+```js
+var assertion=JSON.parse(document.getElementById('badge')
+	.contentDocument.getElementsByTagName('openbadges:assertion')[0]
+	.innerHTML.replace("<![CDATA[", "").replace("]]>", ""));
+```
+
+We get the object element using its ID, get the content of the SVG document displayed within it, find the `openbadges:assertion` element content and get rid of the `CDATA` sections so that we are left with the assertion JSON. It will have the following structure:
+
+```json
+{
+	"uid": "abcde12345",
+	"recipient": {
+		"identity": "earner@example.org",
+		"type": "email",
+		"hashed": false
+	},
+	"badge": "http://yoursite.com/badge-class.json",
+	"verify": {
+		"type": "hosted",
+		"url": "http://yoursite.com/the-badge-award.json"
+	},
+	"issuedOn": 1408406400
+}
+```
+
+We have this in the `assertion` variable, so let's build the issue date and badge name into the page, displaying them when the user hovers over the badge image. Let's start with the date the badge was issued, which is included as a UNIX timestamp in the `issuedOn` field:
+
+```js
+//get the assertion issued date
+var issuedDate = new Date((assertion.issuedOn)*1000).toLocaleFormat('%d %B %Y');
+```
+
+We retrieve the field from the `assertion` object and prepare the date to display in a readable way. Next let's get the badge name, which we can get from the badge class JSON. __Note that the current assertion specification indicates that the badge class should be included as a URL in the `badge` field, however proposals under discussion indicate a badge class object included inline instead.__
+
+Since the assertion we are dealing with includes the badge class URL, we need to load that file and retrieve the badge name from there. We can do so as follows:
+
+```js
+var badgeName;
+$.getJSON(assertion.badge, function(data) {
+	//get the name and display it
+
+});
+```
+
+We use `getJSON` to load the badge class file from the URL in the `badge` field in the assertion. Inside this function, we can now retrieve the name:
+
+```js
+//badge class name field
+badgeName=data.name;
+```
+
+Let's now build the date and name into the page display as a hover effect on the badge image. Still inside the `getJSON` function:
+
+```js
+//hover effect
+$(".badgeHolder").hover(function() { 
+	//overlay
+	$(this).append(
+		$("<span>Badge: <strong>"+badgeName+
+		"</strong><br/>Issued: <strong>"+issuedDate+
+		"</strong></span>"));
+	}, function() {
+		$(this).find("span:last").remove();
+	});
+```
+
+The containing `badgeHolder` element will have the hover effect applied to it. When the user hovers over it, we build a span element including the badge name and issue date, which will disappear when the mouse moves away.
+
+You can see a demo of this trivial example here:
+
+* http://suesmith.github.io/svg-display.html
+
+We build a couple of elements into the display, but as you can imagine, you could display any of the data items in the assertion, the badge class and even the issuer organization JSON (which is included by URL in the badge class).
+
+#### Displaying Signed Badges
+
+The example above demonstrates how you might approach displaying baked badges for hosted assertions. If you are using SVG badges with signed assertions baked into them, you will need to decode the assertion from the signature stored in the `openbadges:assertion` `verify` attribute.
+
+__Depending on the source you are retrieving your baked badges for display from, you may also wish to carry out verification steps__ - see [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display), which outlines the process for both hosted and signed badges.
+
+We have looked at how you could enhance the appearance of a baked SVG badge by displaying parts of the embedded assertion data alongside it, but you could potentially take your display implementation even further. 
+
+Since you can use JavaScript DOM manipulation and CSS on the elements inside an SVG, you could create animated and/or interactive effects with the shapes in the SVG. You could even build the assertion data into your display pages as part of the SVG itself, rather than as an overlay, which we did above...
 
 _More guidance coming soon..._
