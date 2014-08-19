@@ -26,6 +26,7 @@ In this guide, we look at various aspects of using SVGs in a badging system, fro
  * [Awarding your SVG Badge](#awarding-your-svg-badge)
  * [Baking your SVG Badge](#baking-your-svg-badge)
    * [Signed Badges](#signed-badges)
+ * [Displaying Baked SVG Badges](#displaying-baked-svg-badges)
 
 ## SVG Basics
 
@@ -436,6 +437,12 @@ The example above outlines how you could award and bake hosted SVG badges. If yo
 
 For more on signed assertions, see [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
 
-_More guidance coming soon..._
+### Displaying Baked SVG Badges
 
-See also the [Baking Specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
+Since you can interact with the content of an SVG in client-side scripts, this means that Web pages can also retrieve the assertion data in a baked SVG badge. Let's look at an example of how a Web page displaying baked SVG badges could interact with the assertion data baked into it, presenting selected items within the page alongside the badge.
+
+We will build a Web page in which a baked SVG badge is displayed in an `object` element. We will use jQuery to create an interactive effect on the badge - when the user hovers over it, we will show the date it was issued and the name from the badge class. To achieve this, we will need to extract the assertion data from the baked badge SVG image, then process it to retrieve the data items we want to display.
+
+![svg-display](https://cloud.githubusercontent.com/assets/6666370/3970516/2045916c-27cb-11e4-89e2-e76944ed69f4.png)
+
+_More guidance coming soon..._
