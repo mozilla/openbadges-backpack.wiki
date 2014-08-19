@@ -1,8 +1,8 @@
 As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badges offer a range of potential advantages to issuers:
 
-* **generate SVG badge images dynamically**
+* you can **generate SVG badge images dynamically**
  * within your site or application code
-* **generate _baked_ SVG badges dynamically** 
+* you can **generate _baked_ SVG badges dynamically** 
  * when you award badges to earners
 * **small file sizes** for your badge images
 * badge images will **scale** up and down _**with no loss of quality**_
@@ -29,7 +29,7 @@ In this guide, we look at various aspects of using SVGs in a badging system, fro
 
 ## SVG Basics
 
-If you're new to SVGs, you can pick up the basics really quickly as long as you have experience of using a markup language such as HTML or XML. SVGs are XML-structured, so you can define the shapes and visual appearance of your badge image using tags. Check out the following simple example:
+If you're new to SVGs, you should be able to pick up the basics pretty quickly as long as you have experience of using any markup language, for example HTML or XML. SVGs are XML-structured, so you can define the shapes and visual appearance of your badge image using tags. Check out the following simple example:
 
 ```xml
 <svg version="1.1"
@@ -66,7 +66,7 @@ Let's look at a simple example of implementing this so that you can see how achi
 
 ![svg-badger](https://cloud.githubusercontent.com/assets/6666370/3923710/a58d77d0-23d5-11e4-8bf3-e5a1703a45c5.png)
 
-For simplicity, we will explore how to allow the user to choose a badge image and an icon image, but you could extend this to let the user choose other elements such as color or text.
+For simplicity, we will explore how to allow the user to choose a badge shape and an icon shape, but you could extend this to let the user choose other elements such as color or text.
 
 Let's use the following HTML page outline:
 
@@ -101,7 +101,7 @@ Diamond <input type="radio" name="icon" value="diamond" onchange="setIcon()"/><b
 </div>
 ```
 
-The interface is very basic, but you could enhance it in any way you choose. After this `div` let's include a section for the SVG, with some elements - which will display initially but which the user can configure using the controls:
+The interface is very basic, but you could enhance it in any way you choose. After this `div` let's include a section for the SVG, with some shapes in it - these will display initially, but the user can configure them using the controls:
 
 ```html
 <div id="badge">
@@ -134,7 +134,7 @@ Don't worry if the SVG content includes elements you haven't seen before - there
 
 Your own SVGs may be **much more** or **much less** complex than this!
 
-For reference, the CSS code for the example image above is as follows:
+For reference, the CSS code for the example page above is as follows:
 
 ```css
 body, html {background:#666666; font-family: sans-serif; color:#660000;}
@@ -144,7 +144,7 @@ body, html {background:#666666; font-family: sans-serif; color:#660000;}
 .button {background:#006600; color:#ffffff; border-radius:10px; border:1px solid #ffffff; padding:5px; font-weight:bold; cursor:pointer;}
 ```
 
-Let's now look at the functions we listed for when the user chooses between the shapes. Starting with the badge icon shape, we called `setIcon`, so add it to the script section as follows:
+Let's now look at the functions we listed to execute when the user chooses between the shapes. Starting with the badge icon shape, we called `setIcon`, so add it to the script section as follows:
 
 ```js
 function setIcon(){
@@ -158,7 +158,7 @@ function setIcon(){
 }
 ```
 
-In this case the shape is a path, with its outline defined via the `d` attribute. We set this to describe whichever shape the user picked. The `setShape` function is similar, with a little more coding since the badge shape is reflected in the shadow, shine and outline items:
+In this case the shape is a path, with its outline defined via the `d` attribute. We set this to describe whichever shape the user picked. The `setShape` function is similar:
 
 ```js
 function setShape(){
@@ -170,21 +170,21 @@ function setShape(){
 }
 ```
 
-_Don't worry too much about the complexity of defining your shapes using point values - if you prefer you can define a few shapes in a third-party application and copy it into your code. You can also stick to the simpler shapes you can define without using point values, such as rectangles, circles and ellipses._
+_Don't worry too much about the complexity of defining your shapes using point values - if you prefer you can define a few shapes in a third-party application and copy the resulting markup into your code. You can also stick to the simpler shapes you can define without using point values, such as rectangles, circles and ellipses, or you can embed other images inside your SVGs._
 
-In the examples above we alter the properties of elements inside the SVG - you could also allow the user to add/ remove elements with `createElement` and `removeChild`, or you could simply toggle visibility of shapes in your SVG using `setAttribute` on the `fill-opacity` and/or `stroke-opacity` properties of the relevant SVG shapes. For example, if your SVG contained the following shape:
+In the examples above we alter the attributes of elements inside the SVG - you could also allow the user to add/ remove elements with `createElement` and `removeChild`, or you could simply toggle visibility of shapes in your SVG using `setAttribute` on the `fill-opacity` and/or `stroke-opacity` properties of the relevant SVG shapes. For example, if your SVG contained the following shape:
 
 ```xml
 <rect id="bgshape" x="30" y="30" width="40" height="40" fill="#ff0000"/>
 ```
 
-...and you had a control to toggle the shape on and off in your form:
+...and you had a control to toggle the shape on and off in your page:
 
 ```html
 Background shape <input type="checkbox" checked="checked" onclick="toggleShape(this)"/>
 ```
 
-...you could use the following approach to implement turning visibility of the shape on and off:
+...you could use the following approach to turn visibility of the shape on and off:
 
 ```js
 function toggleShape(elem){
@@ -195,9 +195,9 @@ function toggleShape(elem){
 }
 ```
 
-___Since you can use JavaScript DOM manipulation on the content of your SVG badge, you can give the user detailed control over it with relatively straightforward coding. On the other hand, if you want your users to have a more complex level of configuration on the badge, you can do that too - all using client-side scripting.___
+___Since you can use JavaScript DOM manipulation on the content of your SVG badge, you can give the user detailed control over it with relatively straightforward coding. On the other hand, if you want your users to have a more complex level of configuration on the badge, you can do that too - potentially using only client-side scripting.___
 
-Once the user has chosen their badge SVG design, we call `createBadge` when the user clicks the button - for demonstration you can write the SVG out to an alert:
+Once the user has chosen their badge SVG design, we call `createBadge` (when they click the button) - for demonstration you can write the SVG out to an alert:
 
 ```js
 function createBadge(){
@@ -205,9 +205,7 @@ function createBadge(){
 }
 ```
 
-The markup inside the containing element represents the SVG image - your site or application could __write this out to a file__ then _**use it for a badge by including it in the badge class JSON**_. The detail of how you do this will depend on the technologies you are using. 
-
-In this example we manipulated the content of the SVG by setting the attributes of existing elements inside the markup for the graphic - you could also use JavaScript to create new elements and alter the SVG in any way you like.
+The markup inside the containing element represents the SVG image - your site or application could __write this out to a file__ (see below) then _**use it for a badge by including it in the badge class JSON**_. The detail of how you do this will depend on the technologies you are using. 
 
 * You can see a demo of the example here: http://suesmith.github.io/svg-badger-basic.html
 * And a slightly more complex version here: http://suesmith.github.io/svg-badger.html
@@ -243,7 +241,7 @@ function getSVG(){
 }
 ```
 
-The server-side script would then be able to access the SVG and write it to a file. The following example demonstrates how part of this process could look in a node.js app:
+The server-side script would then be able to access the SVG markup and write it to a file. The following example demonstrates how part of this process could look in a node.js app, but the task could be achieved in many server-side languages:
 
 ```js
 app.post('/badge', function(req, res) { 
@@ -265,25 +263,25 @@ app.post('/badge', function(req, res) {
 });
 ```
 
-In this example code we write the SVG out to an image file with an arbitrary name - in reality you could generate the file name programmatically or let the user choose it. Then we include the SVG image and a link to the new file in the page. Here is the result with a little CSS:
+In this example code we write the SVG out to an image file with an arbitrary name - in reality you could generate the file name programmatically, or let the user choose it. Then we include the SVG image and a link to the new file in the page. Here is the result with a little CSS:
 
 ![svg-created](https://cloud.githubusercontent.com/assets/6666370/3933350/8ea53f6e-247d-11e4-8173-ffda39f73dd5.png)
 
 As an issuer, your next step would be including the SVG as the image for a badge class, by using the url as `image` in the badge class JSON.
 
-As you can imagine, with a few additions to the example we explored above, you could create a simple interface for creating badge images as SVGs, __and creating badge classes using those SVGs as images__. 
+As you can imagine, with a few additions to the example we explored above, you could create a simple interface for creating badge images as SVGs - __and create badge classes using those SVGs as images__. 
 
 All you need to issue badges is a badge class JSON file linking to a badge image, plus another JSON file including the issuer organization information. You can then award a badge to an earner by creating an assertion file in which you link to your badge class. By using SVGs for your badge images, you can _**automate much of the badge issuing process**_ with a relatively small amount of code. As you will see below, the badge baking task is also easier when you use SVGs.
 
 ## Baking SVGs
 
-If you do use SVGs as your badge images, you can create baked badges when you award them to earners, as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (although they do handle SVGs).
+If you do use SVGs as your badge images, you can create baked badges when you award them to earners, as with PNG badges. However, with SVGs you can carry out the baking process without relying on the Open Badges bakery services (_although they do handle SVGs_).
 
-With a minimal amount of code, you can bake the data for an issued badge (whether the assertion is signed or hosted) into your SVGs within your own application or site code. This is because the process of baking an SVG badge simply involves including additional markup in the SVG file - so there's no need to rely on external libraries or tools.
+With a minimal amount of code, you can bake the data for an issued badge (_either signed or hosted assertion_) into your SVGs within your own application or site code. This is because the process of baking an SVG badge simply involves including additional markup in the SVG file - so there's no need to rely on external libraries or tools.
 
 ### Awarding your SVG Badge
 
-Let's assume that you have your badge class defined as a JSON file on your server, plus an issuer organization JSON file linked from the badge class. If you need guidance implementing these steps, see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated). ___You could use a simple interface to allow users to create the badge class JSON as well as creating the SVG badge image.___
+Let's assume that you have your badge class defined as a JSON file on your server, plus an issuer organization JSON file linked from the badge class. If you need guidance implementing these steps, see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated). ___You could use a Web interface to allow people to create the badge class JSON as well as creating the SVG badge image.___
 
 To award the SVG badge to an earner, we need to create a badge assertion JSON file (or JSON Web Signature) and link it to the badge class. If you wanted to allow your users to enter email addresses to award the badge to, you could extend the node.js example we used above when writing the new badge image into the page:
 
@@ -292,7 +290,7 @@ res.send('<html><head></head><body>'+
 	'<div id="container"><h1>Badge Image Created</h1><p>'+
 	'<a href="http://yoursite.com'+imagePath+'">- badge image -</a></p>'+
 	'<div id="badge">'+svg+'</div></div><h2>Award the badge to:</h2>'+
-	'<form action="award" method="post" enctype="multipart/form-data">'+
+	'<form action="/award" method="post" enctype="multipart/form-data">'+
 	'<input type="email" name="earner" required/>'+
 	'<input type="hidden" value="badge-name" name="badge"/>'+
 	'<input type="Submit" value="Award"/></form></div></body></html>');
@@ -302,7 +300,7 @@ This is the additional HTML output:
 
 ```html
 <h2>Award the badge to:</h2>
-<form action="award" method="post" enctype="multipart/form-data">
+<form action="/award" method="post" enctype="multipart/form-data">
 <input type="email" name="earner" required/>
 <input type="hidden" value="badge-name" name="badge"/>
 <input type="Submit" value="Award"/></form>
@@ -321,7 +319,7 @@ app.post('/award', function(req, res) {
 });
 ```
 
-First we retrieve the earner email address and badge name, which we could use to refer to the badge SVG image and badge class JSON (assuming we're using the same name as the SVG badge image but with `.json` extension). To create the assertion, we define a file name and path:
+First we retrieve the earner email address and badge name. If we use the same name for the badge class JSON and badge image SVG files (with `.json` and `.svg` extensions), we can use this value to refer to both. To create the assertion, we define a file name and path:
 
 ```js
 var fileName='new-badge-award.json';//generate
@@ -350,7 +348,7 @@ var assertion=JSON.stringify(
 );
 ```
 
-Again, you may be generating the `uid` within your code. You could also hash the earner email address for additional security. We could then write the assertion out to a file:
+Again, you may be generating the `uid` within your code. You could also hash the earner email address for additional security. For a __hosted__ assertion, we could then write this JSON out to a file:
 
 ```js
 fs.writeFile(filePath, assertion, function (err) {
@@ -393,13 +391,13 @@ $('svg').attr('xmlns:openbadges', 'http://openbadges.org');
 $('svg').prepend('<openbadges:assertion verify="'+filePath+'"><![CDATA['+assertion+']]></openbadges:assertion>');
 ```
 
-To bake an SVG badge, we add this attribute to the `svg` element:
+To bake an SVG badge, we add this __attribute__ to the `svg` element:
 
 ```xml
 xmlns:openbadges="http://openbadges.org"
 ```
 
-...and this element inside the `svg` parent element, including the assertion JSON (simplified here):
+...and this element __inside__ the `svg` element, including the assertion JSON (_simplified here_):
 
 ```xml
 <openbadges:assertion verify="http://yoursite.com/new-badge-award.json">
@@ -410,7 +408,7 @@ xmlns:openbadges="http://openbadges.org"
 </openbadges:assertion>
 ```
 
-The `verify` attribute points to the new assertion file, with the full assertion JSON included in the body of the element, wrapped in `CDATA` tags. For more on the structures we include when baking badges, see the [Baking Specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
+The `verify` attribute points to the new assertion file, with the full assertion JSON included in the body of the element, wrapped in `CDATA` tags. See the below section if you plan on using [signed assertions](#signed-badges) rather than hosted. For more on the structures we include when baking badges, see the [Baking Specification](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md).
 
 Finally, we write the baked badge out as a new SVG image file:
 
