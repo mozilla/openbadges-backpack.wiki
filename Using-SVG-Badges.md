@@ -541,7 +541,9 @@ $.getJSON(assertion.badge, function(data) {
 });
 ```
 
-We use `getJSON` to load the badge class file from the URL in the `badge` field in the assertion. Inside this function, we can now retrieve the name:
+We use `getJSON` to load the badge class file from the URL in the `badge` field in the assertion. (_Your code will be a little more complex if your page is on a different domain from the badge class file._) 
+
+Inside this function, we can now retrieve the name:
 
 ```js
 //badge class name field
