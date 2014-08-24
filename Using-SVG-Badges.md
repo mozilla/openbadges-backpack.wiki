@@ -695,8 +695,9 @@ svg:hover text {
 
 As you can imagine, you would need to know something about the content of an SVG badge in order to achieve this. In this case we apply properties to any `path` and `polygon` elements in the shape, as well as the `text` element we know is there (because we just added it :wink:). You could theoretically keep your CSS as generic as possible so that it would work for a wide variety of SVG badges regardless of the shapes they contain.
 
-The effect defined above fades the existing SVG content on hover and slides the new text element into view, with a transition making the effect elapse over a specific duration.
+The effect defined above fades the existing SVG content on hover, applies a stroke and slides the new text element into view, with a transition making the effect elapse over a specific duration.
 
+![SVG effect start](https://cloud.githubusercontent.com/assets/6666370/4024693/3e850a0a-2bd5-11e4-8533-9e1a98609a10.png)
 ![SVG effect midway](https://cloud.githubusercontent.com/assets/6666370/4015031/fdf5c6d2-2a26-11e4-888a-8504d18e74a9.png)
 ![SVG effect end](https://cloud.githubusercontent.com/assets/6666370/4015033/00c5e734-2a27-11e4-8cde-d9baa04b8bc0.png)
 
