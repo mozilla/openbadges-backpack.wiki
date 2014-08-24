@@ -542,7 +542,7 @@ $.getJSON(assertion.badge, function(data) {
 });
 ```
 
-We use `getJSON` to load the badge class file from the URL in the `badge` field in the assertion. (_Your code will be a little more complex if your page is on a different domain from the badge class file._) 
+We use `getJSON` to load the badge class file from the URL in the `badge` field in the assertion. (__This code is simplified - your code will need to be a little more complex in reality to work across browsers, particularly if your page is on a different domain from the badge class file.__) 
 
 Inside this function, we can now retrieve the name:
 
@@ -659,6 +659,8 @@ $.getJSON(assertion.badge, function(data) {
 
 });
 ```
+
+__As above, this code is simplified for demonstration - your code will require a few additional steps to work across browsers and with the data coming across domains.__
 
 Then we can write the badge name into the page, along with the date. We'll use a `text` element to append these pieces of text information as the last element inside the SVG, which will make it appear on top of the existing elements:
 
