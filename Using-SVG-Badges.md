@@ -28,6 +28,7 @@ In this guide, we look at various aspects of using SVGs in a badging system, fro
    * [Signed Badges](#signed-badges)
  * [Displaying Baked SVG Badges](#displaying-baked-svg-badges)
    * [Displaying Signed Badges](#displaying-signed-badges)
+ * [Animated and Interactive SVG Badges](#animated-and-interactive-svg-badges)
 
 ## SVG Basics
 
@@ -579,8 +580,128 @@ The example above demonstrates how you might approach displaying baked badges fo
 
 __Depending on the source you are retrieving your baked badges for display from, you may also wish to carry out verification steps__ - see [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display), which outlines the process for both hosted and signed badges.
 
-We have looked at how you could enhance the appearance of a baked SVG badge by displaying parts of the embedded assertion data alongside it, but you could potentially take your display implementation even further. 
+### Animated and Interactive SVG Badges
 
-Since you can use JavaScript DOM manipulation and CSS on the elements inside an SVG, you could create animated and/or interactive effects with the shapes in the SVG. You could even build the assertion data into your display pages as part of the SVG itself, rather than as an overlay, which we did above...
+We have looked at how you could enhance the appearance of a baked SVG badge by displaying parts of the embedded assertion data alongside it, but you could potentially take your display implementation even further.
+
+Since you can use JavaScript DOM manipulation and CSS on the elements inside an SVG, you could create animated and/or interactive effects with the shapes in the SVG. You could even build the assertion data into your display pages as part of the SVG itself, rather than as an overlay, which we did above. 
+
+Let's look at another example page in which we manipulate the content of the SVG itself and apply animated interactive effects on it. We'll start by manipulating the content of the SVG and using CSS3 animation on hover. After that we'll look at SVG animation.
+
+This time let's use an `img` element to show the SVG in the page:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style type="text/css">
+body, html {background:#000000; font-family:sans-serif;}
+.badgeHolder {width:500px; background:#ffffff; margin:auto; border-radius:15px;}
+</style>
+</head>
+<body>
+<div class='badgeHolder'>
+<img class="svg" src="baked-badge.svg"/>
+</div>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script type="text/javascript">
+
+</script>
+</body>
+</html>
+```
+
+We'll use jQuery to apply the interactive effect and include some initial CSS code, which we will add to. Use the name of a baked SVG badge image you have in your own page. In the `script` in the page `body`, we'll include the JavaScript functionality in the following section:
+
+```js
+jQuery(document).ready(function() {
+	//write the SVG into the page
+
+});
+```
+
+This time we'll use a slightly different approach, writing the SVG content into the page so that the script can interact with the shapes inside it (_see the following Stack Overflow answer for more on this technique_ http://stackoverflow.com/questions/11978995/how-to-change-color-of-svg-image-using-css-jquery-svg-image-replacement/):
+
+```js
+//write the SVG into the page
+jQuery('img.svg').each(function(){
+	var $img = jQuery(this);
+	var imgURL = $img.attr('src');
+	jQuery.get(imgURL, function(data) {
+		var $svg = jQuery(data).find('svg');
+		$img.replaceWith($svg); 
+		//get assertion data
+
+	});
+});
+```
+
+Now the SVG content is in the page, so our script can manipulate it. Let's get the assertion data as we did in the previous example, starting with the issue date:
+
+```js
+var assertion=JSON.parse(document.getElementsByTagName('openbadges:assertion')[0]
+	.innerHTML.replace("<![CDATA[", "").replace("]]>", "")); 
+//get the assertion issued date
+var issuedDate = new Date((assertion.issuedOn)*1000).toLocaleFormat('%d %B %Y');
+//get badge name
+
+```
+
+Now we can get the badge name using the same approach as before:
+
+```js
+//get badge name
+var badgeName;
+$.getJSON(assertion.badge, function(data) {
+	//badge class name field
+	badgeName=data.name;
+	//write into the shape
+
+});
+```
+
+Then we can write the badge name into the page, along with the date. We'll use a `text` element to append these pieces of text information as the last element inside the SVG, which will make it appear on top of the existing elements:
+
+```js
+$('svg').append("<text x='50' y='110' text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0'><tspan class='title'>"+badgeName+"</tspan><tspan dy='10' class='date'>"+issuedDate+"</tspan></text>");
+$("body").html($("body").html());//refresh to display amendments
+```
+
+We use staggered `tspan` elements for the two text strings. Initially the text is positioned outside the visible shape, so it isn't seen straight away - we will show it on hover. We'll use the class names to style the two sections of text - with the following added to the CSS for general styling of the new elements:
+
+```css
+tspan.title {fill:#660000;}
+tspan.date {fill:#006600; font-style:italic;}
+```
+
+Let's use CSS `transition` and `transform` rules to style the new SVG elements, as well as adjusting the properties of the existing shapes:
+
+```css
+svg path, svg polygon, svg text {
+	transition: 1s ease-in-out;
+}
+svg:hover path {
+	fill-opacity: 0.3;
+	stroke:#ffffff;
+}
+svg:hover polygon {
+	fill-opacity: 0.5;
+}
+svg:hover text {
+	fill-opacity: 1.0;
+	transform:translateY(-60px);
+}
+```
+
+As you can imagine, you would need to know something about the content of an SVG badge in order to achieve this. In this case we apply properties to any `path` and `polygon` elements in the shape, as well as the `text` element we know is there (because we just added it :wink:). You could theoretically keep your CSS as generic as possible so that it would work for a wide variety of SVG badges regardless of the shapes they contain.
+
+The effect defined above fades the existing SVG content on hover and slides the new text element into view, with a transition making the effect elapse over a specific duration.
+
+![SVG effect midway](https://cloud.githubusercontent.com/assets/6666370/4015031/fdf5c6d2-2a26-11e4-888a-8504d18e74a9.png)
+![SVG effect end](https://cloud.githubusercontent.com/assets/6666370/4015033/00c5e734-2a27-11e4-8cde-d9baa04b8bc0.png)
+
+You can see a demo of the effect here: http://suesmith.github.io/svg-display-interactive.html
+
+As you can imagine, you could apply many different CSS interaction and animation effects to the content of the SVG badge, including keyframe animations. Next up we'll look at SVG animation (rather than CSS3).
 
 _More guidance coming soon..._
