@@ -466,7 +466,7 @@ span {position:absolute; top:0; left:0; right:0; bottom:0;
 </head>
 <body>
 <div class='badgeHolder'>
-<object id="badge" data="baked-svg-badge.svg" type="image/svg+xml"></object>
+<img svg="baked-svg-badge.svg" class="svg">
 </div>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
 <script>
@@ -476,18 +476,25 @@ span {position:absolute; top:0; left:0; right:0; bottom:0;
 </html>
 ```
 
-We have an `object` element with the SVG file for a baked badge in it. We also have the jQuery script and a section for more functions. The page head has some CSS to make it match the image above - you can alter it in any way you choose.
+We have an `img` element with the SVG file for a baked badge in it. We also have the jQuery script and a section for more functions. The page head has some CSS to make it match the image above - you can alter it in any way you choose.
 
-Let's start retrieving the assertion data from the baked badge when the page loads - adding to the script section:
+In the script section, let's build the SVG content into the page so that we can manipulate the shapes inside it:
 
 ```js
-$(window).load(function () {
-	//get the assertion
+jQuery(document).ready(function() {
+		//write the SVG into the page
+		jQuery('img.svg').each(function(){
+			var $img = jQuery(this);
+			var imgURL = $img.attr('src');
+			$(".badgeHolder").load(imgURL + " svg", function() {
+				//get assertion data
 
+		});
+	});
 });
 ```
 
-All of our code will be placed in here. Remember we saw above that a baked SVG badge has an `openbadges:assertion` element containing the assertion JSON, inside `CDATA` tags as follows:
+The rest of the code will be placed in here. Remember we saw above that a baked SVG badge has an `openbadges:assertion` element containing the assertion JSON, inside `CDATA` tags as follows:
 
 ```xml
 <svg version="1.1" baseProfile="full" width="100%" height="100%" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" xmlns:openbadges="http://openbadges.org">
@@ -499,12 +506,11 @@ All of our code will be placed in here. Remember we saw above that a baked SVG b
 Let's retrieve the assertion:
 
 ```js
-var assertion=JSON.parse(document.getElementById('badge')
-	.contentDocument.getElementsByTagName('openbadges:assertion')[0]
+var assertion=JSON.parse(document.getElementsByTagName('openbadges:assertion')[0]
 	.innerHTML.replace("<![CDATA[", "").replace("]]>", ""));
 ```
 
-We get the object element using its ID, get the content of the SVG document displayed within it, find the `openbadges:assertion` element content and get rid of the `CDATA` sections so that we are left with the assertion JSON. It will have the following structure:
+We find the `openbadges:assertion` element content and get rid of the `CDATA` sections so that we are left with the assertion JSON. It will have the following structure:
 
 ```json
 {
@@ -527,33 +533,38 @@ We have this in the `assertion` variable, so let's build the issue date and badg
 
 ```js
 //get the assertion issued date
-var issuedDate = new Date((assertion.issuedOn)*1000).toLocaleFormat('%d %B %Y');
+var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+var badgeDate = new Date((assertion.issuedOn)*1000);
+var issuedDate = badgeDate.getDate() +' '+months[badgeDate.getMonth()]+' '+badgeDate.getFullYear();
 ```
 
 We retrieve the field from the `assertion` object and prepare the date to display in a readable way. Next let's get the badge name, which we can get from the badge class JSON. __Note that the current assertion specification indicates that the badge class should be included as a URL in the `badge` field, however proposals under discussion indicate a badge class object included inline instead.__
 
-Since the assertion we are dealing with includes the badge class URL, we need to load that file and retrieve the badge name from there. We can do so as follows:
+Since the assertion we are dealing with includes the badge class URL, we need to load that file and retrieve the badge name from there. We can do so in various ways, for example using [JSONProxy](https://jsonp.nodejitsu.com/) - downloaded and included in the page as follows:
+
+```html
+<script src="jsonp.js"></script>
+```
+
+Then we can use the `jsonp` function after the point in the script where we retrieved the issue date:
 
 ```js
-var badgeName;
-$.getJSON(assertion.badge, function(data) {
-	//get the name and display it
-
+var badgeName; 
+$.jsonp({
+	url: assertion.badge, 
+	success: function(data){
+	//build data into the page
+	
+	}
 });
 ```
 
-We use `getJSON` to load the badge class file from the URL in the `badge` field in the assertion. (__This code is simplified - your code will need to be a little more complex in reality to work across browsers, particularly if your page is on a different domain from the badge class file.__) 
+We load the badge class file from the URL in the `badge` field in the assertion.
 
-Inside this function, we can now retrieve the name:
-
-```js
-//badge class name field
-badgeName=data.name;
-```
-
-Let's now build the date and name into the page display as a hover effect on the badge image. Still inside the `getJSON` function:
+Inside the success function, we can now retrieve the name and build it, along with the date, into the page display as a hover effect on the badge image:
 
 ```js
+badgeName = data.name; 
 //hover effect
 $(".badgeHolder").hover(function() { 
 	//overlay
@@ -563,7 +574,7 @@ $(".badgeHolder").hover(function() {
 		"</strong></span>"));
 	}, function() {
 		$(this).find("span:last").remove();
-	});
+});
 ```
 
 The containing `badgeHolder` element will have the hover effect applied to it. When the user hovers over it, we build a span element including the badge name and issue date, which will disappear when the mouse moves away.
@@ -588,7 +599,7 @@ Since you can use JavaScript DOM manipulation and CSS on the elements inside an 
 
 Let's look at another example page in which we manipulate the content of the SVG itself and apply animated interactive effects on it. We'll start by manipulating the content of the SVG and using CSS3 animation on hover. After that we'll look at SVG animation.
 
-This time let's use an `img` element to show the SVG in the page:
+Let's use an `img` element to show the SVG in the page again:
 
 ```html
 <!DOCTYPE html>
@@ -601,82 +612,55 @@ body, html {background:#000000; font-family:sans-serif;}
 </head>
 <body>
 <div class='badgeHolder'>
-<img class="svg" src="baked-badge.svg"/>
+<img class="svg" src="baked-svg-badge.svg"/>
 </div>
 <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="jsonp.js"></script>
 <script type="text/javascript">
+//write the SVG into the page
+jQuery('img.svg').each(function(){
+	var $img = jQuery(this);
+	var imgURL = $img.attr('src');
+	$(".badgeHolder").load(imgURL + " svg", function() { 
+		//get assertion data
+		var assertion=JSON.parse(document.getElementsByTagName('openbadges:assertion')[0]
+			.innerHTML.replace("<![CDATA[", "").replace("]]>", "")); 
+		//get the assertion issued date
+		var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+		var badgeDate = new Date((assertion.issuedOn)*1000);
+		var issuedDate = badgeDate.getDate() +' '+months[badgeDate.getMonth()]+' '+badgeDate.getFullYear();
+		//get badge name
+		var badgeName;
+		$.jsonp({
+			url: assertion.badge, 
+			success: function(data){
+				badgeName = data.name; 
+				//write into shape
 
+			}
+		});
+	});
+});
 </script>
 </body>
 </html>
 ```
 
-We'll use jQuery to apply the interactive effect and include some initial CSS code, which we will add to. Use the name of a baked SVG badge image you have in your own page. In the `script` in the page `body`, we'll include the JavaScript functionality in the following section:
+We again use jQuery and JSONProxy to apply the interactive effect and include some initial CSS code, which we will add to. This time we'll write the badge name and date into the SVG itself. We'll use a `text` element to append these pieces of text information as the last element inside the SVG, which will make it appear on top of the existing elements:
 
 ```js
-jQuery(document).ready(function() {
-	//write the SVG into the page
-
-});
-```
-
-This time we'll use a slightly different approach, writing the SVG content into the page so that the script can interact with the shapes inside it (_see the following Stack Overflow answer for more on this technique_ http://stackoverflow.com/questions/11978995/how-to-change-color-of-svg-image-using-css-jquery-svg-image-replacement/):
-
-```js
-//write the SVG into the page
-jQuery('img.svg').each(function(){
-	var $img = jQuery(this);
-	var imgURL = $img.attr('src');
-	jQuery.get(imgURL, function(data) {
-		var $svg = jQuery(data).find('svg');
-		$img.replaceWith($svg); 
-		//get assertion data
-
-	});
-});
-```
-
-Now the SVG content is in the page, so our script can manipulate it. Let's get the assertion data as we did in the previous example, starting with the issue date:
-
-```js
-var assertion=JSON.parse(document.getElementsByTagName('openbadges:assertion')[0]
-	.innerHTML.replace("<![CDATA[", "").replace("]]>", "")); 
-//get the assertion issued date
-var issuedDate = new Date((assertion.issuedOn)*1000).toLocaleFormat('%d %B %Y');
-//get badge name
-
-```
-
-Now we can get the badge name using the same approach as before:
-
-```js
-//get badge name
-var badgeName;
-$.getJSON(assertion.badge, function(data) {
-	//badge class name field
-	badgeName=data.name;
-	//write into the shape
-
-});
-```
-
-__As above, this code is simplified for demonstration - your code will require a few additional steps to work across browsers and with the data coming across domains.__
-
-Then we can write the badge name into the page, along with the date. We'll use a `text` element to append these pieces of text information as the last element inside the SVG, which will make it appear on top of the existing elements:
-
-```js
-$('svg').append("<text x='50' y='110' text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0'><tspan class='title'>"+badgeName+"</tspan><tspan dy='10' class='date'>"+issuedDate+"</tspan></text>");
+$('svg').append("<text x='50' y='50' text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0'><tspan class='title'>"+badgeName+"</tspan><tspan dy='10' class='date'>"+issuedDate+"</tspan></text>");
 $("body").html($("body").html());//refresh to display amendments
 ```
 
-We use staggered `tspan` elements for the two text strings. Initially the text is positioned outside the visible shape, so it isn't seen straight away - we will show it on hover. We'll use the class names to style the two sections of text - with the following added to the CSS for general styling of the new elements:
+We use staggered `tspan` elements for the two text strings. Initially the text isn't seen - we will show it on hover. We'll use the class names to style the two sections of text - with the following added to the CSS for general styling of the new elements:
 
 ```css
 tspan.title {fill:#660000;}
 tspan.date {fill:#006600; font-style:italic;}
 ```
 
-Let's use CSS `transition` and `transform` rules to style the new SVG elements, as well as adjusting the properties of the existing shapes:
+Let's use CSS rules to style the new SVG elements, as well as adjusting the properties of the existing shapes:
 
 ```css
 svg path, svg polygon, svg text {
@@ -691,13 +675,29 @@ svg:hover polygon {
 }
 svg:hover text {
 	fill-opacity: 1.0;
-	transform:translateY(-60px);
 }
 ```
 
 As you can imagine, you would need to know something about the content of an SVG badge in order to achieve this. In this case we apply properties to any `path` and `polygon` elements in the shape, as well as the `text` element we know is there (because we just added it :wink:). You could theoretically keep your CSS as generic as possible so that it would work for a wide variety of SVG badges regardless of the shapes they contain.
 
-The effect defined above fades the existing SVG content on hover, applies a stroke and slides the new text element into view, with a transition making the effect elapse over a specific duration.
+The effect defined above fades the existing SVG content on hover, applies a stroke and fades the new text element into view, with a transition making the effect elapse over a specific duration.
+
+In supporting browsers, you could enhance the effect to slide the text in with a `translate` transform, by starting the `text` below the visible shape using its `y` attribute:
+
+```js
+$('svg').append("<text x='50' y='110' text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0'><tspan class='title'>"+badgeName+"</tspan><tspan dy='10' class='date'>"+issuedDate+"</tspan></text>");
+```
+
+Then you could add a `translate` transform to the text hover section in the CSS:
+
+```css
+svg:hover text {
+	fill-opacity: 1.0;
+	transform:translateY(-60px);
+}
+```
+
+Although it will only work in certain browsers, this slides the text up into view on hover.
 
 ![SVG effect start](https://cloud.githubusercontent.com/assets/6666370/4024693/3e850a0a-2bd5-11e4-8533-9e1a98609a10.png)
 ![SVG effect midway](https://cloud.githubusercontent.com/assets/6666370/4015031/fdf5c6d2-2a26-11e4-888a-8504d18e74a9.png)
