@@ -6,10 +6,10 @@ As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badge
  * _when you award badges to earners_
 * **small file sizes** for your badge images
 * **scaling up and down** of badge images _**with no loss of quality**_
-* **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ 
- * _without relying on tools such as the Mozilla Backpack `baker` or the Open Badges Bakery_
+* **bake assertion data** _**directly into your SVG markup**_ 
+ * _without relying on tools such as Mozilla Backpack `baker` or Open Badges Bakery_
 * **build templates** you can **_adapt_** to suit different badges
- * _within markup (using a text editor or in code), without requiring graphic design tools_
+ * _within markup (with text editor / in code), without graphic design tools_
 * **animated / interactive** displays of your badges more easily achievable
  * _courtesy of HTML5, CSS3 and JavaScript coding, all of which runs in the browser_
 * __easier parsing__ of your baked badges by displayer implementations 
