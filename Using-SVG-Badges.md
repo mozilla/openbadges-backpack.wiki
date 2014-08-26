@@ -29,6 +29,7 @@ In this guide, we look at various aspects of using SVGs in a badging system, fro
  * [Displaying Baked SVG Badges](#displaying-baked-svg-badges)
    * [Displaying Signed Badges](#displaying-signed-badges)
  * [Animated and Interactive SVG Badges](#animated-and-interactive-svg-badges)
+   * [SVG Animation](#svg-animation)
 
 ## SVG Basics
 
@@ -705,6 +706,199 @@ Although it will only work in certain browsers, this slides the text up into vie
 
 You can see a demo of the effect here: http://suesmith.github.io/svg-display-interactive.html
 
-As you can imagine, you could apply many different CSS interaction and animation effects to the content of the SVG badge, including keyframe animations. Next up we'll look at SVG animation (rather than CSS3).
+As you can imagine, you could apply many different CSS interaction and animation effects to the content of the SVG badge, including keyframe animations. Next up we'll look at SVG animation (rather than CSS).
 
-_More guidance coming soon..._
+#### SVG Animation
+
+We have seen a little of how you could use CSS animations when displaying baked SVG badges - let's look at how you can use the SVG animation elements `animate` and `animateTransform` to apply more effects.
+
+We'll start with the same approach as before for writing the badge into the page:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<style type="text/css">
+
+</style>
+</head>
+<body>
+<div class='badgeHolder'>
+<img class="svg" src="baked-svg-badge.svg"/>
+</div>
+<div id="stuff"></div>
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+<script src="jsonp.js"></script>
+<script type="text/javascript">
+jQuery(document).ready(function() {
+
+	//put svg inline
+	jQuery('img.svg').each(function(){
+		var $img = jQuery(this);
+		var imgURL = $img.attr('src');
+		$(".badgeHolder").load(imgURL + " svg", function() {
+		
+			//get assertion data
+			var assertion=JSON.parse(document.getElementsByTagName('openbadges:assertion')[0]
+				.innerHTML.replace("<![CDATA[", "").replace("]]>", "")); 
+			//get the assertion issued date
+			var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+			var badgeDate = new Date((assertion.issuedOn)*1000);
+			var issuedDate = badgeDate.getDate() +' '+months[badgeDate.getMonth()]+' '+badgeDate.getFullYear();
+			
+			//get badge name
+			var badgeName; 
+			$.jsonp({
+				url: assertion.badge, 
+				success: function(data){
+					badgeName = data.name; 
+					//build name and date into SVG
+					$('svg').append("<text x='50' y='110' text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0'>"+
+						"<tspan class='title'>"+badgeName+"</tspan>"+
+						"<tspan dy='10' class='date'>"+issuedDate+"</tspan>"+
+						"</text>");
+					$("body").html($("body").html());//refresh to display amendments		
+
+				}
+			});
+	});
+});
+});
+</script>
+
+</body>
+</html>
+
+```
+
+To show how you can combine CSS and SVG animation, we'll use a few of the CSS properties we used last time:
+
+```css
+body, html {background:#000000; font-family:sans-serif;}
+.badgeHolder {width:500px; background:#ffffff; margin:auto; border-radius:15px;}
+svg path, svg polygon {
+	transition: 2s ease-in-out;
+}
+svg:hover path {
+	fill-opacity: 0.7;
+}
+svg:hover polygon {
+	fill-opacity: 0.4;
+}
+tspan.title {fill:#660000;}
+tspan.date {fill:#006600; font-style:italic;}
+```
+
+We don't include the translate transform because we will implement a different effect to slide the badge name and date into view. We'll change the line in which we build the name and date into the SVG to achieve a slightly different end result. Let's make the text slide up and then down, in a kind of bounce, by adding an `animate` element inside the `text` element. This will be the result:
+
+```xml
+<text x="50" y="110" text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0.0'>
+	<tspan class='title'>SVG Coder</tspan>
+	<tspan dy='10' class='date'>14 August 2014</tspan>
+	<animate attributeType="XML"
+		attributeName="y"
+		values="110;30;50"
+		dur="2s" 
+		begin="badge.mouseenter"
+		fill="freeze"/>
+</text>
+```
+
+The `y` attribute is given three values, the first below the visible badge area, the second near the top and the third in the middle. We start the animation when the mouse enters an element with "badge" as its ID - let's make that the SVG element by adding this attribute (inside the `jsonp` `success` function):
+
+```js
+$('svg').attr("id", "badge");
+```
+
+We will also fade the text into view, so our `text` element will contain another `animate` element:
+
+```xml
+<animate attributeType="XML"
+	attributeName="fill-opacity"
+	from="0.0" to="1.0"
+	dur="2s" 
+	begin="badge.mouseenter"
+	fill="freeze"/>
+```
+
+This will elapse at the same time and over the same duration as the animation for the text sliding up the badge. So that the effect is reversed when the user moves their mouse off the badge, we will also include another two `animate` elements:
+
+```xml
+<animate attributeType="XML"
+	attributeName="y"
+	values="50;30;110"
+	dur="2s" 
+	begin="badge.mouseleave"
+	fill="freeze"/>
+<animate attributeType="XML"
+	attributeName="fill-opacity"
+	from="1.0" to="0.0"
+	dur="2s" 
+	begin="badge.mouseleave"
+	fill="freeze"/>
+```
+
+Let's add these to the SVG by altering the line in which we add the text element:
+
+```js
+$('svg').append("<text x='50' y='110' text-anchor='middle' font-size='5' font-weight='bold' fill-opacity='0'>"+
+	"<tspan class='title'>"+badgeName+"</tspan>"+
+	"<tspan dy='10' class='date'>"+issuedDate+"</tspan>"+
+	"<animate attributeType='XML'"+
+		"attributeName='y'"+
+		"values='110;30;50'"+
+		"dur='2s'"+
+		"begin='badge.mouseenter'"+
+		"fill='freeze'/>"+
+	"<animate attributeType='XML'"+
+		"attributeName='fill-opacity'"+
+		"from='0.0' to='1.0'"+
+		"dur='2s'"+
+		"begin='badge.mouseenter'"+
+		"fill='freeze'/>"+
+	"<animate attributeType='XML'"+
+		"attributeName='y'"+
+		"values='50;30;110'"+
+		"dur='2s'"+
+		"begin='badge.mouseleave'"+
+		"fill='freeze'/>"+
+	"<animate attributeType='XML'"+
+		"attributeName='fill-opacity'"+
+		"from='1.0' to='0.0'"+
+		"dur='2s'"+
+		"begin='badge.mouseleave'"+
+		"fill='freeze'/>"+
+	"</text>");
+```
+
+To show the level of manipulation your scripts can have over SVG elements, let's also add an animation to another element. When the user clicks the `path` shape, let's rotate it using the following `animateTransform` element:
+
+```xml
+<animateTransform attributeType="XML"
+	attributeName="transform"
+	type="rotate"
+	from="0 50 50" to="360 50 50"
+	dur="2s" 
+	begin="click"
+	fill="freeze"/>
+```
+
+Add it in your script, after we appended the text element:
+
+```js
+$('path').append("<animateTransform attributeType='XML'"+
+	"attributeName='transform'"+
+	"type='rotate'"+
+	"from='0 50 50' to='360 50 50'"+
+	"dur='2s'"+
+	"begin='click'"+
+	"fill='freeze'/>");
+```
+
+You can see a demo of the effect here: http://suesmith.github.io/svg-display-animated.html
+
+The `path` shape spins when the user clicks it and the assertion data slides into view when the user rolls the mouse over the badge area.
+
+![Display Spin](https://cloud.githubusercontent.com/assets/6666370/4050467/08083748-2d58-11e4-94c2-ff8e3ead6037.png)
+
+The example we've built here is a trivial one, but you can begin to see how you could present baked SVG badges - including the assertion data - within animated and interactive pages, all within your client side code. For more on SVG animation, see the [MDN section](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/animate).
