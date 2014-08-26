@@ -19,6 +19,7 @@ We're currently in the process of updating the documentation for the Mozilla hos
 * [Open Badges Glossary](https://github.com/mozilla/openbadges/wiki/Glossary)
 * [New Issuers: Give Yourself a Badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge)
 * [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist)
+* [Using SVG Badges](https://github.com/mozilla/openbadges/wiki/Using-SVG-Badges)
 
 You can also see progress on the docs in the code on this branch: https://github.com/mozilla/openbadges/blob/doc-updates/docs/apis
 
