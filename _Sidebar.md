@@ -28,3 +28,4 @@
 * [Get Started with Open Badges](https://github.com/mozilla/openbadges/wiki/Get-Started-with-Open-Badges)
 * [Share your Badges with the Mozilla Backpack](https://github.com/mozilla/openbadges/wiki/Share-your-Badges-with-the-Mozilla-Backpack)
 * [Open Badges FAQs](https://github.com/mozilla/openbadges/wiki/Open-Badges-FAQs)
+* [Using SVG Badges](https://github.com/mozilla/openbadges/wiki/Using-SVG-Badges)
