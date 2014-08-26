@@ -1,19 +1,19 @@
 As an issuer, you can use the OBI tools with either PNG or SVG badges. SVG badges offer a range of potential advantages to issuers:
 
-* you can **generate SVG badge images dynamically**
+* **generate SVG badge images dynamically**
  * _within your site or application code_
-* you can **generate _baked_ SVG badges dynamically** 
+* **generate _baked_ SVG badges dynamically** 
  * _when you award badges to earners_
 * **small file sizes** for your badge images
-* badge images will **scale** up and down _**with no loss of quality**_
-* **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ code 
+* **scaling up and down** of badge images _**with no loss of quality**_
+* **bake assertion data** for both signed and hosted badges _**directly into your SVG markup**_ 
  * _without relying on tools such as the Mozilla Backpack `baker` or the Open Badges Bakery_
-* build **templates** you can **_adapt_** to suit different badges
- * _within markup (using a text editor or in code) and without requiring graphic design tools or image manipulation code_
-* potential for **animated** and/or **interactive** displays of your badges
+* **build templates** you can **_adapt_** to suit different badges
+ * _within markup (using a text editor or in code), without requiring graphic design tools_
+* **animated / interactive** displays of your badges more easily achievable
  * _courtesy of HTML5, CSS3 and JavaScript coding, all of which runs in the browser_
-* baked SVG badges will be __more readily parsed__ by displayer implementations 
- * _**extraction** process is **less labor-intensive** than with baked PNGs_
+* __easier parsing__ of your baked badges by displayer implementations 
+ * _extraction process is less labor-intensive than with baked PNGs_
 
 In this guide, we look at various aspects of using SVGs in a badging system, from building them dynamically to baking and displaying them.
 
