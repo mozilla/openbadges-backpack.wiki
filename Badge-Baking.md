@@ -39,3 +39,5 @@ See these threads for more info on developments in the baking process:
 
 * https://github.com/mozilla/openbadges-specification/issues/5
 * https://github.com/mozilla/openbadges/issues/1029
+
+See also: [Using SVG Badges](https://github.com/mozilla/openbadges/wiki/Using-SVG-Badges) for an overview of baking with SVG badge images, which you can achieve without relying on other tools.
