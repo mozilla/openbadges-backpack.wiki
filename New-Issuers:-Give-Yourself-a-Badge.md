@@ -153,6 +153,7 @@ See the following links for next steps:
 * [Using Backpack Connect](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
 * [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
 * [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges)
+* [Using SVG Badges](https://github.com/mozilla/openbadges/wiki/Using-SVG-Badges)
 
 ## Help
 
