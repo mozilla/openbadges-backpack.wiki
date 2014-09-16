@@ -206,7 +206,7 @@ A tool used to [assess](#assessment) badge [criteria](#criteria) in a standardiz
 
 <a name="signed"></a>**Signed Badge**
 
-A signed badge is a badge awarded to an earner, which the issuer is using a JSON Web Signature to represent. In a [hosted](#hosted) badge, the [assertion](#assertion), [badge class](#badge-class) and [issuer organization](#issuer-organization) are each stored in a hosted JSON file. With a _signed_ badge, the [badge class](#badge-class) and [issuer organization](#issuer-organization) are still stored in hosted files, but the assertion itself is represented by a JWS.
+A signed badge is a badge awarded to an earner, which the issuer represents using a JSON Web Signature. In a [hosted](#hosted) badge, the [assertion](#assertion), [badge class](#badge-class) and [issuer organization](#issuer-organization) are each stored in a hosted JSON file. With a _signed_ badge, the [badge class](#badge-class) and [issuer organization](#issuer-organization) are still stored in hosted files, but the assertion itself is represented by a JWS.
 
 See also [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
 
