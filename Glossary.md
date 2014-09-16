@@ -86,11 +86,7 @@ The consumer is someone viewing a badge [awarded](#award) to an [earner](#earner
 
 <a name="criteria"></a>**Criteria**
 
-A definition of the requirements for earning a [badge](#badge)
-* A badge may be associated with multiple criteria
-* Criteria can be required or not
-* Reviewers compare submitted earner [evidence](#evidence) against criteria during [assessment](#assessment)
-* Criteria must be associated with a [description](#description) and indication of acceptable [evidence](#evidence).
+A definition of the requirements for earning a [badge](#badge). In a badge class, the criteria is included as a URL.
 
 <a name="description"></a>**Description**
 
