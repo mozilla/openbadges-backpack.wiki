@@ -116,7 +116,7 @@ A person who has met the necessary requirements to earn a [badge](#badge). Badge
 <a name="evidence"></a>**Evidence**
 
 Submitted proof that an [earner](#earner) meets the [criteria](#criteria) for a badge they are applying for
-* Can be links, text, images, and other media.
+* Can be a link to text, images, and other media.
 
 <a name="feedback"></a>**Feedback**
 
