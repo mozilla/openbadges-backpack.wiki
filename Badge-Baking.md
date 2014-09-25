@@ -8,6 +8,8 @@ For a detailed overview of the structures used in a baked badge, see the [Badge 
 
 * [Local Baking](#local-baking)
  * [Open Badges Bakery](#open-badges-bakery)
+    * [Command Line](#command-line)
+    * [Library Usage](#library-usage)
  * [Baking SVGs](#baking-svgs)
 * [Using the Baking Service REST API](#using-the-baking-service-rest-api)
  * [Baking Process](#baking-process)
@@ -26,6 +28,8 @@ You can install the bakery using Node Package Manager as follows:
 ```
 npm install openbadges-bakery
 ```
+
+#### Command Line
 
 You can use it on the command line as follows:
 
@@ -54,6 +58,8 @@ bin/oven --in bakedbadge.png --extract
 ```
 
 The terminal should write out the assertion JSON.
+
+#### Library Usage
 
 If you want to build badge baking and/or extracting into a Web application, you can use the bakery library. To use it in a node.js app, you could take the following approach:
 
