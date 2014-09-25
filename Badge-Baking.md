@@ -33,11 +33,27 @@ You can use it on the command line as follows:
 oven [--in ./path/to/image.svg] [--out ./path/to/baked-image.svg] <data>
 ```
 
-This takes an image and writes the assertion `data` into it, writing the result out to the specified file. To extract the assertion data from an existing baked badge:
+This takes an image and writes the assertion `data` into it, writing the result out to the specified file. So, presuming you were in the `node_modules/openbadges-bakery` directory and had an image in the same directory that you wanted to bake:
+
+```
+bin/oven --in badgeimage.png --out bakedbadge.png '{"uid": "123456789abcdefghi987654321jklmnopqr", "recipient": ...}'
+```
+
+This would bake the included assertion JSON into "badgeimage.png", writing the baked version out to "bakedbadge.png".
+
+To extract the assertion data from an existing baked badge:
 
 ```
 oven [--in path/to/image.png] --extract
 ```
+
+For the above example, you could extract from the baked badge you created:
+
+```
+bin/oven --in bakedbadge.png --extract
+```
+
+The terminal should write out the assertion JSON.
 
 If you want to build badge baking and/or extracting into a Web application, you can use the bakery library. To use it in a node.js app, you could take the following approach:
 
