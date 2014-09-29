@@ -2,6 +2,12 @@
 
 Welcome to the Mozilla Backpack repo! To get started with Open Badges, see the following pages.
 
+* [I want to learn what's involved in issuing badges.](#badge-issuer-intro)
+* [I want to start using the Mozilla Backpack tools to issue badges.](#badge-issuer-tools)
+* [I want to become a badge displayer.](#badge-displayer-intro)
+* [I want to learn more about Open Badges generally.](#general-intro)
+
+<a name="badge-issuer-intro"></a>
 If you want to get started __issuing__ badges:
 * [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
  * _initial introduction to the concepts you need to understand as an issuer_
@@ -12,6 +18,7 @@ If you want to get started __issuing__ badges:
 * [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist)
  * _overview of the steps required to issue badges within the OBI_
 
+<a name="badge-issuer-tools"></a>
 If you're ready to use the Mozilla Backpack tools in your __issuing__ implementation:
 * [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
  * _the Issuer API lets you push earner badges to the Mozilla Backpack_
@@ -26,6 +33,7 @@ If you're ready to use the Mozilla Backpack tools in your __issuing__ implementa
 * [Using SVG Badges](https://github.com/mozilla/openbadges/wiki/Using-SVG-Badges)
  * _guide to creating, baking and displaying SVG badges_
 
+<a name="badge-displayer-intro"></a>
 If you want to __display__ badges:
 * [Open Badges Onboarding: Displayers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Displayers)
  * _introduction to concepts you'll need to understand if you want to display Open Badges_
@@ -34,6 +42,7 @@ If you want to __display__ badges:
 * [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display)
  * _guide to verifying badges for validity before you display them_
 
+<a name="general-intro"></a>
 General info about badges:
 * [Get Started with Open Badges](https://github.com/mozilla/openbadges/wiki/Get-Started-with-Open-Badges)
  * _general introduction to Open Badges_
