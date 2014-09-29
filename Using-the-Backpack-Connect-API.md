@@ -1,4 +1,4 @@
-As an issuer, you can push earner badges to the Mozilla hosted Backpack with their permission. You can do this using the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) or using Backpack Connect. This guide demonstrates using the Backpack Connect approach to send earner badges to their Backpacks.
+As an issuer, you can push earner badges to the Mozilla hosted Backpack with their permission. You can do this using the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) or using Backpack Connect. This guide demonstrates using the [Backpack Connect](https://github.com/mozilla/openbadges/blob/doc-updates/docs/apis/backpack_connect.md) approach to send earner badges to their Backpacks.
 
 With the Issuer API, the user must grant permission every time you attempt to push to their Backpack. With Backpack Connect, you can manage user permission on an ongoing basis, using a persistent session. Once the earner has granted you permission to push badges to their Backpack, you will be able to do so without their interaction __unless they revoke your permission, which they can do at any time__.
 
