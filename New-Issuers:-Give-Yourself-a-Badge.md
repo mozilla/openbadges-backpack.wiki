@@ -44,7 +44,9 @@ Your Open Badge will be defined as a __badge class__. The badge class describes 
 }
 ```
 
-Replace the domain names/ URLs in the `image`, `criteria` and `issuer` fields to match your own site. We will create the image file and issuer JSON file soon, but you should adjust the `criteria` value to match an existing (or new) page on your site - _for a real badge this should be a Web page describing the criteria for earning the badge_. Save your badge class as a `.json` file, giving it `rookie-badge-class.json` as the file name.
+* Replace the domain names/ URLs in the `image`, `criteria` and `issuer` fields to match your own site. 
+ * We will create the image file and issuer JSON file soon, but you should adjust the `criteria` value to match an existing (or new) page on your site - _for a real badge this should be a Web page describing the criteria for earning the badge_. 
+* Save your badge class as a `.json` file, giving it `rookie-badge-class.json` as the file name.
 
 ### Create the Badge Image
 
@@ -65,7 +67,7 @@ As you saw in the badge class JSON, each badge is linked to information about th
 }
 ```
 
-Alter the `name` value to whatever you want your name to be as a badge issuer - _this could be your name as an individual or the name of your organization/ department/ program_. Replace the `url` value with your website address - _this link to the issuer site is used to validate awarded badges for verification_. Save the file with the name listed in your _badge class_ `issuer` field (`badge-issuer.json`) in the example above.
+Alter the `name` value to whatever you want your name to be as a badge issuer - _this could be your name as an individual or the name of your organization/ department/ program_. Replace the `url` value with your website address - _this link to the issuer site is used to validate awarded badges for verification_. __Save the file with the name listed in your _badge class_ `issuer` field (`badge-issuer.json`) in the example above.__
 
 __Note:__ 
 Some proposed changes to the assertion specification are currently under discussion. See these threads in particular:
@@ -74,7 +76,7 @@ Some proposed changes to the assertion specification are currently under discuss
 
 ### Host the Badge
 
-Upload your badge class JSON file, image file and issuer JSON file to your server, __making sure the image and issuer JSON are stored at the locations you listed as URLs in the badge class `image` and `issuer` fields__.
+Upload your ___badge class JSON file___, ___image file___ and ___issuer JSON file___ to your server, __making sure the image and issuer JSON are stored at the locations you listed as URLs in the badge class `image` and `issuer` fields__.
 
 ## Step 2: Award the Badge
 
@@ -120,6 +122,8 @@ In order to share the badge, you would typically want to push it to a backpack. 
 
 All you need to do to issue a badge is host the three JSON files and the badge image, which is sufficient for many systems (for example if you use the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) to push to earners' Backpacks. However, you can also __bake__ the assertion data into the badge image, which will make it more portable for the earner (in this case you). Let's do that so that we can import the badge into your Mozilla Backpack. 
 
+_Note that if you use the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) to push to the Mozilla Backpack you do not need to bake your badges - the API will bake them for you._
+
 ### Verify the Assertion
 
 Before we attempt to bake the badge, let's first validate the badge assertion in case there are any errors in it. Visit the [validator](http://validator.openbadges.org/) and paste in the URL of your badge assertion (should be the same as your assertion `verify.url` field). Check your assertion for validity - if the validator returns any errors it will provide details, so you can take steps to fix them.
@@ -148,7 +152,7 @@ Your new badge should appear in your Backpack!
 
 ## Next Steps
 
-In this tutorial we have created a new badge, issued it, baked it and imported it into the Mozilla Backpack. Although this is a simplistic example, whatever your aims are as an issuer, you should now have gained enough of an understanding to get started on your issuing implementation. You will typically be able to use one issuer JSON file for all of your badges, with a badge class file for each badge you plan on awarding (one badge class can potentially be awarded to multiple earners), and a badge assertion __for each award you make to your earners__.
+In this tutorial we have created a new badge, issued it, baked it and imported it into the Mozilla Backpack. Although this is a simplistic example, whatever your aims are as an issuer, you should now have gained enough of an understanding to get started on your issuing implementation. You will typically be able to use one issuer organization JSON file for all of your badges, with a badge class file for each badge you plan on awarding (one badge class can potentially be awarded to multiple earners), and a badge assertion __for each award you make to your earners__.
 
 See the [Badge Lab Tutorial](https://badgelab.herokuapp.com) for a more detailed guide to creating a badge assertion.
 
