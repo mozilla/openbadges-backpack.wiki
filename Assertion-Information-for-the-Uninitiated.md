@@ -18,6 +18,7 @@ Some proposed changes to the assertion specification are currently under discuss
 
 ## Contents
 
+* [TL;DR](#tldr)
 * [Assertion Structure](#assertion-structure)
 * [Assertion Content](#assertion-content)
  * [Overview](#overview)
@@ -33,6 +34,23 @@ Some proposed changes to the assertion specification are currently under discuss
 * [Extensions](#extensions)
 * [Assertion Format](#assertion-format)
 * [Verification](#verification)
+
+## TL;DR
+
+Assertions - the essentials:
+
+* an assertion is a JSON file (or JWS) describing a badge awarded to an earner
+ * assertions can be "signed" (a JSON Web Signature) or "hosted" (JSON file at a stable URL)
+* a badge issuer must create an assertion every time they award a badge
+* each assertion links to a badge class file
+ * the badge class describes what the badge represents
+ * each badge class links to an issuer organization (file describing the issuer)
+* an assertion can be "baked" (embedded) into a badge image
+ * so that the earner can take their badge anywhere online
+* assertions include information for badge displayers to verify the award
+* assertions can be revoked by the issuer
+
+For more detail and explanation, read on.
 
 ## Assertion Structure
 
