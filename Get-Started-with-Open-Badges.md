@@ -89,6 +89,7 @@ Other tools and resources include:
 * [BadgeKit](https://github.com/mozilla/openbadges-badgekit) which provides admin and back-end processing for issuing badges
 * the [Validator](http://validator.openbadges.org/) for validating badge assertions
 * the [Open Badges Specifications](https://github.com/mozilla/openbadges-specification)
+* the [Open Badges Displayer](https://github.com/cmcavoy/openbadges-displayer.js) script for presenting baked badges in an interactive component using only client-side code
 
 Many of the tools are built using node.js and you can see (or contribute to) the code on GitHub.
 
