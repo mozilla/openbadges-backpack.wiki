@@ -2,6 +2,7 @@ In the world of Open Badges, an issuer is an individual or organization who crea
 
 ## Contents
 
+* [tl;dr](#tldr)
 * [Who's Involved](#whos-involved)
 * [What does an Issuer do?](#what-does-an-issuer-do)
 * [Open Badge Infrastructure](#open-badge-infrastructure)
@@ -16,6 +17,23 @@ In the world of Open Badges, an issuer is an individual or organization who crea
 * [Verification](#verification)
 * [BadgeKit](#badgekit)
 * [Resources and Next Steps](#resources-and-next-steps)
+
+## TL;DR
+
+The simplest implementation of issuing Open Badges involves the following tasks:
+
+* host an issuer organization JSON file
+ * _this describes the issuer_
+* host a badge class JSON file for each available badge
+ * _describes what the badge represents_
+ * _links to the issuer file_
+* host an image for each available badge
+ * _is linked from the badge class file_
+* host a badge assertion JSON file for each awarded badge
+ * _this describes the earner, badge and detail of the award_
+ * _links to the badge class file_
+
+This is the essence of what an issuer does, but a number of additional steps/ variations may be involved, as you can see in the below sections.
 
 ## Who's Involved?
 
