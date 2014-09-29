@@ -114,6 +114,8 @@ To display badges you need:
 * access to the earner's email address
  * _which should be converted to their ID if using the Mozilla Backpack_
 
+If you are displaying baked badges, you can use the [Open Badges Displayer](https://github.com/cmcavoy/openbadges-displayer.js) script to present an interactive component using only client-side code.
+
 ## Resources and Next Steps
 
 For additional support:
