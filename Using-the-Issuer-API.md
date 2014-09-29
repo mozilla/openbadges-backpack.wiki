@@ -92,7 +92,7 @@ OpenBadges.issue_no_modal(['abcdeFGHIJ12345.abcdeFGHIJ12345abcdeFGHIJ12345._abcd
 
 If it is called, your callback method will receive an indicator of errors or success pushing the earner's badge to their Backpack. 
 
-If successful, your callback will receive the list of assertions (URLs or signature strings) for the badges added to the earner Backpack - _via the second parameter to the function, `successes` in the example_). Otherwise, your callback will receive a list of errors _via the first parameter - `errors` in the example_, including each assertion that was not added to the Backpack, together with the reason.
+If successful, your callback will receive the list of assertions (URLs or signature strings) for the badges added to the earner Backpack (_via the second parameter to the function, `successes` in the example_). Otherwise, your callback will receive a list of errors (_via the first parameter - `errors` in the example_), including each assertion that was not added to the Backpack, together with the reason.
 
 #### Errors
 
@@ -158,4 +158,4 @@ The Backpack will also indicate errors to the earner, for example:
 
 ![Issue Error](https://cloud.githubusercontent.com/assets/6666370/3413447/a04602dc-fe0b-11e3-9164-154a23cae198.png)
 
-_This process applies to using the methods above, via which the earner must grant consent each time you attempt to push a badge to their Backpack. You may alternatively want to check out the [Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API), through which you can maintain a persistent session for the earner's Backpack, allowing you to acquire earner permission once, then push multiple badges without requiring repeated permission each time._
+_This user experience applies to using the methods above, via which the earner must grant consent each time you attempt to push a badge to their Backpack. You may alternatively want to check out the [Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API), through which you can maintain a persistent session for the earner's Backpack, allowing you to acquire earner permission once, then push multiple badges without requiring repeated permission each time._
