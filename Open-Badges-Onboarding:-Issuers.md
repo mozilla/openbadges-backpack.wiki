@@ -2,7 +2,7 @@ In the world of Open Badges, an issuer is an individual or organization who crea
 
 ## Contents
 
-* [tl;dr](#tldr)
+* [TL;DR](#tldr)
 * [Who's Involved](#whos-involved)
 * [What does an Issuer do?](#what-does-an-issuer-do)
 * [Open Badge Infrastructure](#open-badge-infrastructure)
