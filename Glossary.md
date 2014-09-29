@@ -13,8 +13,16 @@ An assertion is a JSON-structured representation of the data for a specific [bad
 * who issued the badge
 
 The assertion for a badge includes various data items required by the Open Badges [Specification](#specification). 
-* Required data items in an assertion include: a unique ID; the recipient; the badge URL; verification data; the issue date. 
-* Assertions can optionally also include: the badge image; an evidence URL; an expiry date.
+* Required data items in an assertion include: 
+ * a unique ID
+ * the recipient
+ * the badge URL
+ * verification data
+ * the issue date. 
+* Assertions can optionally also include: 
+ * the badge image (with assertion data [baked](#bake) into it)
+ * an evidence URL
+ * an expiry date.
 * An assertion can be stored in a [hosted](#hosted) file or a [JSON Web signature](#signed).
 * See the current [assertion specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md) for full details.
 
@@ -27,7 +35,7 @@ _This is only an example of what an assessment process might look like in a badg
 <a name="award"></a>**Award**
 
 Non-technical term for [issuing](#issue)
-* Alternatives include Present, Confer, Grant.
+* Alternatives include present, confer, grant.
 
 <a name="backpack"></a>**Backpack**
 
@@ -64,7 +72,7 @@ BadgeKit is a set of tools to make it easier for organizations to work with Open
 
 You can host BadgeKit on your own server - the code is all on [GitHub](https://github.com/mozilla/openbadges-badgekit).
 
-<a name"bake"></a>**Bake**, **Baking**, **Baked Badge**
+<a name="bake"></a>**Bake**, **Baking**, **Baked Badge**
 
 Badge baking is the process of embedding [assertion](#assertion) data into a badge image. The Mozilla Backpack includes a tool for baking badges.
 
@@ -73,7 +81,7 @@ See also [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
 <a name="claim-code"></a>**Claim code**
 
 A code created by an [issuer](#issuer) and given to an [earner](#earner) when they earn a badge. The earner can take the code and claim the badge associated with that code. 
-* Claim codes can be unique to the [earner](#earner) or multi-use so that many different earners can use a code to claim the same badge.
+* Claim codes can be unique to the [earner](#earner) or multi-use, in which case many different earners can use a code to claim the same badge.
 
 <a name="collect"></a>**Collect**, **Collection**
 
@@ -160,13 +168,13 @@ The OBI provides a range of tools to support badge issuing. Additionally, a numb
 
 <a name="issuer-api"></a>**Issuer API**
 
-The [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) is a resource provided within the [Mozilla Backpack](#mozilla-backpack). With the Issuer API, badge [issuers](#issuer) can push the badges they [award](#award) earners to the earner's Mozilla Backpack. The [earner](#earner) can then manage visibility of the badge, optionally making it available for public display.
+The [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) is a resource provided within the [Mozilla Backpack](#mozilla-backpack). With the Issuer API, badge [issuers](#issuer) can push the badges they [award](#award) earners to the Mozilla Backpack. The [earner](#earner) can then manage visibility of each badge, optionally making it available for public display.
 
 See also [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
 
 <a name="issuer-organization"></a>**Issuer Organization**
 
-When an [issuer](#issuer) creates badge classes, they include a link to another JSON file including information about the issuer organization. The information includes the issuer web address, which is used to [verify](#verify) the badge award.
+When an [issuer](#issuer) creates a badge class, they include a link to another JSON file describing the issuer organization. The information includes the issuer web address, which is used to [verify](#verify) the badge award.
 
 <a name="metadata"></a>**Metadata**
 
@@ -183,6 +191,10 @@ See also the [Mozilla Backpack repo](https://github.com/mozilla/openbadges)
 <a name="obi"></a>**Open Badge Infrastructure**, **OBI**
 
 The OBI is a set of software tools and specifications to support badging systems. These tools define the structures used in Open Badges and facilitate creating, issuing and displaying them.
+
+<a name="open-badges-displayer"></a>**Open Badges Displayer**
+
+The [Open Badges Displayer](https://github.com/cmcavoy/openbadges-displayer.js) is a script displayers can use to present [baked](#bake) badges in a Web page. The displayer script extracts the metadata from baked PNGs in the page, presenting certain data items in an interactive component. Displayers can use the script to implement badge display using only client-side code.
 
 <a name="public"></a>**Public Badge**
 
