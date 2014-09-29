@@ -19,6 +19,7 @@ Open Badges displayers present earner badges within digital contexts such as app
 Badge display essentials:
 * badge displayers can retrieve earner badges from a source such as the Mozilla Backpack
  * earners control which badges are public
+ * badges are associated with an earner email address
 * displayers present earned badges in digital contexts
 * displayers handle the assertion data for badges
  * this is the metadata describing an awarded badge
