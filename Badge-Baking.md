@@ -14,6 +14,7 @@ For a detailed overview of the structures used in a baked badge, see the [Badge 
 * [Using the Baking Service REST API](#using-the-baking-service-rest-api)
  * [Baking Process](#baking-process)
 * [Baking Options](#baking-options)
+* [Baked Badge Display](#baked-badge-display)
 
 ## Local Baking
 
@@ -195,3 +196,7 @@ See these threads for more info on developments in the baking process:
 
 * https://github.com/mozilla/openbadges-specification/issues/5
 * https://github.com/mozilla/openbadges/issues/1029
+
+## Baked Badge Display
+
+If you are looking to display baked badges in a Web page, the [Open Badges Displayer](https://github.com/cmcavoy/openbadges-displayer.js) automates presenting the metadata in an interactive component using only client-side code.
