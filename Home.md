@@ -2,28 +2,47 @@
 
 Welcome to the Mozilla Backpack repo! To get started with Open Badges, see the following pages.
 
-If you want to __issue__ badges:
-* [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
-* [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
-* [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
+If you want to get started __issuing__ badges:
 * [Open Badges Onboarding: Issuers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Issuers)
-* [Using the Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
-* [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
-* [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges)
+ * _initial introduction to the concepts you need to understand as an issuer_
+* [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated)
+ * _introduction to the key data structure in Open Badges - the assertion_
 * [New Issuers: Give Yourself a Badge](https://github.com/mozilla/openbadges/wiki/New-Issuers:-Give-Yourself-a-Badge)
+ * _accessible tutorial designed to get you acquainted with the key processes involved in badge issuing_
 * [Issuer Checklist](https://github.com/mozilla/openbadges/wiki/Issuer-Checklist)
+ * _overview of the steps required to issue badges within the OBI_
+
+If you're ready to use the Mozilla Backpack tools in your __issuing__ implementation:
+* [Using the Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API)
+ * _the Issuer API lets you push earner badges to the Mozilla Backpack_
+* [Using the Backpack Connect API](https://github.com/mozilla/openbadges/wiki/Using-the-Backpack-Connect-API)
+ * _the Backpack Connect API is an alternative tool for pushing to the Mozilla Backpack_
+* [Creating Signed Assertions](https://github.com/mozilla/openbadges/wiki/Creating-Signed-Assertions)
+ * _guide to creating signed assertions using JWS (JSON Web Signature) processing_
+* [Badge Baking](https://github.com/mozilla/openbadges/wiki/Badge-Baking)
+ * _guide to baking badges - embedding the metadata into the badge image_
+* [Revoking Issued Badges](https://github.com/mozilla/openbadges/wiki/Revoking-Issued-Badges)
+ * _guide to revoking a badge previously issued_
 * [Using SVG Badges](https://github.com/mozilla/openbadges/wiki/Using-SVG-Badges)
+ * _guide to creating, baking and displaying SVG badges_
 
 If you want to __display__ badges:
 * [Open Badges Onboarding: Displayers](https://github.com/mozilla/openbadges/wiki/Open-Badges-Onboarding:-Displayers)
+ * _introduction to concepts you'll need to understand if you want to display Open Badges_
 * [Using the Displayer API](https://github.com/mozilla/openbadges/wiki/Using-the-Displayer-API)
+ * _the Displayer API lets you retrieve earner badges from the Mozilla Backpack_
 * [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display)
+ * _guide to verifying badges for validity before you display them_
 
 General info about badges:
 * [Get Started with Open Badges](https://github.com/mozilla/openbadges/wiki/Get-Started-with-Open-Badges)
+ * _general introduction to Open Badges_
 * [Share your Badges with the Mozilla Backpack](https://github.com/mozilla/openbadges/wiki/Share-your-Badges-with-the-Mozilla-Backpack)
+ * _user guide to the Mozilla Backpack_
 * [Open Badges FAQs](https://github.com/mozilla/openbadges/wiki/Open-Badges-FAQs)
+ * _FAQs on Open Badges for issuers, displayers, earners, consumers_
 * [Open Badges Glossary](https://github.com/mozilla/openbadges/wiki/Glossary)
+ * _general Glossary with concepts relevant to anyone using Open Badges_
 
 ## Badge plumbing for all!
 
