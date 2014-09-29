@@ -1,5 +1,14 @@
 If you want to issue Open Badges either as an individual or on behalf of an organization, it may seem like there is a lot of conceptual and tech information to absorb. The easiest way to get to grips with it all is by doing something practical, so in this tutorial we will work through a basic badge issuing process. You will create a badge, award it to yourself and import it into your own Mozilla Backpack! By the end of the tutorial you should be well placed to approach your badge issuing project, however lightweight or extensive it is.
 
+In this tutorial we will carry out the following key badge issuing steps:
+* creating a badge
+ * including the image and metadata
+* awarding a badge
+ * creating a badge assertion
+* baking a badge
+ * embedding the metadata into the image
+* uploading a badge to the Mozilla Backpack
+
 _If you don't already have a Mozilla Backpack account you can create one at any time: http://backpack.openbadges.org_
 
 ## Contents
