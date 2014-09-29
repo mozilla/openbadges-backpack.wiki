@@ -143,7 +143,7 @@ app.listen(port, function() {
 });
 ```
 
-In this case the private key is in the same directory as the app. The example simply writes the JSON Web Signature string out to the browser for demonstration - in your own apps you will of course use the signature string, for example to [push the badge to the earner Backpack](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API).
+In this case the private key is in the same directory as the app. The example simply writes the JSON Web Signature string out to the browser for demonstration - in your own apps you will naturally use the signature string, for example to [push the badge to the earner Backpack](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API).
 
 The signature has the following structure:
 
