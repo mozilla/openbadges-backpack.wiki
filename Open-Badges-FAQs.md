@@ -181,6 +181,7 @@ A range of OBI tools and resources are available via GitHub, including:
 * [Federated Backpack](https://github.com/mozilla/badgekit-backpack)
 * [Bakery](https://github.com/mozilla/openbadges-bakery)
 * [Discovery](https://github.com/mozilla/openbadges-discovery)
+* [Directory](https://github.com/mozilla/openbadges-directory/)
 
 See also the [resource list](https://github.com/mozilla/openbadges-badgekit/wiki/BadgeKit-and-Open-Badges-Resources).
 
