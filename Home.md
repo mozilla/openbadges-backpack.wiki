@@ -41,6 +41,8 @@ If you want to __display__ badges:
  * _the Displayer API lets you retrieve earner badges from the Mozilla Backpack_
 * [Verifying Badges for Display](https://github.com/mozilla/openbadges/wiki/Verifying-Badges-for-Display)
  * _guide to verifying badges for validity before you display them_
+* [Open Badges Displayer](https://github.com/cmcavoy/openbadges-displayer.js)
+ * _script you can use to display baked badges in a Web page using only client-side code_
 
 <a name="general-intro"></a>
 General info about badges:
