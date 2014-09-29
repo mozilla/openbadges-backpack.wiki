@@ -8,10 +8,22 @@ _The sample code below will demonstrate signing a badge assertion in node.js._
 
 ## Contents
 
+* [Overview](#overview)
 * [Prepare your assertion](#prepare-your-assertion)
 * [Prepare your keys](#prepare-your-keys)
 * [Sign the assertion](#sign-the-assertion)
 * [Check the assertion](#check-the-assertion)
+
+## Overview
+
+To create a signed badge, issuers should:
+* have the relevant badge class and issuer JSON files hosted
+* prepare a private key for signing
+* host a corresponding public key for verification
+* create a badge assertion in JSON within your application code
+ * this should include the public key URL in the `verify` object
+* sign the assertion using the private key
+* validate your assertion signature
 
 ## Prepare your assertion
 
