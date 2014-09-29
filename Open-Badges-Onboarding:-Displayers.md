@@ -50,7 +50,7 @@ A displayer outputs a visual representation of the badges an earner has been awa
 
 * retrieving and parsing the badge JSON data
 * verifying the validity of each badge
-* including the badge representation for viewing
+* including elements of the badge metadata for viewing
 
 The badge data you retrieve as a displayer will originally have been created by a badge issuer. Issuers define a badge that is available for earning as a badge class. When an earner is awarded a badge, the issuer creates a badge assertion representing the award. The assertion includes a link to the badge class, which in turn includes a link to information about the issuer (which could be a person or an organization such as a school).
 
