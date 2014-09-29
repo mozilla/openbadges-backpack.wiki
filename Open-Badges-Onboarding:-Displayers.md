@@ -1,5 +1,6 @@
 Open Badges displayers present earner badges within digital contexts such as applications, websites and widgets. If you want to get started as a badge displayer, this document will introduce you to the key concepts and technologies involved.
 
+* [TL;DR](#tldr)
 * [Who's Involved](#whos-involved)
 * [What does a Displayer do?](#what-does-a-displayer-do)
 * [Open Badge Infrastructure](#open-badge-infrastructure)
@@ -12,6 +13,24 @@ Open Badges displayers present earner badges within digital contexts such as app
  * [Verifying Badges](#verifying-badges)
 * [Requirements](#requirements)
 * [Resources and Next Steps](#resources-and-next-steps)
+
+## TL;DR
+
+Badge display essentials:
+* badge displayers can retrieve earner badges from a source such as the Mozilla Backpack
+ * earners control which badges are public
+* displayers present earned badges in digital contexts
+* displayers handle the assertion data for badges
+ * this is the metadata describing an awarded badge
+ * describes the earner, what the badge represents and the issuer
+ * is structured in JSON
+ * displayers can present selected data items from the assertion alongside the badge
+* some displayed badges are "baked"
+ * this means that the assertion data is embedded into the image
+* displayers sometimes need to validate and verify badges
+ * this means checking that a badge is legitimate and structurally valid
+
+For more detail and explanation, read on.
 
 ## Who's Involved?
 
