@@ -7,7 +7,7 @@ Issuers can bake the assertion data into the badge image, so a baked badge provi
 You can bake a badge in various ways, including:
 
 * the [`baker` API](#using-the-baking-service-rest-api) within the Mozilla hosted Backpack
-* the [`openbadges-bakery`](https://github.com/mozilla/openbadges-bakery) tool
+* the [`openbadges-bakery`](#open-badges-bakery) tool
  * can be used in a Web browser, on the command line or within application code
 
 _If you use the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) to push earner badges to the Backpack, it will handle baking the badges for you._
