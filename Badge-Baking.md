@@ -1,15 +1,27 @@
 A baked badge is a badge image with assertion data embedded in it. If you're new to assertions, see [Assertion Information for the Uninitiated](https://github.com/mozilla/openbadges/wiki/Assertion-Information-for-the-Uninitiated) and the [assertion specification](https://github.com/mozilla/openbadges-specification/blob/master/Assertion/latest.md) - otherwise, read on.
 
-Issuers use assertions to represent the badges they have awarded to earners. Each badge assertion includes an image file for the badge and some metadata describing the earner, their awarded badge and the issuing organization. Issuers can bake the assertion data into the badge image, so linking to a baked badge provides a link to all of the descriptive and verification data about that awarded badge instance. Software with an awareness of the Open Badges structures can extract the metadata from a baked badge and carry out the same actions as on a hosted or signed badge assertion.
+Issuers use assertions to represent the badges they have awarded to earners. Each badge assertion includes an image file for the badge and some metadata describing the earner, their awarded badge and the issuing organization. 
 
-You can bake a badge in various ways, including with the [`baker` API](#using-the-baking-service-rest-api) provided within the Mozilla hosted Backpack. _If you use the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) to push earner badges to the Backpack, it will handle baking the badges for you._
+Issuers can bake the assertion data into the badge image, so a baked badge provides/ links to all of the descriptive and verification data about that awarded badge instance. Software with an awareness of the Open Badges structures can extract the metadata from a baked badge and parse it.
+
+You can bake a badge in various ways, including:
+
+* the [`baker` API](#using-the-baking-service-rest-api) within the Mozilla hosted Backpack
+* the [`openbadges-bakery`](https://github.com/mozilla/openbadges-bakery) tool
+ * can be used in a Web browser, on the command line or within application code
+
+_If you use the [Issuer API](https://github.com/mozilla/openbadges/wiki/Using-the-Issuer-API) to push earner badges to the Backpack, it will handle baking the badges for you._
 
 For a detailed overview of the structures used in a baked badge, see the [Badge Baking](https://github.com/mozilla/openbadges-specification/blob/master/Badge-Baking/latest.md) specification. For PNG badges, baking involves inserting an `iTXt` chunk with the keyword `openbadges` - the text is the badge assertion JSON or signature. For SVG badges, baking involves adding an `openbadges` element to the markup code - the element includes the assertion being baked.
 
 * [Local Baking](#local-baking)
  * [Open Badges Bakery](#open-badges-bakery)
     * [Command Line](#command-line)
+      * [Baking](#cli-bake)
+      * [Extracting](#cli-extract)
     * [Library Usage](#library-usage)
+      * [Baking](#lib-bake)
+      * [Extracting](#lib-extract)
  * [Baking SVGs](#baking-svgs)
 * [Using the Baking Service REST API](#using-the-baking-service-rest-api)
  * [Baking Process](#baking-process)
@@ -32,6 +44,9 @@ npm install openbadges-bakery
 
 #### Command Line
 
+<a name="cli-bake"></a>
+##### Baking
+
 You can use it on the command line as follows:
 
 ```
@@ -45,6 +60,9 @@ bin/oven --in badgeimage.png --out bakedbadge.png '{"uid": "123456789abcdefghi98
 ```
 
 This would bake the included assertion JSON into "badgeimage.png", writing the baked version out to "bakedbadge.png".
+
+<a name="cli-extract"></a>
+##### Extracting
 
 To extract the assertion data from an existing baked badge:
 
@@ -67,6 +85,9 @@ If you want to build badge baking and/or extracting into a Web application, you 
 ```js
 var bakery=require('openbadges-bakery');
 ```
+
+<a name="lib-bake"></a>
+##### Baking
 
 Then to bake an image with assertion data you could do something like this:
 
@@ -106,7 +127,10 @@ app.get('/bake', function(req, res){
 });
 ```
 
-This example uses assertion JSON, but you can use the bakery to bake a signature into your badges too. Here we provide the image and assertion data, calling on the bakery to bake it into the badge. The bakery returns the baked badge image data, which we then write out to file and output to the Web page.
+This example uses assertion JSON for a hosted badge, but you can use the bakery to bake signatures into your badges too. Here we provide the image and assertion data, calling on the bakery to bake it into the badge. The bakery returns the baked badge image data, which we then write out to file and output to the Web page.
+
+<a name="lib-extract"></a>
+##### Extracting
 
 If you want to extract the data from a baked badge image in a node app using the bakery, you can take the following approach:
 
