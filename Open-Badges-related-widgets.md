@@ -14,6 +14,7 @@
 
 ## Python
 * **openbadgeslib 0.1**: A library to sign and verify OpenBadges [https://pypi.python.org/pypi/openbadgeslib/](https://pypi.python.org/pypi/openbadgeslib/)
+
 ## Django
 * **Django Badger**: Badge issuing app for Django [https://github.com/lmorchard/django-badger](https://github.com/lmorchard/django-badger)
 
