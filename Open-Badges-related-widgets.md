@@ -1,4 +1,4 @@
-# Open Badges related widgets
+# Open Badges related widgets and libraries
 ## WordPress open badges widgets
 * **WPBadger** : a simple WordPress plugin for issuing badges and adding them to a user's Open Badges backpack [https://github.com/davelester/WPBadger](https://github.com/davelester/WPBadger) 
 * **WPBadgeDisplay**: a WordPress plugin for displaying Open Badges on your blog [https://github.com/davelester/WPBadgeDisplay](https://github.com/davelester/WPBadgeDisplay)
@@ -12,6 +12,8 @@
 * **D6 module**: Drupal 6 module for managing/issuing badges - ON HOLD [https://github.com/openmichigan/open_badges](https://github.com/openmichigan/open_badges)
 * **Badge Depot**: Drupal 7 module with OBI 1.0 support - [https://drupal.org/project/1897850/git-instructions](https://drupal.org/project/1897850/git-instructions)
 
+## Python
+* **openbadgeslib 0.1**: A library to sign and verify OpenBadges [https://pypi.python.org/pypi/openbadgeslib/](https://pypi.python.org/pypi/openbadgeslib/)
 ## Django
 * **Django Badger**: Badge issuing app for Django [https://github.com/lmorchard/django-badger](https://github.com/lmorchard/django-badger)
 
