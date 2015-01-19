@@ -195,7 +195,7 @@ As you can imagine, you could both bake and extract the data from SVG badges in 
 
 ## Using the Baking Service REST API
 
-The Backpack repo documentation contains an overview of using the [Badge Baking API](https://github.com/mozilla/openbadges/blob/doc-updates/docs/apis/baking_api.md).
+The Backpack repo documentation contains an overview of using the [Badge Baking API](https://github.com/mozilla/openbadges-backpack/blob/master/docs/apis/baking_api.md).
 
 Essentially, to use the `baker` API, send a `GET` request to:
 
