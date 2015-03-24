@@ -31,7 +31,7 @@ You can use the conversion service in a variety of ways, for example manually in
 
 To convert an earner email address to Backpack user ID in the browser, visit:
 
-http://backpack.openbadges.org/displayer/convert/email
+https://backpack.openbadges.org/displayer/convert/email
 
 Enter the earner email address to convert to their ID - copy the returned ID to use in your Displayer API calls.
 
@@ -42,7 +42,7 @@ Enter the earner email address to convert to their ID - copy the returned ID to 
 You can make a REST API request to the `convert` service in the Mozilla Backpack to convert an earner email to their user ID, which you can then use in your calls to the Displayer API. The URL for the service is the same as the browser version above:
 
 ```
-http://backpack.openbadges.org/displayer/convert/email
+https://backpack.openbadges.org/displayer/convert/email
 ```
 
 ..._presuming you are using the Mozilla hosted Backpack at `backpack.openbadges.org`_
@@ -54,7 +54,7 @@ You can try the endpoint out in a terminal/ command prompt using cURL and/or inc
 If you have an account with the Mozilla hosted Backpack, you can try the conversion on your own email address in a terminal as follows:
 
 ```bash
-$ curl -i -X POST -d "email=your@address.org" http://backpack.openbadges.org/displayer/convert/email
+$ curl -i -X POST -d "email=your@address.org" https://backpack.openbadges.org/displayer/convert/email
 ```
 
 You should see the response in the terminal when you execute this.
@@ -174,13 +174,13 @@ Once you have the earner's Backpack user ID, you can query for their public badg
 You can request a user's public badge groups in a terminal as follows (__using the earner's Backpack ID instead of `12345`__):
 
 ```bash
-curl -i -X GET http://backpack.openbadges.org/displayer/12345/groups.json
+curl -i -X GET https://backpack.openbadges.org/displayer/12345/groups.json
 ```
 
 In the Web browser:
 
 ```
-http://backpack.openbadges.org/displayer/12345/groups.json
+https://backpack.openbadges.org/displayer/12345/groups.json
 ```
 
 In a node.js app:
@@ -267,13 +267,13 @@ Once you have the earner's Backpack user ID and the IDs for any groups you are i
 You can request the badges in a particular group in a terminal as follows (__using the earner's Backpack ID instead of `12345` and the group ID instead of `67890`__):
 
 ```bash
-curl -i -X GET http://backpack.openbadges.org/displayer/12345/group/67890.json
+curl -i -X GET https://backpack.openbadges.org/displayer/12345/group/67890.json
 ```
 
 In the Web browser:
 
 ```
-http://backpack.openbadges.org/displayer/12345/group/67890.json
+https://backpack.openbadges.org/displayer/12345/group/67890.json
 ```
 
 In a node.js app:
