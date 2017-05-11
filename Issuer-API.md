@@ -1,1 +1,1 @@
-Documentation can be found at https://github.com/mozilla/openbadges/blob/development/docs/apis/issuer_api.md
+Documentation can be found at https://github.com/mozilla/openbadges/blob/master/docs/apis/issuer_api.md
